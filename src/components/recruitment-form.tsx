@@ -1,8 +1,16 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
+import { submitForm } from "../lib/form-submission";
+import { SubmissionFeedbackModal } from "./submission-feedback-modal";
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
+const MAX_FILE_SIZE = 3 * 1024 * 1024;
 
 type FileState = {
   error?: string;
@@ -21,7 +29,7 @@ function validateResume(file: File | undefined): FileState {
   }
 
   if (file.size > MAX_FILE_SIZE) {
-    return { error: "El PDF no puede pesar más de 5 MB." };
+    return { error: "El PDF no puede pesar más de 3 MB." };
   }
 
   return { name: file.name };
@@ -29,17 +37,25 @@ function validateResume(file: File | undefined): FileState {
 
 export function RecruitmentForm() {
   const formRef = useRef<HTMLFormElement>(null);
+  const formStartedAt = useRef(0);
   const [fileState, setFileState] = useState<FileState>({});
-  const [isPrepared, setIsPrepared] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    formStartedAt.current = Date.now();
+  }, []);
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const nextState = validateResume(event.target.files?.[0]);
 
     setFileState(nextState);
-    setIsPrepared(false);
+    setSendError("");
+    setSent(false);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const input = form.elements.namedItem("resume") as HTMLInputElement;
@@ -49,26 +65,59 @@ export function RecruitmentForm() {
 
     if (nextState.error) {
       input.focus();
-      setIsPrepared(false);
+      setSent(false);
       return;
     }
 
     if (!form.checkValidity()) {
       form.reportValidity();
-      setIsPrepared(false);
+      setSent(false);
       return;
     }
 
-    setIsPrepared(true);
+    const data = new FormData(form);
+
+    data.set("kind", "career");
+    data.set("startedAt", String(formStartedAt.current));
+    setIsSending(true);
+    setSendError("");
+    setSent(false);
+
+    try {
+      await submitForm(data);
+      setSent(true);
+      setFileState({});
+      form.reset();
+      formStartedAt.current = Date.now();
+    } catch (error) {
+      setSendError(
+        error instanceof Error
+          ? error.message
+          : "No pudimos enviar tu solicitud. Inténtalo de nuevo.",
+      );
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
     <form
       className="careers-form"
       ref={formRef}
-      onChange={() => setIsPrepared(false)}
+      onChange={() => {
+        setSendError("");
+        setSent(false);
+      }}
       onSubmit={handleSubmit}
     >
+      <input
+        aria-hidden="true"
+        autoComplete="off"
+        hidden
+        name="website"
+        tabIndex={-1}
+        type="text"
+      />
       <div className="careers-form-heading">
         <div>
           <span>Solicitud de empleo</span>
@@ -182,7 +231,7 @@ export function RecruitmentForm() {
           </span>
           <span className="careers-upload-copy">
             <strong>{fileState.name ?? "Adjunta tu currículum"}</strong>
-            <small id="resume-guidance">PDF · máximo 5 MB</small>
+            <small id="resume-guidance">PDF · máximo 3 MB</small>
           </span>
           <span className="careers-upload-action">Seleccionar archivo</span>
         </label>
@@ -202,24 +251,36 @@ export function RecruitmentForm() {
         </span>
       </label>
 
-      <button className="button careers-submit" type="submit">
-        Preparar mi solicitud <span aria-hidden="true">↗</span>
+      <button
+        className="button careers-submit"
+        disabled={isSending}
+        type="submit"
+      >
+        Enviar mi solicitud <span aria-hidden="true">↗</span>
       </button>
 
       <p className="careers-integration-note">
-        En esta etapa tus datos no se envían ni se almacenan. El envío se
-        habilitará cuando integremos el servicio de correo.
+        Tus datos y currículum se enviarán únicamente al equipo responsable del
+        proceso de selección.
       </p>
 
-      {isPrepared && (
-        <div className="careers-form-status" role="status">
-          <strong>Tu solicitud está completa.</strong>
-          <p>
-            El formulario pasó todas las validaciones. Conservamos tus datos en
-            pantalla, pero todavía no los hemos enviado ni almacenado.
-          </p>
-        </div>
-      )}
+      <SubmissionFeedbackModal
+        errorMessage={sendError}
+        state={
+          isSending
+            ? "loading"
+            : sent
+              ? "success"
+              : sendError
+                ? "error"
+                : "idle"
+        }
+        variant="career"
+        onClose={() => {
+          setSendError("");
+          setSent(false);
+        }}
+      />
     </form>
   );
 }

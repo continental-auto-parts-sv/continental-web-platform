@@ -523,7 +523,7 @@ body.wallpaper-viewer-exiting .home-page main > :not(.hero) {
   }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .navigation-entry {
     display: grid;
   }

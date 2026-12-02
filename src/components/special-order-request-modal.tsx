@@ -12,14 +12,17 @@ import {
 
 import { MAX_VEHICLE_YEAR, VehicleYearPicker } from "./vehicle-year-picker";
 import {
-  ContactMethodField,
-  parseContactMethod,
-  validateContact,
+  ContactFields,
+  validateEmail,
+  validatePhone,
 } from "./contact-method-field";
+import { SubmissionFeedbackModal } from "./submission-feedback-modal";
+import { submitForm } from "../lib/form-submission";
 
 import "../app/pedidos-especiales/special-orders.css";
 
-const MAX_PHOTO_SIZE = 8 * 1024 * 1024;
+const MAX_PHOTO_SIZE = 3 * 1024 * 1024;
+const MAX_PHOTO_COUNT = 3;
 const PHOTO_EXTENSIONS = [".jpeg", ".jpg", ".png", ".webp"];
 
 type PhotoState = {
@@ -29,7 +32,8 @@ type PhotoState = {
 
 type SpecialOrderField =
   | "name"
-  | "contact"
+  | "email"
+  | "phone"
   | "brand"
   | "model"
   | "year"
@@ -45,6 +49,10 @@ function validatePhotos(files: File[]): PhotoState {
     return {};
   }
 
+  if (files.length > MAX_PHOTO_COUNT) {
+    return { error: "Puedes adjuntar un máximo de 3 fotografías." };
+  }
+
   const hasUnsupportedPhoto = files.some((file) => {
     const normalizedName = file.name.toLowerCase();
     const hasSupportedExtension = PHOTO_EXTENSIONS.some((extension) =>
@@ -58,10 +66,10 @@ function validatePhotos(files: File[]): PhotoState {
     return { error: "Todas las fotografías deben ser JPG, PNG o WebP." };
   }
 
-  const hasOversizedPhoto = files.some((file) => file.size > MAX_PHOTO_SIZE);
+  const totalSize = files.reduce((size, file) => size + file.size, 0);
 
-  if (hasOversizedPhoto) {
-    return { error: "Cada fotografía puede pesar como máximo 8 MB." };
+  if (totalSize > MAX_PHOTO_SIZE) {
+    return { error: "Las fotografías pueden pesar máximo 3 MB en total." };
   }
 
   return { names: files.map((file) => file.name) };
@@ -84,11 +92,17 @@ export function SpecialOrderRequestModal({
   const [photoState, setPhotoState] = useState<PhotoState>({});
   const [year, setYear] = useState("");
   const [formErrors, setFormErrors] = useState<SpecialOrderErrors>({});
-  const [summary, setSummary] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const [sent, setSent] = useState(false);
+  const [whatsappFallback, setWhatsappFallback] = useState("");
+  const formStartedAt = useRef(0);
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
   const isCommercialRequest = mode === "commercial";
+
+  useEffect(() => {
+    formStartedAt.current = Date.now();
+  }, []);
 
   useEffect(() => {
     if (!autoOpen) {
@@ -148,9 +162,9 @@ export function SpecialOrderRequestModal({
 
   function clearFeedback() {
     setFormErrors({});
-    setSummary("");
-    setCopied(false);
-    setCopyError(false);
+    setSendError("");
+    setSent(false);
+    setWhatsappFallback("");
   }
 
   function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
@@ -158,9 +172,6 @@ export function SpecialOrderRequestModal({
 
     setPhotoState(nextPhotoState);
     setFormErrors(nextPhotoState.error ? { photo: nextPhotoState.error } : {});
-    setSummary("");
-    setCopied(false);
-    setCopyError(false);
   }
 
   function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
@@ -169,15 +180,15 @@ export function SpecialOrderRequestModal({
     }
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const photoInput = form.elements.namedItem("photo") as HTMLInputElement;
     const nextPhotoState = validatePhotos(Array.from(photoInput.files ?? []));
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
-    const contactMethod = parseContactMethod(data.get("contactMethod"));
-    const contact = String(data.get("contact") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
     const brand = String(data.get("brand") ?? "").trim();
     const model = String(data.get("model") ?? "").trim();
     const year = String(data.get("year") ?? "").trim();
@@ -193,11 +204,11 @@ export function SpecialOrderRequestModal({
       errors.name = "Escribe tu nombre.";
     }
 
-    const contactError = validateContact(contactMethod, contact);
+    const emailError = validateEmail(email);
+    const phoneError = validatePhone(phone);
 
-    if (contactError) {
-      errors.contact = contactError;
-    }
+    if (emailError) errors.email = emailError;
+    if (phoneError) errors.phone = phoneError;
 
     if (!brand) {
       errors.brand = "Escribe la marca de tu vehículo.";
@@ -248,7 +259,6 @@ export function SpecialOrderRequestModal({
     const firstError = Object.keys(errors)[0] as SpecialOrderField | undefined;
 
     if (firstError) {
-      setSummary("");
       requestAnimationFrame(() => {
         const invalidField = form.elements.namedItem(firstError);
 
@@ -262,25 +272,41 @@ export function SpecialOrderRequestModal({
     const photoNames = nextPhotoState.names ?? [];
     const photoNote =
       photoNames.length > 0
-        ? ` Fotografías seleccionadas: ${photoNames.join(", ")}; las adjuntaré manualmente.`
+        ? ` Fotografías adjuntas: ${photoNames.join(", ")}.`
         : "";
-
     const requestIntroduction = isCommercialRequest
       ? "Quiero cotizar un repuesto de Línea Comercial"
       : "Quiero consultar un pedido especial";
     const requestDetails = isCommercialRequest
       ? `Categoría: ${part}. Repuesto o descripción: ${description}.`
       : `Repuesto: ${part}. Descripción: ${description}.`;
-    const contactPreference =
-      contactMethod === "email"
-        ? `Mi correo de contacto es ${contact}.`
-        : `Mi número de contacto es ${contact}.`;
+    const contactDetails = `Mi correo de contacto es ${email} y mi número de teléfono es ${phone}.`;
+    const message = `Hola, soy ${name}. ${requestIntroduction} para un ${brand} ${model}, año ${year}, VIN o chasis ${vin}. ${requestDetails} ${contactDetails}${photoNote}`;
 
-    setSummary(
-      `Hola, soy ${name}. ${requestIntroduction} para un ${brand} ${model}, año ${year}, VIN o chasis ${vin}. ${requestDetails} ${contactPreference}${photoNote}`,
+    setSendError("");
+    setWhatsappFallback(
+      whatsapp
+        ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`
+        : "",
     );
-    setCopied(false);
-    setCopyError(false);
+    setIsSending(true);
+
+    data.set("kind", isCommercialRequest ? "commercial" : "special-order");
+    data.set("startedAt", String(formStartedAt.current));
+
+    try {
+      await submitForm(data);
+      setSent(true);
+    } catch (error) {
+      setSent(false);
+      setSendError(
+        error instanceof Error
+          ? error.message
+          : "No pudimos enviar tu consulta. Inténtalo de nuevo.",
+      );
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
@@ -369,6 +395,15 @@ export function SpecialOrderRequestModal({
             }}
             onSubmit={handleSubmit}
           >
+            <label className="sr-only" aria-hidden="true">
+              Sitio web
+              <input
+                autoComplete="off"
+                name="website"
+                tabIndex={-1}
+                type="text"
+              />
+            </label>
             <p className="special-order-required-note">
               Todos los campos son obligatorios, excepto la fotografía.
             </p>
@@ -401,10 +436,11 @@ export function SpecialOrderRequestModal({
                 )}
               </label>
 
-              <ContactMethodField
-                error={formErrors.contact}
+              <ContactFields
+                emailError={formErrors.email}
                 idPrefix="special-order"
                 onEdit={clearFeedback}
+                phoneError={formErrors.phone}
                 variant="special-order"
               />
 
@@ -613,8 +649,8 @@ export function SpecialOrderRequestModal({
                         : "Fotografías del repuesto"}
                   </strong>
                   <small id="special-order-photo-guidance">
-                    Opcional · varios ángulos · JPG, PNG o WebP · máximo 8 MB
-                    cada una
+                    Opcional · hasta 3 imágenes · JPG, PNG o WebP · máximo 3 MB
+                    en total
                   </small>
                 </span>
                 <span className="special-order-upload-action">
@@ -641,67 +677,42 @@ export function SpecialOrderRequestModal({
               >
                 Cancelar
               </button>
-              <button className="button special-order-submit" type="submit">
-                Preparar consulta <span aria-hidden="true">↗</span>
+              <button
+                className="button special-order-submit"
+                disabled={isSending}
+                type="submit"
+              >
+                Enviar consulta <span aria-hidden="true">↗</span>
               </button>
             </div>
-
-            {summary && (
-              <div className="special-order-form-status" role="status">
-                <strong>Tu consulta está lista.</strong>
-                <p>
-                  Revisa el mensaje y continúa para compartirlo con nuestro
-                  equipo.
-                </p>
-                {whatsapp ? (
-                  <a
-                    className="text-link"
-                    href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(summary)}`}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    Continuar en WhatsApp <span aria-hidden="true">↗</span>
-                  </a>
-                ) : (
-                  <>
-                    <button
-                      className="text-link"
-                      type="button"
-                      onClick={async () => {
-                        try {
-                          await navigator.clipboard.writeText(summary);
-                          setCopied(true);
-                          setCopyError(false);
-                        } catch {
-                          setCopied(false);
-                          setCopyError(true);
-                        }
-                      }}
-                    >
-                      {copied ? "Consulta copiada ✓" : "Copiar consulta"}
-                    </button>
-                    {copyError && (
-                      <small>
-                        No se pudo copiar. Selecciona y copia el texto
-                        manualmente.
-                      </small>
-                    )}
-                    <small>
-                      El contacto directo estará disponible próximamente.
-                    </small>
-                  </>
-                )}
-                {photoState.names && photoState.names.length > 0 && (
-                  <small>
-                    Recuerda adjuntar las fotografías manualmente al enviar el
-                    mensaje.
-                  </small>
-                )}
-              </div>
-            )}
           </form>
         </div>
       </dialog>
+      <SubmissionFeedbackModal
+        errorMessage={sendError}
+        fallbackHref={whatsappFallback}
+        state={
+          isSending
+            ? "loading"
+            : sent
+              ? "success"
+              : sendError
+                ? "error"
+                : "idle"
+        }
+        variant="request"
+        onClose={() => {
+          const requestWasSent = sent;
+
+          setSendError("");
+          setSent(false);
+          setWhatsappFallback("");
+
+          if (requestWasSent) {
+            closeDialog();
+          }
+        }}
+      />
     </>
   );
 }

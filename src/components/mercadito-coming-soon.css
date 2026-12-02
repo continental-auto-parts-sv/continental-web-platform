@@ -1,0 +1,193 @@
+.mercadito-coming-soon {
+  --mercadito-accent: #ff5100;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  overflow: hidden;
+  align-items: center;
+  background:
+    radial-gradient(
+      circle at 18% 8%,
+      color-mix(in srgb, var(--mercadito-accent) 16%, transparent),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 82% 88%,
+      color-mix(in srgb, var(--red) 8%, transparent),
+      transparent 32rem
+    ),
+    var(--surface-elevated);
+}
+
+.mercadito-coming-soon::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #ff3f00, var(--mercadito-accent), #ff7900);
+  content: "";
+}
+
+.mercadito-coming-soon-pattern {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: min(86vw, 980px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--mercadito-accent) 15%, transparent);
+  border-radius: 50%;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink) 12%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 18px 18px;
+  opacity: 0.34;
+  transform: translate(-50%, -50%);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+}
+
+.mercadito-coming-soon-inner {
+  display: grid;
+  justify-items: center;
+  padding-block: clamp(48px, 8vh, 84px);
+  text-align: center;
+}
+
+.mercadito-coming-soon-brand {
+  display: grid;
+  width: min(100%, 520px);
+  margin-bottom: clamp(26px, 3.5vw, 38px);
+}
+
+.mercadito-coming-soon-logo {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+}
+
+.mercadito-coming-soon-logo-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .mercadito-coming-soon-logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .mercadito-coming-soon-logo-dark {
+  display: block;
+}
+
+.mercadito-coming-soon h1 {
+  max-width: 14ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.mercadito-coming-soon-copy {
+  max-width: 600px;
+  margin: clamp(18px, 2.5vw, 24px) 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.16rem);
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.mercadito-coming-soon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(28px, 4vw, 38px);
+}
+
+.mercadito-coming-soon-secondary {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 15px 24px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  color: var(--ink);
+  font-family: "Formula 1 Display", "Volkswagen Text", system-ui, sans-serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+
+.mercadito-coming-soon-secondary:hover {
+  transform: translateY(-2px);
+  background: var(--surface);
+}
+
+.mercadito-coming-soon-secondary:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+}
+
+@media (max-width: 760px) {
+  .mercadito-coming-soon-inner {
+    width: min(88%, 620px);
+    padding-block: 44px;
+  }
+
+  .mercadito-coming-soon-brand {
+    width: min(92%, 460px);
+  }
+
+  .mercadito-coming-soon h1 {
+    font-size: clamp(2.35rem, 12vw, 3.6rem);
+  }
+
+  .mercadito-coming-soon-actions {
+    width: 100%;
+  }
+
+  .mercadito-coming-soon-secondary {
+    width: min(100%, 360px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mercadito-coming-soon-secondary {
+    transition: none;
+  }
+
+  .mercadito-coming-soon-secondary:hover,
+  .mercadito-coming-soon-secondary:active {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mercadito-coming-soon-secondary {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .mercadito-coming-soon-secondary {
+    border-color: currentcolor;
+  }
+}

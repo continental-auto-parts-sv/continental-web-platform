@@ -1,10 +1,20 @@
 import React from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { RecruitmentForm } from "../src/components/recruitment-form";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
 function fillRequiredFields() {
   fireEvent.change(screen.getByLabelText("Nombre"), {
@@ -69,22 +79,28 @@ describe("recruitment form", () => {
     );
   });
 
-  it("rejects PDFs larger than 5 MB", () => {
+  it("rejects PDFs larger than 3 MB", () => {
     render(<RecruitmentForm />);
 
     const resume = screen.getByLabelText("Adjunta tu currículum");
-    const largePdf = new File([new Uint8Array(5 * 1024 * 1024 + 1)], "cv.pdf", {
+    const largePdf = new File([new Uint8Array(3 * 1024 * 1024 + 1)], "cv.pdf", {
       type: "application/pdf",
     });
 
     fireEvent.change(resume, { target: { files: [largePdf] } });
 
     expect(screen.getByRole("alert").textContent).toBe(
-      "El PDF no puede pesar más de 5 MB.",
+      "El PDF no puede pesar más de 3 MB.",
     );
   });
 
-  it("prepares a valid application without sending it", () => {
+  it("sends a valid application through the configured endpoint", async () => {
+    vi.stubEnv("NEXT_PUBLIC_FORM_ENDPOINT", "/api/inquiries");
+    const fetch = vi.fn().mockResolvedValue({
+      json: async () => ({ ok: true }),
+      ok: true,
+    });
+    vi.stubGlobal("fetch", fetch);
     render(<RecruitmentForm />);
     fillRequiredFields();
 
@@ -95,14 +111,29 @@ describe("recruitment form", () => {
 
     fireEvent.change(resume, { target: { files: [pdf] } });
     fireEvent.click(
-      screen.getByRole("button", { name: "Preparar mi solicitud" }),
+      screen.getByRole("button", { name: "Enviar mi solicitud" }),
     );
 
-    expect(screen.getByRole("status").textContent).toContain(
-      "Tu solicitud está completa.",
+    await waitFor(() => {
+      expect(screen.getByRole("status").textContent).toContain(
+        "Solicitud enviada",
+      );
+    });
+    expect(screen.queryByText("Respuesta del equipo")).toBeNull();
+    expect(screen.queryByText("Recibe tu repuesto")).toBeNull();
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/inquiries",
+      expect.objectContaining({ method: "POST" }),
     );
-    expect(screen.getByRole("status").textContent).toContain(
-      "no los hemos enviado ni almacenado",
+  });
+
+  it("keeps the anti-spam field out of browser autofill", () => {
+    const { container } = render(<RecruitmentForm />);
+    const honeypot = container.querySelector<HTMLInputElement>(
+      'input[name="website"]',
     );
+
+    expect(honeypot?.hidden).toBe(true);
+    expect(honeypot?.value).toBe("");
   });
 });

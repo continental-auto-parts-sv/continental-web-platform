@@ -51,9 +51,32 @@ Copy `.env.example` to `.env.local`. The starter application builds without serv
 - `RESEND_API_KEY`: server-only Resend credential
 - `RESEND_FROM_EMAIL`: verified sender address
 - `CONTACT_TO_EMAIL`: contact-form recipient
+- `CAREERS_TO_EMAIL`: recruitment-form recipient
+- `NEXT_PUBLIC_FORM_ENDPOINT`: `/api/inquiries` on Vercel; leave empty for the
+  static GitHub Pages preview
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID`: GA4 measurement ID; analytics must remain consent-gated
 
 Never place a secret in a variable whose name begins with `NEXT_PUBLIC_`.
+
+### Resend test configuration
+
+The form endpoint is a Vercel Function in `api/inquiries.ts`, which keeps the
+Resend credential outside the browser and allows the GitHub Pages preview to
+remain a static build. Configure these variables in `.env.local` when running
+with `vercel dev`, and in the Vercel project for Preview and Production:
+
+```env
+NEXT_PUBLIC_FORM_ENDPOINT=/api/inquiries
+RESEND_API_KEY=re_your_sending_key
+RESEND_FROM_EMAIL=Continental Auto Parts <onboarding@resend.dev>
+CONTACT_TO_EMAIL=your-authorized-test-address@example.com
+CAREERS_TO_EMAIL=your-authorized-test-address@example.com
+```
+
+Use `onboarding@resend.dev` only during development. Once the company domain is
+verified, replace `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, and
+`CAREERS_TO_EMAIL` in Vercel; no application-code change is required. The API
+key must have sending-only access and must never be committed.
 
 ## Delivery workflow
 
@@ -65,6 +88,10 @@ Never place a secret in a variable whose name begins with `NEXT_PUBLIC_`.
 
 GitHub Actions does not deploy the production site. Connect this repository to a
 company-owned Vercel project and set `main` as its production branch.
+
+The complete first-release procedure, environment matrix, domain cutover, and
+verification steps are documented in
+[`docs/vercel-release.md`](docs/vercel-release.md).
 
 ### Development preview
 
@@ -163,7 +190,6 @@ color discrepancies, source pages, and the remaining differences from the websit
 `resources/brand/manifest.json` records all 46 originals and their SHA-256 hashes.
 These source files are internal project references, not public website downloads.
 
-
 ## Hero photographs — source and rights record
 
 The four hero slideshow photographs were supplied by the project owner as JPEG
@@ -172,12 +198,12 @@ as supplied for future attribution and legal review. The website uses local
 WebP derivatives (maximum width 2200px, quality 85); responsive cropping and
 dark overlays are applied by CSS. Original attachment hashes are recorded below.
 
-| Photo / local derivative | Source supplied by owner | Photographer shown on source page |
-| --- | --- | --- |
-| Audi — `public/images/hero/audi.webp` | [Unsplash](https://unsplash.com/photos/the-interior-of-a-car-with-a-steering-wheel-and-dashboard-FS_xLSg8lKI) | Александр Бендус (@alexandr_bendus) |
-| Volkswagen — `public/images/hero/volkswagen.webp` | [Unsplash](https://unsplash.com/photos/red-honda-car-on-green-grass-field-during-daytime-sk3sHkDsscI) | Muhammed Akthar (@aktharnavas) |
-| SEAT — `public/images/hero/seat.webp` | [Unsplash](https://unsplash.com/photos/black-bmw-m-3-parked-near-white-building-J_Xo43mn5tY) | Marcel Strauß (@martzzl) |
-| Porsche — `public/images/hero/porsche.webp` | [Unsplash](https://unsplash.com/photos/a-black-sports-car-parked-in-front-of-a-garage-JUiftQpriyo) | Nejc Soklič |
+| Photo / local derivative                          | Source supplied by owner                                                                                      | Photographer shown on source page   |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Audi — `public/images/hero/audi.webp`             | [Unsplash](https://unsplash.com/photos/the-interior-of-a-car-with-a-steering-wheel-and-dashboard-FS_xLSg8lKI) | Александр Бендус (@alexandr_bendus) |
+| Volkswagen — `public/images/hero/volkswagen.webp` | [Unsplash](https://unsplash.com/photos/red-honda-car-on-green-grass-field-during-daytime-sk3sHkDsscI)         | Muhammed Akthar (@aktharnavas)      |
+| SEAT — `public/images/hero/seat.webp`             | [Unsplash](https://unsplash.com/photos/black-bmw-m-3-parked-near-white-building-J_Xo43mn5tY)                  | Marcel Strauß (@martzzl)            |
+| Porsche — `public/images/hero/porsche.webp`       | [Unsplash](https://unsplash.com/photos/a-black-sports-car-parked-in-front-of-a-garage-JUiftQpriyo)            | Nejc Soklič                         |
 
 The Audi, SEAT, and Porsche source pages were checked on 2026-09-28. The corrected
 Volkswagen source was supplied and checked on 2026-10-01. All four pages display
@@ -187,6 +213,7 @@ retain the applicable [Unsplash license](https://unsplash.com/license) and any
 permission/release records with the project.
 
 Outstanding source issues:
+
 - **Volkswagen:** the source page title describes a “red honda car,” while its
   tags identify a Volkswagen Polo and the supplied attachment shows a Volkswagen.
   Preserve the source URL and this discrepancy in the provenance record.

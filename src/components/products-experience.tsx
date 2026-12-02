@@ -118,12 +118,20 @@ function flattenCategoryEntries(
   });
 }
 
-function withOtherCategory(categories: ProductCategory[]): ProductCategory[] {
+function withOtherCategory(
+  categories: ProductCategory[],
+  otherArtwork?: string,
+  getNestedOtherArtwork?: (category: ProductCategory) => string | undefined,
+): ProductCategory[] {
   const categoriesWithNestedFallbacks = categories.map((category) => ({
     ...category,
     children:
       category.children.length > 0
-        ? withOtherCategory(category.children)
+        ? withOtherCategory(
+            category.children,
+            getNestedOtherArtwork?.(category),
+            getNestedOtherArtwork,
+          )
         : category.children,
   }));
 
@@ -133,6 +141,7 @@ function withOtherCategory(categories: ProductCategory[]): ProductCategory[] {
       id: "otro",
       name: "Otro",
       description: "",
+      artwork: otherArtwork,
       href: "/cotizar-repuestos",
       quoteEnabled: true,
       children: [],
@@ -166,48 +175,49 @@ const commercialCategoryCatalog = parseProductCategoryCatalog({
       id: "motor",
       name: "Motor",
       description: "",
-      artwork: "engine",
+      artwork: "comercial/general/motor",
     },
     {
       id: "transmision-y-caja",
       name: "Transmisión y caja",
       description: "",
-      artwork: "transmission",
+      artwork: "comercial/general/transmision-y-caja",
     },
     {
       id: "sistema-de-frenos",
       name: "Sistema de frenos",
       description: "",
-      artwork: "brake",
+      artwork: "comercial/general/sistema-de-frenos",
     },
     {
       id: "suspension-y-direccion",
       name: "Suspensión y dirección",
       description: "",
-      artwork: "steering-heavy",
+      artwork: "comercial/general/suspension-y-direccion",
     },
     {
       id: "tren-de-rodaje-y-ejes",
       name: "Tren de rodaje y ejes",
       description: "",
-      artwork: "suspension",
+      artwork: "comercial/general/tren-de-rodaje-y-ejes",
     },
     {
       id: "sistema-hidraulico",
       name: "Sistema hidráulico",
       description: "",
+      artwork: "comercial/general/sistema-hidraulico",
     },
     {
       id: "sistema-electrico-y-electronico",
       name: "Sistema eléctrico y electrónico",
       description: "",
-      artwork: "electrical-system",
+      artwork: "comercial/general/sistema-electrico-y-electronico",
     },
     {
       id: "lubricantes-y-fluidos",
       name: "Lubricantes y fluidos",
       description: "",
-      artwork: "lubricant",
+      artwork: "comercial/general/lubricantes-y-fluidos",
     },
   ],
 });
@@ -217,7 +227,11 @@ const productLines: ProductLine[] = [
     id: "livianos",
     title: "Línea de Livianos",
     description: "Repuestos para automóviles, SUV y vehículos de uso diario.",
-    categories: withOtherCategory(lightCategoryCatalog.categories),
+    categories: withOtherCategory(
+      lightCategoryCatalog.categories,
+      "livianos/general/otro",
+      (category) => `livianos/${category.id}/${category.id}-otro`,
+    ),
     brands: [
       {
         name: "Bosch",
@@ -252,7 +266,10 @@ const productLines: ProductLine[] = [
     id: "comercial",
     title: "Línea Comercial",
     description: "Repuestos para camiones, buses y transporte pesado.",
-    categories: withOtherCategory(commercialCategoryCatalog.categories),
+    categories: withOtherCategory(
+      commercialCategoryCatalog.categories,
+      "comercial/general/otro",
+    ),
     brands: [
       {
         name: "WABCO",
@@ -604,14 +621,12 @@ function ProductLineSection({
 
   const navigateToCategory = (path: ProductCategory[]) => {
     setCategoryPath(path);
-    setIsExpanded(false);
     setSearchQuery("");
     carouselRef.current?.scrollTo?.({ left: 0, behavior: "auto" });
   };
 
   const navigateToLevel = (level: number) => {
     setCategoryPath((currentPath) => currentPath.slice(0, level));
-    setIsExpanded(false);
     setSearchQuery("");
     carouselRef.current?.scrollTo?.({ left: 0, behavior: "auto" });
   };
@@ -807,7 +822,6 @@ function ProductLineSection({
                 }
                 onChange={(event) => {
                   setSearchQuery(event.target.value);
-                  setIsExpanded(false);
                 }}
                 onKeyDown={handleSearchKeyDown}
               />
@@ -886,7 +900,7 @@ function ProductLineSection({
               hideQuoteAction={
                 line.id === "livianos" &&
                 categoryPath.length === 0 &&
-                category.id === "otro"
+                (category.id === "otro" || category.id === "herramientas")
               }
               isQuoted={quoteItems.some(
                 (item) => item.key === getQuoteItemKey(line.id, path),
@@ -911,7 +925,7 @@ function ProductLineSection({
 
         <div className="products-brand-rail">
           <div className="products-brand-heading">
-            <p>Nuestras marcas</p>
+            <p>Marcas que Comercializamos</p>
           </div>
           <ul>
             {line.brands.map((brand) => (

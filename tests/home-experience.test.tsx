@@ -34,12 +34,15 @@ function stubQuoteStorage(name: string) {
   return storage;
 }
 
-function fillPhoneContact(value = "7000 0000") {
+function fillContactDetails(phone = "7000 0000") {
   fireEvent.change(screen.getByLabelText("Nombre"), {
     target: { value: "Ana López" },
   });
-  fireEvent.change(screen.getByLabelText("Teléfono de contacto"), {
-    target: { value },
+  fireEvent.change(screen.getByLabelText("Correo electrónico"), {
+    target: { value: "ana@example.com" },
+  });
+  fireEvent.change(screen.getByLabelText("Teléfono"), {
+    target: { value: phone },
   });
 }
 
@@ -95,7 +98,7 @@ describe("footer legal navigation", () => {
     const socialProfiles = [
       ["Facebook", "https://www.facebook.com/continentalautopartssv"],
       ["Instagram", "https://www.instagram.com/continentalautopartssv/?hl=es"],
-      ["WhatsApp", "https://wa.me/50378401749"],
+      ["WhatsApp", "https://wa.me/50378401684"],
     ] as const;
 
     socialProfiles.forEach(([name, href]) => {
@@ -149,15 +152,20 @@ describe("homepage product lines", () => {
     ).toBe("/productos#comercial");
   });
 
-  it("replaces the homepage inquiry with the payment methods placeholder", () => {
+  it("shows the supported payment methods instead of the inquiry form", () => {
     render(<HomeExperience hero={<div />} />);
 
     expect(
       screen.getByRole("heading", { name: "Formas de pago." }),
     ).toBeTruthy();
     expect(
-      screen.queryByRole("button", { name: "Preparar mi consulta" }),
+      screen.queryByRole("button", { name: "Enviar mi cotización" }),
     ).toBeNull();
+    expect(screen.getByAltText("N1CO")).toBeTruthy();
+    expect(screen.getByAltText("Compra-Click BAC Credomatic")).toBeTruthy();
+    expect(
+      screen.getByAltText("Compra con Tasa Cero en bancos seleccionados"),
+    ).toBeTruthy();
   });
 });
 
@@ -190,9 +198,8 @@ describe("homepage store handoff", () => {
       name: "Visitar la tienda",
     });
 
-    expect(storeLink.getAttribute("href")).toBe("https://www.shopify.com/");
-    expect(storeLink.getAttribute("target")).toBe("_blank");
-    expect(storeLink.getAttribute("rel")).toContain("noopener");
+    expect(storeLink.getAttribute("href")).toBe("/mercadito");
+    expect(storeLink.getAttribute("target")).toBeNull();
   });
 });
 
@@ -254,11 +261,59 @@ describe("development controls", () => {
 });
 
 describe("contact inquiries", () => {
+  it("shows the request tracker after the email is sent", async () => {
+    stubQuoteStorage("Filtros de aire");
+    vi.stubEnv("NEXT_PUBLIC_FORM_ENDPOINT", "/api/inquiries");
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ ok: true }), {
+        headers: { "content-type": "application/json" },
+        status: 200,
+      }),
+    );
+
+    vi.stubGlobal("fetch", fetchMock);
+    render(<HomeExperience hero={<div />} page="quote" />);
+    fireEvent.click(screen.getByRole("radio", { name: "Porsche" }));
+    fireEvent.change(screen.getByLabelText("Modelo"), {
+      target: { value: "Cayenne" },
+    });
+    fireEvent.change(screen.getByLabelText("Año"), {
+      target: { value: "2017" },
+    });
+    fillContactDetails("7877 1478");
+    fireEvent.click(
+      screen.getByRole("button", { name: "Enviar mi cotización" }),
+    );
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+    await waitFor(() =>
+      expect(
+        (
+          screen.getByRole("button", {
+            name: "Enviar mi cotización",
+          }) as HTMLButtonElement
+        ).disabled,
+      ).toBe(false),
+    );
+
+    expect(screen.getByRole("status").textContent).toContain(
+      "Solicitud enviada",
+    );
+    expect(screen.getByText("Respuesta del equipo")).toBeTruthy();
+    expect(screen.getByText("Recibe tu repuesto")).toBeTruthy();
+    expect(screen.queryByText("Copiar consulta")).toBeNull();
+    expect(
+      screen.queryByText(/El contacto directo estará disponible/),
+    ).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Listo" }));
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
   it("shows custom field errors and focuses the first invalid control", async () => {
     render(<HomeExperience hero={<div />} page="quote" />);
 
     fireEvent.click(
-      screen.getByRole("button", { name: "Preparar mi consulta" }),
+      screen.getByRole("button", { name: "Enviar mi cotización" }),
     );
 
     expect(screen.queryByText("Revisa los campos marcados.")).toBeNull();
@@ -294,10 +349,17 @@ describe("contact inquiries", () => {
     expect(dialog.hasAttribute("open")).toBe(false);
   });
 
-  it("builds the inquiry and clears stale results after edits", () => {
-    stubQuoteStorage("Frenos");
-    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "");
-    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  it("submits the quote data and shows the request tracker", async () => {
+    const storage = stubQuoteStorage("Frenos");
+    vi.stubEnv("NEXT_PUBLIC_FORM_ENDPOINT", "/api/inquiries");
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ ok: true }), {
+        headers: { "content-type": "application/json" },
+        status: 200,
+      }),
+    );
+
+    vi.stubGlobal("fetch", fetchMock);
     render(<HomeExperience hero={<div />} page="quote" />);
     expect(screen.getByText("Frenos")).toBeTruthy();
     expect(screen.getByText("Categoría: Sistema de frenos")).toBeTruthy();
@@ -314,37 +376,68 @@ describe("contact inquiries", () => {
     fireEvent.change(screen.getByLabelText("Nombre"), {
       target: { value: "Ana López" },
     });
-    fireEvent.click(screen.getByRole("radio", { name: "Correo" }));
-    fireEvent.change(screen.getByLabelText("Correo electrónico de contacto"), {
+    fireEvent.change(screen.getByLabelText("Correo electrónico"), {
       target: { value: "ana@example.com" },
     });
+    fireEvent.change(screen.getByLabelText("Teléfono"), {
+      target: { value: "7877 1478" },
+    });
     fireEvent.click(
-      screen.getByRole("button", { name: "Preparar mi consulta" }),
+      screen.getByRole("button", { name: "Enviar mi cotización" }),
     );
-    expect(screen.getByRole("status").textContent).toContain(
-      "Frenos (categoría: Sistema de frenos). Son para mi Audi, modelo A3, año 2020",
+
+    await waitFor(() => {
+      expect(screen.getByRole("status").textContent).toContain(
+        "Solicitud enviada",
+      );
+    });
+
+    const request = fetchMock.mock.calls[0][1] as RequestInit;
+    const body = request.body as FormData;
+
+    expect(body.get("brand")).toBe("Audi");
+    expect(body.get("model")).toBe("A3");
+    expect(body.get("year")).toBe("2020");
+    expect(body.get("parts")).toContain(
+      "Frenos (categoría: Sistema de frenos)",
     );
-    expect(screen.getByRole("status").textContent).toContain(
-      "chasis o VIN WAUZZZ8V1JA000001",
+    expect(body.get("quoteItems")).toContain('"name":"Frenos"');
+    expect(storage.get("continental-quote-items")).toBe("[]");
+    expect(screen.queryByText("Frenos")).toBeNull();
+    expect(
+      (screen.getByRole("radio", { name: "Audi" }) as HTMLInputElement).checked,
+    ).toBe(false);
+    expect((screen.getByLabelText("Modelo") as HTMLInputElement).value).toBe(
+      "",
     );
-    expect(screen.getByRole("status").textContent).toContain(
-      "Hola, soy Ana López.",
-    );
-    expect(screen.getByRole("status").textContent).toContain(
-      "Mi correo de contacto es ana@example.com.",
+    expect((screen.getByLabelText("Año") as HTMLInputElement).value).toBe("");
+    expect(
+      (screen.getByLabelText("Chasis o VIN") as HTMLInputElement).value,
+    ).toBe("");
+    expect((screen.getByLabelText("Nombre") as HTMLInputElement).value).toBe(
+      "",
     );
     expect(
-      screen.queryByRole("link", { name: /Continuar en WhatsApp/ }),
-    ).toBeNull();
-    fireEvent.change(screen.getByLabelText("Modelo"), {
-      target: { value: "A4" },
-    });
-    expect(screen.queryByRole("status")).toBeNull();
+      (screen.getByLabelText("Correo electrónico") as HTMLInputElement).value,
+    ).toBe("");
+    expect((screen.getByLabelText("Teléfono") as HTMLInputElement).value).toBe(
+      "",
+    );
   });
 
-  it("provides an encoded WhatsApp handoff only when configured", () => {
+  it("shows send failures in the modal", async () => {
     stubQuoteStorage("Motor");
+    vi.stubEnv("NEXT_PUBLIC_FORM_ENDPOINT", "/api/inquiries");
     vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "50370000000");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ error: "Servicio no disponible." }), {
+          headers: { "content-type": "application/json" },
+          status: 503,
+        }),
+      ),
+    );
     render(<HomeExperience hero={<div />} page="quote" />);
     fireEvent.click(screen.getByRole("radio", { name: "SEAT" }));
     fireEvent.change(screen.getByLabelText("Modelo"), {
@@ -353,14 +446,28 @@ describe("contact inquiries", () => {
     fireEvent.change(screen.getByLabelText("Año"), {
       target: { value: "2021" },
     });
-    fillPhoneContact();
+    fillContactDetails();
     fireEvent.click(
-      screen.getByRole("button", { name: "Preparar mi consulta" }),
+      screen.getByRole("button", { name: "Enviar mi cotización" }),
     );
-    const link = screen.getByRole("link", { name: /Continuar en WhatsApp/ });
-    const url = new URL(link.getAttribute("href")!);
-    expect(url.pathname).toBe("/50370000000");
-    expect(url.searchParams.get("text")).toContain("modelo León, año 2021");
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("heading", { name: "No se pudo enviar" }),
+      ).toBeTruthy();
+    });
+    expect(screen.getByRole("alert").textContent).toContain(
+      "Servicio no disponible.",
+    );
+    const fallback = screen.getByRole("link", {
+      name: "Continuar en WhatsApp",
+    });
+    const fallbackUrl = new URL(fallback.getAttribute("href")!);
+
+    expect(fallbackUrl.pathname).toBe("/50370000000");
+    expect(fallbackUrl.searchParams.get("text")).toContain(
+      "modelo León, año 2021",
+    );
   });
 });
 
@@ -397,7 +504,7 @@ describe("visual vehicle selector", () => {
     ).toContain("Cayenne");
   });
 
-  it("builds an inquiry from a calendar year and clears it after a year change", () => {
+  it("updates the inquiry year from the calendar", () => {
     stubQuoteStorage("Frenos");
     render(<HomeExperience hero={<div />} page="quote" />);
     fireEvent.click(screen.getByRole("radio", { name: "Audi" }));
@@ -409,14 +516,11 @@ describe("visual vehicle selector", () => {
     expect((screen.getByLabelText("Año") as HTMLInputElement).value).toBe(
       "2020",
     );
-    fillPhoneContact();
-    fireEvent.click(
-      screen.getByRole("button", { name: "Preparar mi consulta" }),
-    );
-    expect(screen.getByRole("status").textContent).toContain("año 2020");
     fireEvent.click(screen.getByLabelText("Abrir calendario de años"));
     fireEvent.click(screen.getByRole("button", { name: "2021" }));
-    expect(screen.queryByRole("status")).toBeNull();
+    expect((screen.getByLabelText("Año") as HTMLInputElement).value).toBe(
+      "2021",
+    );
   });
 });
 

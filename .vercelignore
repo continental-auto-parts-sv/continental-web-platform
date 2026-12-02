@@ -1,0 +1,16 @@
+# Local generation artifacts and internal source materials
+outputs/
+resources/
+
+# Development-only project files
+.agents/
+.codex/
+.github/
+docs/
+sanity-studio/
+tests/
+
+# Local and generated files
+coverage/
+*.inspect.ndjson
+*.log

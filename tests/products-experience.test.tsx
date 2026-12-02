@@ -42,7 +42,7 @@ describe("products catalog", () => {
       screen
         .getByRole("link", { name: "Visitar la tienda" })
         .getAttribute("href"),
-    ).toBe("https://www.shopify.com/");
+    ).toBe("/mercadito");
   });
 
   it("reuses the styled special-orders callout", () => {
@@ -142,6 +142,40 @@ describe("products catalog", () => {
     expect(lightCategories.getAttribute("aria-roledescription")).toBeNull();
     expect(showAll.getAttribute("aria-expanded")).toBe("true");
     expect(showAll.textContent).toContain("Ver menos");
+  });
+
+  it("stays expanded while navigating until Ver menos is selected", () => {
+    render(<ProductsExperience />);
+
+    const lightCategories = screen.getByRole("region", {
+      name: "Categorías de Línea de Livianos",
+    });
+    const showAll = screen.getAllByRole("button", {
+      name: /Ver todos/,
+    })[0];
+
+    fireEvent.click(showAll);
+    fireEvent.click(
+      within(lightCategories).getByRole("button", {
+        name: "Sistema de frenos",
+      }),
+    );
+
+    const brakeCategories = screen.getByRole("region", {
+      name: "Subcategorías de Sistema de frenos",
+    });
+    const showLess = screen.getByRole("button", { name: /Ver menos/ });
+
+    expect(brakeCategories.getAttribute("aria-roledescription")).toBeNull();
+    expect(showLess.getAttribute("aria-expanded")).toBe("true");
+
+    fireEvent.click(showLess);
+
+    expect(brakeCategories.getAttribute("aria-roledescription")).toBe(
+      "carrusel",
+    );
+    expect(showLess.getAttribute("aria-expanded")).toBe("false");
+    expect(showLess.textContent).toContain("Ver todos");
   });
 
   it("keeps the category reading order when expanding the carousel", () => {
@@ -352,7 +386,7 @@ describe("products catalog", () => {
     );
     const motorImages = Array.from(
       commercialCategories?.querySelectorAll<HTMLImageElement>(
-        'img[src*="engine-"]',
+        'img[src*="motor-"]',
       ) ?? [],
     );
 
@@ -360,10 +394,10 @@ describe("products catalog", () => {
     const sources = motorImages.map((image) => image.getAttribute("src"));
 
     expect(
-      sources.filter((source) => source?.includes("engine-dark")),
+      sources.filter((source) => source?.includes("motor-dark")),
     ).toHaveLength(1);
     expect(
-      sources.filter((source) => source?.includes("engine-light")),
+      sources.filter((source) => source?.includes("motor-light")),
     ).toHaveLength(1);
   });
 
@@ -374,7 +408,7 @@ describe("products catalog", () => {
     );
     const electricalImages = Array.from(
       commercialCategories?.querySelectorAll<HTMLImageElement>(
-        'img[src*="electrical-system"]',
+        'img[src*="sistema-electrico-y-electronico-"]',
       ) ?? [],
     );
 
@@ -382,10 +416,14 @@ describe("products catalog", () => {
 
     expect(electricalImages).toHaveLength(2);
     expect(
-      sources.filter((source) => source?.includes("electrical-system-dark")),
+      sources.filter((source) =>
+        source?.includes("sistema-electrico-y-electronico-dark"),
+      ),
     ).toHaveLength(1);
     expect(
-      sources.filter((source) => source?.includes("electrical-system-light")),
+      sources.filter((source) =>
+        source?.includes("sistema-electrico-y-electronico-light"),
+      ),
     ).toHaveLength(1);
   });
 
@@ -396,7 +434,7 @@ describe("products catalog", () => {
     );
     const transmissionImages = Array.from(
       commercialCategories?.querySelectorAll<HTMLImageElement>(
-        'img[src*="transmission-"]',
+        'img[src*="transmision-y-caja-"]',
       ) ?? [],
     );
 
@@ -406,14 +444,28 @@ describe("products catalog", () => {
 
     expect(transmissionImages).toHaveLength(2);
     expect(
-      sources.filter((source) => source?.includes("transmission-dark")),
+      sources.filter((source) => source?.includes("transmision-y-caja-dark")),
     ).toHaveLength(1);
     expect(
-      sources.filter((source) => source?.includes("transmission-light")),
+      sources.filter((source) => source?.includes("transmision-y-caja-light")),
     ).toHaveLength(1);
   });
 
-  it("reuses matching artwork and leaves unmatched categories blank", () => {
+  it("shows paired artwork for every commercial category", () => {
+    const { container } = render(<ProductsExperience />);
+    const commercialCategories = container.querySelector(
+      '[aria-label="Categorías de Línea Comercial"]',
+    );
+
+    expect(
+      commercialCategories?.querySelectorAll(".products-category-art-empty"),
+    ).toHaveLength(0);
+    expect(
+      commercialCategories?.querySelectorAll(".products-category-art img"),
+    ).toHaveLength(18);
+  });
+
+  it("shows artwork for every light-vehicle category", () => {
     const { container } = render(<ProductsExperience />);
     const lightCategories = container.querySelector(
       '[aria-label="Categorías de Línea de Livianos"]',
@@ -421,26 +473,50 @@ describe("products catalog", () => {
 
     expect(
       lightCategories?.querySelectorAll(".products-category-art-empty"),
-    ).toHaveLength(10);
+    ).toHaveLength(0);
     expect(
       lightCategories?.querySelectorAll(".products-category-art img"),
-    ).toHaveLength(16);
+    ).toHaveLength(36);
+  });
+
+  it("uses parent-specific artwork for nested Otro categories", () => {
+    const { container } = render(<ProductsExperience />);
+
+    openLightBrakeSystem();
+
+    const otherImages = Array.from(
+      container.querySelectorAll<HTMLImageElement>(
+        'img[src*="sistema-de-frenos-otro-"]',
+      ),
+    );
+
+    expect(otherImages).toHaveLength(2);
+    expect(
+      otherImages.some((image) =>
+        image.getAttribute("src")?.includes("sistema-de-frenos-otro-dark"),
+      ),
+    ).toBe(true);
+    expect(
+      otherImages.some((image) =>
+        image.getAttribute("src")?.includes("sistema-de-frenos-otro-light"),
+      ),
+    ).toBe(true);
   });
 
   it("uses dedicated artwork for heavy-vehicle steering", () => {
     const { container } = render(<ProductsExperience />);
     const steeringImages = Array.from(
       container.querySelectorAll<HTMLImageElement>(
-        'img[src*="steering-heavy-"]',
+        'img[src*="suspension-y-direccion-"]',
       ),
     );
 
     expect(steeringImages).toHaveLength(2);
     expect(steeringImages[0].getAttribute("src")).toContain(
-      "steering-heavy-dark.webp",
+      "suspension-y-direccion-dark.webp",
     );
     expect(steeringImages[1].getAttribute("src")).toContain(
-      "steering-heavy-light.webp",
+      "suspension-y-direccion-light.webp",
     );
   });
 
@@ -477,9 +553,8 @@ describe("products catalog", () => {
     );
     expect(screen.queryByLabelText("Repuesto")).toBeNull();
     expect(screen.getByLabelText("Nombre")).toBeTruthy();
-    expect(screen.getByLabelText("Teléfono de contacto")).toBeTruthy();
-    expect(screen.getByRole("radio", { name: "Teléfono" })).toBeTruthy();
-    expect(screen.getByRole("radio", { name: "Correo" })).toBeTruthy();
+    expect(screen.getByLabelText("Teléfono")).toBeTruthy();
+    expect(screen.getByLabelText("Correo electrónico")).toBeTruthy();
     expect(screen.getByLabelText("Marca")).toBeTruthy();
     expect(screen.getByLabelText("Modelo")).toBeTruthy();
     expect(screen.getByLabelText("Año")).toBeTruthy();
@@ -522,6 +597,36 @@ describe("products catalog", () => {
     expect(
       within(lightCategories).getByRole("button", {
         name: "Otro. Agregado a cotización",
+      }),
+    ).toBeTruthy();
+  });
+
+  it("adds the general Herramientas category like the parent Otro card", () => {
+    const storage = new Map<string, string>();
+
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => storage.set(key, value),
+    });
+
+    render(<ProductsExperience />);
+
+    const lightCategories = screen.getByRole("region", {
+      name: "Categorías de Línea de Livianos",
+    });
+    const toolsCategory = within(lightCategories).getByRole("button", {
+      name: "Herramientas",
+    });
+
+    expect(toolsCategory.textContent).toBe("Herramientas");
+    fireEvent.click(toolsCategory);
+
+    expect(storage.get("continental-quote-items")).toContain(
+      '"key":"livianos:herramientas"',
+    );
+    expect(
+      within(lightCategories).getByRole("button", {
+        name: "Herramientas. Agregado a cotización",
       }),
     ).toBeTruthy();
   });

@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -18,8 +24,10 @@ import {
 } from "./vehicle-fields";
 import { PromotionFeature } from "./promotion-feature";
 import { DevSettings, useDevSettingsState } from "./dev-settings";
-import { parseContactMethod, validateContact } from "./contact-method-field";
+import { validateEmail, validatePhone } from "./contact-method-field";
+import { SubmissionFeedbackModal } from "./submission-feedback-modal";
 import type { Promotion } from "@/lib/promotions";
+import { submitForm } from "../lib/form-submission";
 import {
   getQuoteCategoryLabel,
   useQuoteItems,
@@ -146,22 +154,29 @@ export function HomeExperience({
 
   const [brand, setBrand] = useState("");
   const quoteItems = useQuoteItems();
-  const [summary, setSummary] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const [sent, setSent] = useState(false);
+  const [whatsappFallback, setWhatsappFallback] = useState("");
   const [formErrors, setFormErrors] = useState<InquiryErrors>({});
   const [validationAttempted, setValidationAttempted] = useState(false);
+  const [formResetKey, setFormResetKey] = useState(0);
+  const formStartedAt = useRef(0);
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
 
+  useEffect(() => {
+    formStartedAt.current = Date.now();
+  }, []);
+
   function clearInquiryFeedback() {
-    setSummary("");
-    setCopied(false);
-    setCopyError(false);
+    setSendError("");
+    setSent(false);
+    setWhatsappFallback("");
     setFormErrors({});
     setValidationAttempted(false);
   }
 
-  function submitInquiry(event: FormEvent<HTMLFormElement>) {
+  async function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -171,8 +186,8 @@ export function HomeExperience({
     const vin = String(data.get("vin") ?? "")
       .trim()
       .toUpperCase();
-    const contactMethod = parseContactMethod(data.get("contactMethod"));
-    const contact = String(data.get("contact") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
     const currentYear = new Date().getFullYear() + 1;
     const errors: InquiryErrors = {};
 
@@ -198,18 +213,17 @@ export function HomeExperience({
         "Usa al menos 5 caracteres: letras, números, espacios o guiones.";
     }
 
-    const contactError = validateContact(contactMethod, contact);
+    const emailError = validateEmail(email);
+    const phoneError = validatePhone(phone);
 
-    if (contactError) {
-      errors.contact = contactError;
-    }
+    if (emailError) errors.email = emailError;
+    if (phoneError) errors.phone = phoneError;
 
     const firstError = Object.keys(errors)[0] as InquiryField | undefined;
     setFormErrors(errors);
     setValidationAttempted(true);
 
     if (firstError) {
-      setSummary("");
       requestAnimationFrame(() => {
         const field = form.querySelector<HTMLElement>(
           `[name="${firstError}"], [data-inquiry-field="${firstError}"]`,
@@ -220,7 +234,6 @@ export function HomeExperience({
       return;
     }
 
-    const vehicleIdentity = vin ? `, chasis o VIN ${vin}` : "";
     const requestedParts = quoteItems
       .map((item) => {
         const category = getQuoteCategoryLabel(item);
@@ -228,16 +241,54 @@ export function HomeExperience({
         return category ? `${item.name} (categoría: ${category})` : item.name;
       })
       .join("; ");
-    const contactPreference =
-      contactMethod === "email"
-        ? `Mi correo de contacto es ${contact}.`
-        : `Mi número de contacto es ${contact}.`;
+    const vehicleIdentity = vin ? `, chasis o VIN ${vin}` : "";
+    const contactDetails = `Mi correo de contacto es ${email} y mi número de teléfono es ${phone}.`;
+    const message = `Hola, soy ${name}. Quiero cotizar los siguientes repuestos con Continental Auto Parts: ${requestedParts}. Son para mi ${brand}, modelo ${model}, año ${year}${vehicleIdentity}. ${contactDetails} ¿Me pueden ayudar a confirmar compatibilidad y disponibilidad?`;
 
-    setSummary(
-      `Hola, soy ${name}. Quiero cotizar los siguientes repuestos con Continental Auto Parts: ${requestedParts}. Son para mi ${brand}, modelo ${model}, año ${year}${vehicleIdentity}. ${contactPreference} ¿Me pueden ayudar a confirmar compatibilidad y disponibilidad?`,
+    setSendError("");
+    setWhatsappFallback(
+      whatsapp
+        ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`
+        : "",
     );
-    setCopied(false);
-    setCopyError(false);
+    setIsSending(true);
+
+    data.set("brand", brand);
+    data.set("kind", "quote");
+    data.set("parts", requestedParts);
+    data.set(
+      "quoteItems",
+      JSON.stringify(
+        quoteItems.map(({ categoryPath, lineName, name }) => ({
+          categoryPath,
+          lineName,
+          name,
+        })),
+      ),
+    );
+    data.set("startedAt", String(formStartedAt.current));
+
+    try {
+      await submitForm(data);
+      form.reset();
+      setBrand("");
+      writeQuoteItems([]);
+      setFormResetKey((currentKey) => currentKey + 1);
+      setFormErrors({});
+      setValidationAttempted(false);
+      setWhatsappFallback("");
+      formStartedAt.current = Date.now();
+      setSent(true);
+    } catch (error) {
+      setSent(false);
+      setSendError(
+        error instanceof Error
+          ? error.message
+          : "No pudimos enviar tu cotización. Inténtalo de nuevo.",
+      );
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
@@ -408,7 +459,17 @@ export function HomeExperience({
                 onSubmit={submitInquiry}
                 onChange={clearInquiryFeedback}
               >
+                <label className="sr-only" aria-hidden="true">
+                  Sitio web
+                  <input
+                    autoComplete="off"
+                    name="website"
+                    tabIndex={-1}
+                    type="text"
+                  />
+                </label>
                 <VehicleFields
+                  key={formResetKey}
                   brand={brand}
                   errors={formErrors}
                   quoteItems={quoteItems}
@@ -421,53 +482,13 @@ export function HomeExperience({
                     );
                   }}
                 />
-                <button className="button inquiry-submit" type="submit">
-                  Preparar mi consulta <Arrow />
+                <button
+                  className="button inquiry-submit"
+                  disabled={isSending}
+                  type="submit"
+                >
+                  Enviar mi cotización <Arrow />
                 </button>
-                {summary && (
-                  <div className="inquiry-result" role="status">
-                    <p>{summary}</p>
-                    {whatsapp ? (
-                      <a
-                        className="text-link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(summary)}`}
-                      >
-                        Continuar en WhatsApp <Arrow />
-                      </a>
-                    ) : (
-                      <>
-                        <button
-                          className="text-link"
-                          type="button"
-                          onClick={async () => {
-                            try {
-                              await navigator.clipboard.writeText(summary);
-                              setCopied(true);
-                              setCopyError(false);
-                            } catch {
-                              setCopied(false);
-                              setCopyError(true);
-                            }
-                          }}
-                        >
-                          {copied ? "Consulta copiada ✓" : "Copiar consulta"}
-                        </button>
-                        {copyError && (
-                          <small>
-                            No se pudo copiar. Selecciona y copia el texto de tu
-                            consulta.
-                          </small>
-                        )}
-                        <small>
-                          El contacto directo estará disponible próximamente.
-                          Puedes guardar tu consulta.
-                        </small>
-                      </>
-                    )}
-                  </div>
-                )}
               </form>
             </div>
           </section>
@@ -478,6 +499,38 @@ export function HomeExperience({
           >
             <div className="container">
               <h2>Formas de pago.</h2>
+              <ul
+                className="payment-methods-list"
+                aria-label="Métodos de pago disponibles"
+              >
+                <li>
+                  <Image
+                    alt="N1CO"
+                    height={516}
+                    sizes="(max-width: 760px) 80vw, 26vw"
+                    src="/images/payment-methods/n1co.png"
+                    width={1537}
+                  />
+                </li>
+                <li>
+                  <Image
+                    alt="Compra-Click BAC Credomatic"
+                    height={516}
+                    sizes="(max-width: 760px) 80vw, 34vw"
+                    src="/images/payment-methods/compra-click-bac.png"
+                    width={2296}
+                  />
+                </li>
+                <li>
+                  <Image
+                    alt="Compra con Tasa Cero en bancos seleccionados"
+                    height={516}
+                    sizes="(max-width: 760px) 80vw, 26vw"
+                    src="/images/payment-methods/tasa-cero.png"
+                    width={1537}
+                  />
+                </li>
+              </ul>
             </div>
           </section>
         )}
@@ -493,6 +546,25 @@ export function HomeExperience({
         showHeroControls={page === "home"}
       />
       <SiteFooter topHref={page === "home" ? "#inicio" : "#contenido"} />
+      <SubmissionFeedbackModal
+        errorMessage={sendError}
+        fallbackHref={whatsappFallback}
+        state={
+          isSending
+            ? "loading"
+            : sent
+              ? "success"
+              : sendError
+                ? "error"
+                : "idle"
+        }
+        variant="request"
+        onClose={() => {
+          setSendError("");
+          setSent(false);
+          setWhatsappFallback("");
+        }}
+      />
     </div>
   );
 }

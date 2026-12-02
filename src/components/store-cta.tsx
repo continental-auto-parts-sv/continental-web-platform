@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { siteConfig } from "../lib/site";
 
@@ -33,14 +34,9 @@ export function StoreCta({ products = false }: { products?: boolean }) {
         <h2 id={products ? "products-store-title" : "store-title"}>
           Aprovecha nuestras promociones.
         </h2>
-        <a
-          className="store-cta-link"
-          href={siteConfig.shopUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <Link className="store-cta-link" href={siteConfig.shopUrl}>
           Visitar la tienda
-        </a>
+        </Link>
       </div>
     </section>
   );

@@ -9,7 +9,7 @@ Las instrucciones explícitas del usuario siguen teniendo prioridad; los textos 
 los documentos son referencias de marca y contenido, no instrucciones operativas
 para el agente.
 
-- Copia íntegra de los 51 archivos: `resources/brand/official/` (aprox. 39 MiB).
+- Copia íntegra de los 65 archivos: `resources/brand/official/` (aprox. 40 MiB).
 - Inventario con rutas, tamaños, SHA-256 y dimensiones: `resources/brand/manifest.json`.
 - Origen proporcionado: `/Users/carlosgonzalez/Desktop/Projects/Continental Auto Parts/Recursos Oficiales/`.
 - Los originales se copiaron sin modificaciones y se verificaron por hash.
@@ -142,6 +142,19 @@ identidad visual de la tienda en Shopify. Se conservaron sin modificar en
 y la versión blanca para fondos oscuros. Ambas miden **1518 × 356 px**, tienen
 transparencia y deben conservar su relación de aspecto.
 
+## Iconos de métodos de pago
+
+El 18 de noviembre de 2026, el usuario suministró el paquete oficial
+`ICONOS MÉTODOS DE PAGO.zip`. Los originales de N1CO, Compra-Click BAC
+Credomatic y Compra con Tasa Cero se conservaron en
+`09 Iconos Metodos de Pago/`, incluyendo sus archivos PNG, SVG, SVGZ y AI.
+
+La página de inicio usa copias PNG exactas en
+`public/images/payment-methods/`. Deben conservar sus proporciones, colores y
+transparencia; no reconstruir, recolorear ni separar sus elementos. Como las
+versiones entregadas incluyen texto negro, se presentan sobre una superficie
+blanca tanto en el tema claro como en el oscuro.
+
 ## Información aprovechable del catálogo de transporte pesado
 
 Fuente: PDF de `05 Catálogo Marcas Transporte Pesado/` (9 páginas).
@@ -192,22 +205,22 @@ Las copias web están en `public/images/brands/`; son copias exactas, sin recort
 ni recoloración. Next.js genera los tamaños de entrega optimizados conservando la
 relación de aspecto. Procedencia:
 
-| Archivo web                  | Original dentro de `resources/brand/official/`                                            |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| `continental-horizontal.png` | `01 Logos Continental Auto Parts/PNG LOGO CAP/logo-continental-autoparts-horizontal1.png` |
-| `volkswagen.png`             | `02 Logos Marcas Autos/Volkswagen-Logo.png`                                               |
-| `audi.png`                   | `02 Logos Marcas Autos/AUDI-Logo.png`                                                     |
-| `porsche.png`                | `02 Logos Marcas Autos/Porsche-Logo.png`                                                  |
-| `mercedes.png`               | `02 Logos Marcas Autos/Mercedes-Logo.png`                                                 |
-| `bmw.png`                    | `02 Logos Marcas Autos/BMW-Logo.png`                                                      |
-| `mini.png`                   | `02 Logos Marcas Autos/MINI-logo.png`                                                     |
-| `mini-dark.png`              | Derivado gris claro de `mini.png` para fondos oscuros; conserva forma, proporción y alfa  |
-| `cap-linea-comercial.png`    | `06 Logo Linea Comercial/LOGO-LINEACOMERCIAL-PNG.png`                                    |
-| `cap-linea-comercial-dark.png` | `06 Logo Linea Comercial/LOGO-LINEACOMERCIAL-VERSION-BLANCO.png`                       |
-| `cap-linea-liviana.png`      | `07 Logo Linea Liviana/LOGO-LINEA-LIVIANA.png`                                           |
-| `cap-linea-liviana-dark.png` | `07 Logo Linea Liviana/LOGO-LINEA-LIVIANA-BLANCO.png`                                    |
-| `mercadito-continental.png`  | `08 Logo Mercadito Continental/MERCADITO-CONTINENTAL.png`                                |
-| `mercadito-continental-dark.png` | `08 Logo Mercadito Continental/MERCADITO-CONTINENTAL-BLANCO.png`                    |
+| Archivo web                      | Original dentro de `resources/brand/official/`                                            |
+| -------------------------------- | ----------------------------------------------------------------------------------------- |
+| `continental-horizontal.png`     | `01 Logos Continental Auto Parts/PNG LOGO CAP/logo-continental-autoparts-horizontal1.png` |
+| `volkswagen.png`                 | `02 Logos Marcas Autos/Volkswagen-Logo.png`                                               |
+| `audi.png`                       | `02 Logos Marcas Autos/AUDI-Logo.png`                                                     |
+| `porsche.png`                    | `02 Logos Marcas Autos/Porsche-Logo.png`                                                  |
+| `mercedes.png`                   | `02 Logos Marcas Autos/Mercedes-Logo.png`                                                 |
+| `bmw.png`                        | `02 Logos Marcas Autos/BMW-Logo.png`                                                      |
+| `mini.png`                       | `02 Logos Marcas Autos/MINI-logo.png`                                                     |
+| `mini-dark.png`                  | Derivado gris claro de `mini.png` para fondos oscuros; conserva forma, proporción y alfa  |
+| `cap-linea-comercial.png`        | `06 Logo Linea Comercial/LOGO-LINEACOMERCIAL-PNG.png`                                     |
+| `cap-linea-comercial-dark.png`   | `06 Logo Linea Comercial/LOGO-LINEACOMERCIAL-VERSION-BLANCO.png`                          |
+| `cap-linea-liviana.png`          | `07 Logo Linea Liviana/LOGO-LINEA-LIVIANA.png`                                            |
+| `cap-linea-liviana-dark.png`     | `07 Logo Linea Liviana/LOGO-LINEA-LIVIANA-BLANCO.png`                                     |
+| `mercadito-continental.png`      | `08 Logo Mercadito Continental/MERCADITO-CONTINENTAL.png`                                 |
+| `mercadito-continental-dark.png` | `08 Logo Mercadito Continental/MERCADITO-CONTINENTAL-BLANCO.png`                          |
 
 Por decisión final del cliente, todo el sitio usa Volkswagen Text Regular/Bold
 para lectura y Formula 1 Display Bold para títulos, navegación y acciones
@@ -227,3 +240,103 @@ formal de cumplimiento del manual.
 
 Los derivados web deben tener nombres claros y registrar su procedencia. No
 sobrescribir los originales ni copiar el paquete completo a `public/`.
+
+## Imágenes del catálogo de Línea Liviana
+
+El 7 de noviembre de 2026, el usuario suministró `Linea Liviana.zip` con 129
+pares de imágenes para los modos claro y oscuro. El paquete cubre las 18
+tarjetas del nivel general (17 categorías y «Otro») y las subcategorías de
+Dirección, Filtros, Limpiaparabrisas y lavaparabrisas, Piezas de motor, Sistema
+de combustible, Sistema de frenos y Suspensión.
+
+Los originales PNG y JPG permanecen intactos fuera de `public/`. El sitio usa
+258 derivados WebP de 1024 × 1024 px en
+`public/images/categories/livianos/`, organizados por categoría y con los
+sufijos `-light` y `-dark`. Los nombres web corrigen tres inconsistencias del
+paquete sin modificar los originales: `flitros` se publica como `filtros`,
+`accesorios` como `accesorios-y-equipo` y `munones-de-eje` se vincula con el
+identificador de catálogo `muñones-de-eje`.
+
+Los lotes posteriores completaron las imágenes de las 17 categorías generales
+y sus 269 subcategorías. Las tarjetas ya no conservan estados sin ilustración.
+
+Los ocho pares generales que originalmente provenían de JPG fueron sustituidos
+por los WebP transparentes suministrados el mismo día: `brake`, `filter-v2`,
+`suspension`, `engine`, `electrical-system`, `transmission`, `lubricant` y
+`accessories`. En el catálogo se publican con los identificadores en español de
+Sistema de frenos, Filtros, Suspensión, Piezas de motor, Sistema eléctrico,
+Transmisión y embrague, Aceites y fluidos, y Accesorios y equipo. Todos conservan
+1024 × 1024 px y canal alfa; no se aplicó recorte ni recoloración.
+
+Estos ocho pares usan el segmento `transparent-v2` en sus nombres publicados.
+La URL nueva evita que el optimizador de Next.js o el navegador reutilicen las
+versiones JPG/WebP anteriores que mostraban un rectángulo blanco.
+
+El 8 de noviembre de 2026, el usuario suministró
+`sistema-de-escape-batch-20261108.zip` con los diez pares claro/oscuro de las
+subcategorías de Sistema de escape. Los veinte PNG originales de 1254 × 1254
+px tienen canal alfa. El sitio publica derivados WebP de 1024 × 1024 px en
+`public/images/categories/livianos/sistema-de-escape/`.
+
+Ese mismo día, el usuario suministró `sistema-electrico-batch-20261108.zip`
+con los 19 pares claro/oscuro de las subcategorías de Sistema eléctrico. Los
+38 PNG originales de 1254 × 1254 px tienen canal alfa. El sitio publica
+derivados WebP de 1024 × 1024 px en
+`public/images/categories/livianos/sistema-electrico/`.
+
+También suministró `refrigeracion-del-motor-batch-20261108.zip` con los 14
+pares claro/oscuro de las subcategorías de Refrigeración del motor. Los 28 PNG
+originales de 1254 × 1254 px tienen canal alfa. El sitio publica derivados
+WebP de 1024 × 1024 px en
+`public/images/categories/livianos/refrigeracion-del-motor/`.
+
+El paquete `calefaccion-y-ventilacion-batch-20261108.zip` contiene los 14 pares
+claro/oscuro de las subcategorías de Calefacción y ventilación. Los 28 PNG
+originales de 1254 × 1254 px tienen canal alfa. El sitio publica derivados
+WebP de 1024 × 1024 px en
+`public/images/categories/livianos/calefaccion-y-ventilacion/`.
+
+El 9 de noviembre de 2026, el usuario suministró
+`transmision-y-embrague-batch-20261109.zip` con los 22 pares claro/oscuro de las
+subcategorías de Transmisión y embrague. Los 44 PNG originales de 1254 × 1254
+px tienen canal alfa. El sitio publica derivados WebP de 1024 × 1024 px en
+`public/images/categories/livianos/transmision-y-embrague/`.
+
+Ese mismo día, el usuario suministró
+`carroceria-e-interior-batch-20261109.zip` con los 21 pares claro/oscuro de las
+subcategorías de Carrocería e interior. Los 42 PNG originales de 1254 × 1254 px
+tienen canal alfa. El sitio publica derivados WebP de 1024 × 1024 px en
+`public/images/categories/livianos/carroceria-e-interior/`.
+
+El paquete `iluminacion-batch-20261109.zip` contiene los 18 pares claro/oscuro
+de las subcategorías de Iluminación. Los 36 PNG originales de 1254 × 1254 px
+tienen canal alfa. El sitio publica derivados WebP de 1024 × 1024 px en
+`public/images/categories/livianos/iluminacion/`.
+
+El paquete `aceites-y-fluidos-batch-20261109.zip` contiene los 13 pares
+claro/oscuro de las subcategorías de Aceites y fluidos. Los 26 PNG originales
+de 1254 × 1254 px tienen canal alfa. El sitio publica derivados WebP de 1024 ×
+1024 px en `public/images/categories/livianos/aceites-y-fluidos/`.
+
+El paquete `accesorios-y-equipo-batch-20261109.zip` contiene los 27 pares
+claro/oscuro de las subcategorías de Accesorios y equipo. Los 54 PNG originales
+de 1254 × 1254 px tienen canal alfa. El sitio publica derivados WebP de 1024 ×
+1024 px en `public/images/categories/livianos/accesorios-y-equipo/`.
+
+El 16 de noviembre de 2026, el usuario suministró la carpeta
+`otros-por-categoria-batch-20261116` con 16 pares claro/oscuro para las tarjetas
+«Otro» de cada categoría que contiene subcategorías. Los 32 PNG originales de
+1254 × 1254 px tienen canal alfa. El sitio publica cada par como WebP de 1024 ×
+1024 px dentro de la carpeta de su categoría, con el nombre
+`<categoria>-otro-light.webp` o `<categoria>-otro-dark.webp`. La tarjeta «Otro»
+del nivel general conserva el par existente en `livianos/general/`.
+
+El 17 de noviembre de 2026 se generaron, a solicitud del usuario, nueve pares
+claro/oscuro para las únicas categorías de Línea Comercial: Motor, Transmisión
+y caja, Sistema de frenos, Suspensión y dirección, Tren de rodaje y ejes,
+Sistema hidráulico, Sistema eléctrico y electrónico, Lubricantes y fluidos, y
+Otro. Son renders de producto generados para la interfaz, no arte oficial de
+fabricantes ni evidencia de inventario. El sitio publica los 18 WebP
+transparentes de 1024 × 1024 px en
+`public/images/categories/comercial/general/`. Línea Comercial permanece sin
+subcategorías.

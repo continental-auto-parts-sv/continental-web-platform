@@ -9,8 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "format": "prettier --write \"{src,tests,sanity-studio}/**/*.{js,jsx,ts,tsx,css,scss}\"",
-    "format:check": "prettier --check \"{src,tests,sanity-studio}/**/*.{js,jsx,ts,tsx,css,scss}\"",
+    "format": "prettier --write \"{api,src,tests,sanity-studio}/**/*.{js,jsx,ts,tsx,css,scss}\" \"*.json\"",
+    "format:check": "prettier --check \"{api,src,tests,sanity-studio}/**/*.{js,jsx,ts,tsx,css,scss}\" \"*.json\"",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -25,6 +25,7 @@
     "next-sanity": "^13.4.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "resend": "6.35.0",
     "server-only": "^0.0.1"
   },
   "devDependencies": {

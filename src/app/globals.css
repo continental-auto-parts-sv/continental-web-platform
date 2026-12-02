@@ -568,28 +568,6 @@ h2 {
   justify-content: space-between;
 }
 
-.inquiry-result {
-  margin-top: 20px;
-  padding: 20px;
-  background: #fff;
-  color: var(--ink);
-  border-radius: 3px;
-}
-
-.inquiry-result p {
-  font-size: 15.6px;
-  line-height: 1.7;
-  margin-top: 0;
-}
-
-.inquiry-result small {
-  display: block;
-  font-size: 13.2px;
-  margin-top: 12px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
 footer.site-footer {
   padding: 64px 0 0;
   background: #252527;

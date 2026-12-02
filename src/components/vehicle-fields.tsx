@@ -9,7 +9,7 @@ import {
   type QuoteItem,
 } from "../lib/quote-cart";
 import { BrandLogo, brands } from "./brand-marquee";
-import { ContactMethodField } from "./contact-method-field";
+import { ContactFields } from "./contact-method-field";
 import { VehicleYearPicker } from "./vehicle-year-picker";
 
 const models: Record<string, string[]> = {
@@ -28,7 +28,7 @@ const models: Record<string, string[]> = {
 };
 
 export type InquiryField =
-  "brand" | "parts" | "name" | "model" | "year" | "vin" | "contact";
+  "brand" | "parts" | "name" | "email" | "phone" | "model" | "year" | "vin";
 
 export type InquiryErrors = Partial<Record<InquiryField, string>>;
 
@@ -217,11 +217,14 @@ export function VehicleFields({
             </small>
           )}
         </label>
-        <ContactMethodField
-          error={errors.contact}
+        <ContactFields
+          emailError={errors.email}
+          emailStep="04"
           idPrefix="inquiry"
           onEdit={onEdit}
-          step="04"
+          phoneError={errors.phone}
+          phoneStep="05"
+          validationAttempted={validationAttempted}
           variant="inquiry"
         />
         <label
@@ -230,7 +233,7 @@ export function VehicleFields({
           data-valid={validationAttempted && Boolean(model) && !errors.model}
         >
           <span className="field-label">
-            <span>05</span> Modelo
+            <span>06</span> Modelo
           </span>
           <span className="form-input-wrap">
             <input
@@ -268,7 +271,7 @@ export function VehicleFields({
           data-valid={validationAttempted && Boolean(year) && !errors.year}
         >
           <label htmlFor="vehicle-year" className="field-label">
-            <span>06</span> Año
+            <span>07</span> Año
           </label>
           <VehicleYearPicker
             describedBy={errors.year ? "year-error" : undefined}
@@ -291,7 +294,7 @@ export function VehicleFields({
           data-valid={validationAttempted && Boolean(vin) && !errors.vin}
         >
           <span className="field-label">
-            <span>07</span> Chasis o VIN <small>(opcional)</small>
+            <span>08</span> Chasis o VIN <small>(opcional)</small>
           </span>
           <span className="vin-input-wrap">
             <input

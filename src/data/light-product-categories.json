@@ -6,1229 +6,1465 @@
     {
       "id": "sistema-de-frenos",
       "name": "Sistema de frenos",
-      "artwork": "brake",
+      "artwork": "livianos/general/sistema-de-frenos-transparent-v2",
       "children": [
-        { "id": "discos-de-freno", "name": "Discos de freno", "artwork": "" },
+        {
+          "id": "discos-de-freno",
+          "name": "Discos de freno",
+          "artwork": "livianos/sistema-de-frenos/discos-de-freno"
+        },
         {
           "id": "pastillas-de-freno",
           "name": "Pastillas de freno",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/pastillas-de-freno"
         },
-        { "id": "pinzas-de-freno", "name": "Pinzas de freno", "artwork": "" },
+        {
+          "id": "pinzas-de-freno",
+          "name": "Pinzas de freno",
+          "artwork": "livianos/sistema-de-frenos/pinzas-de-freno"
+        },
         {
           "id": "protectores-de-freno",
           "name": "Protectores de freno",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/protectores-de-freno"
         },
         {
           "id": "accesorios-del-sistema-de-frenos",
           "name": "Accesorios del sistema de frenos",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/accesorios-del-sistema-de-frenos"
         },
         {
           "id": "sensores-de-desgaste-de-pastillas",
           "name": "Sensores de desgaste de pastillas",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/sensores-de-desgaste-de-pastillas"
         },
         {
           "id": "piezas-de-pinzas-de-freno",
           "name": "Piezas de pinzas de freno",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/piezas-de-pinzas-de-freno"
         },
         {
           "id": "piezas-del-freno-de-mano",
           "name": "Piezas del freno de mano",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/piezas-del-freno-de-mano"
         },
         {
           "id": "tambores-de-freno",
           "name": "Tambores de freno",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/tambores-de-freno"
         },
-        { "id": "zapatas-de-freno", "name": "Zapatas de freno", "artwork": "" },
+        {
+          "id": "zapatas-de-freno",
+          "name": "Zapatas de freno",
+          "artwork": "livianos/sistema-de-frenos/zapatas-de-freno"
+        },
         {
           "id": "cilindros-de-freno-de-rueda",
           "name": "Cilindros de freno de rueda",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/cilindros-de-freno-de-rueda"
         },
         {
           "id": "piezas-de-freno-de-tambor",
           "name": "Piezas de freno de tambor",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/piezas-de-freno-de-tambor"
         },
         {
           "id": "sensores-y-anillos-abs",
           "name": "Sensores y anillos ABS",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/sensores-y-anillos-abs"
         },
         {
           "id": "cilindros-maestros-de-freno",
           "name": "Cilindros maestros de freno",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/cilindros-maestros-de-freno"
         },
         {
           "id": "mangueras-de-freno",
           "name": "Mangueras de freno",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/mangueras-de-freno"
         },
         {
           "id": "cables-del-freno-de-estacionamiento",
           "name": "Cables del freno de estacionamiento",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/cables-del-freno-de-estacionamiento"
         },
         {
           "id": "conectores-de-lineas-de-freno",
           "name": "Conectores de líneas de freno",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/conectores-de-lineas-de-freno"
         },
-        { "id": "servofrenos", "name": "Servofrenos", "artwork": "" },
+        {
+          "id": "servofrenos",
+          "name": "Servofrenos",
+          "artwork": "livianos/sistema-de-frenos/servofrenos"
+        },
         {
           "id": "reguladores-de-potencia-de-frenado",
           "name": "Reguladores de potencia de frenado",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/reguladores-de-potencia-de-frenado"
         },
-        { "id": "lineas-de-freno", "name": "Líneas de freno", "artwork": "" },
+        {
+          "id": "lineas-de-freno",
+          "name": "Líneas de freno",
+          "artwork": "livianos/sistema-de-frenos/lineas-de-freno"
+        },
         {
           "id": "bombas-de-vacio-de-freno",
           "name": "Bombas de vacío de freno",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-frenos/bombas-de-vacio-de-freno"
         }
       ]
     },
     {
       "id": "filtros",
       "name": "Filtros",
-      "artwork": "filter-v2",
+      "artwork": "livianos/general/filtros-transparent-v2",
       "children": [
         {
           "id": "filtros-de-aceite",
           "name": "Filtros de aceite",
-          "artwork": ""
+          "artwork": "livianos/filtros/filtros-de-aceite"
         },
-        { "id": "filtros-de-aire", "name": "Filtros de aire", "artwork": "" },
+        {
+          "id": "filtros-de-aire",
+          "name": "Filtros de aire",
+          "artwork": "livianos/filtros/filtros-de-aire"
+        },
         {
           "id": "filtros-de-habitaculo",
           "name": "Filtros de habitáculo",
-          "artwork": ""
+          "artwork": "livianos/filtros/filtros-de-habitaculo"
         },
         {
           "id": "filtros-de-combustible",
           "name": "Filtros de combustible",
-          "artwork": ""
+          "artwork": "livianos/filtros/filtros-de-combustible"
         },
         {
           "id": "juegos-de-filtros",
           "name": "Juegos de filtros",
-          "artwork": ""
+          "artwork": "livianos/filtros/juegos-de-filtros"
         },
         {
           "id": "filtros-hidraulicos",
           "name": "Filtros hidráulicos",
-          "artwork": ""
+          "artwork": "livianos/filtros/filtros-hidraulicos"
         },
         {
           "id": "filtros-de-refrigerante",
           "name": "Filtros de refrigerante",
-          "artwork": ""
+          "artwork": "livianos/filtros/filtros-de-refrigerante"
         },
         {
           "id": "filtros-de-direccion-asistida",
           "name": "Filtros de dirección asistida",
-          "artwork": ""
+          "artwork": "livianos/filtros/filtros-de-direccion-asistida"
         }
       ]
     },
     {
       "id": "suspension",
       "name": "Suspensión",
-      "artwork": "suspension",
+      "artwork": "livianos/general/suspension-transparent-v2",
       "children": [
-        { "id": "amortiguadores", "name": "Amortiguadores", "artwork": "" },
+        {
+          "id": "amortiguadores",
+          "name": "Amortiguadores",
+          "artwork": "livianos/suspension/amortiguadores"
+        },
         {
           "id": "juegos-de-suspension",
           "name": "Juegos de suspensión",
-          "artwork": ""
+          "artwork": "livianos/suspension/juegos-de-suspension"
         },
         {
           "id": "resortes-helicoidales",
           "name": "Resortes helicoidales",
-          "artwork": ""
+          "artwork": "livianos/suspension/resortes-helicoidales"
         },
         {
           "id": "cojinetes-y-soportes-de-amortiguador",
           "name": "Cojinetes y soportes de amortiguador",
-          "artwork": ""
+          "artwork": "livianos/suspension/cojinetes-y-soportes-de-amortiguador"
         },
         {
           "id": "guardapolvos-de-amortiguador",
           "name": "Guardapolvos de amortiguador",
-          "artwork": ""
+          "artwork": "livianos/suspension/guardapolvos-de-amortiguador"
         },
         {
           "id": "cojinetes-de-rueda",
           "name": "Cojinetes de rueda",
-          "artwork": ""
+          "artwork": "livianos/suspension/cojinetes-de-rueda"
         },
-        { "id": "cubos-de-rueda", "name": "Cubos de rueda", "artwork": "" },
+        {
+          "id": "cubos-de-rueda",
+          "name": "Cubos de rueda",
+          "artwork": "livianos/suspension/cubos-de-rueda"
+        },
         {
           "id": "brazos-de-control",
           "name": "Brazos de control",
-          "artwork": ""
+          "artwork": "livianos/suspension/brazos-de-control"
         },
         {
           "id": "tuercas-pernos-y-esparragos-de-rueda",
           "name": "Tuercas, pernos y espárragos de rueda",
-          "artwork": ""
+          "artwork": "livianos/suspension/tuercas-pernos-y-esparragos-de-rueda"
         },
         {
           "id": "bieletas-de-barra-estabilizadora",
           "name": "Bieletas de barra estabilizadora",
-          "artwork": ""
+          "artwork": "livianos/suspension/bieletas-de-barra-estabilizadora"
         },
         {
           "id": "barras-estabilizadoras",
           "name": "Barras estabilizadoras",
-          "artwork": ""
+          "artwork": "livianos/suspension/barras-estabilizadoras"
         },
         {
           "id": "asientos-de-resorte",
           "name": "Asientos de resorte",
-          "artwork": ""
+          "artwork": "livianos/suspension/asientos-de-resorte"
         },
-        { "id": "rotulas", "name": "Rótulas", "artwork": "" },
+        {
+          "id": "rotulas",
+          "name": "Rótulas",
+          "artwork": "livianos/suspension/rotulas"
+        },
         {
           "id": "bujes-de-suspension",
           "name": "Bujes de suspensión",
-          "artwork": ""
+          "artwork": "livianos/suspension/bujes-de-suspension"
         },
         {
           "id": "resortes-neumaticos",
           "name": "Resortes neumáticos",
-          "artwork": ""
+          "artwork": "livianos/suspension/resortes-neumaticos"
         },
         {
           "id": "manguetas-de-direccion",
           "name": "Manguetas de dirección",
-          "artwork": ""
+          "artwork": "livianos/suspension/manguetas-de-direccion"
         },
-        { "id": "ballestas", "name": "Ballestas", "artwork": "" },
-        { "id": "muñones-de-eje", "name": "Muñones de eje", "artwork": "" },
+        {
+          "id": "ballestas",
+          "name": "Ballestas",
+          "artwork": "livianos/suspension/ballestas"
+        },
+        {
+          "id": "muñones-de-eje",
+          "name": "Muñones de eje",
+          "artwork": "livianos/suspension/munones-de-eje"
+        },
         {
           "id": "juegos-de-reparacion-de-suspension",
           "name": "Juegos de reparación de suspensión",
-          "artwork": ""
+          "artwork": "livianos/suspension/juegos-de-reparacion-de-suspension"
         },
         {
           "id": "esferas-de-suspension",
           "name": "Esferas de suspensión",
-          "artwork": ""
+          "artwork": "livianos/suspension/esferas-de-suspension"
         },
         {
           "id": "separadores-de-rueda",
           "name": "Separadores de rueda",
-          "artwork": ""
+          "artwork": "livianos/suspension/separadores-de-rueda"
         },
         {
           "id": "carcasas-de-cojinete-de-rueda",
           "name": "Carcasas de cojinete de rueda",
-          "artwork": ""
+          "artwork": "livianos/suspension/carcasas-de-cojinete-de-rueda"
         },
-        { "id": "vigas-de-eje", "name": "Vigas de eje", "artwork": "" }
+        {
+          "id": "vigas-de-eje",
+          "name": "Vigas de eje",
+          "artwork": "livianos/suspension/vigas-de-eje"
+        }
       ]
     },
     {
       "id": "direccion",
       "name": "Dirección",
-      "artwork": "",
+      "artwork": "livianos/general/direccion",
       "children": [
         {
           "id": "terminales-de-direccion",
           "name": "Terminales de dirección",
-          "artwork": ""
+          "artwork": "livianos/direccion/terminales-de-direccion"
         },
         {
           "id": "conjuntos-de-barras-de-direccion",
           "name": "Conjuntos de barras de dirección",
-          "artwork": ""
+          "artwork": "livianos/direccion/conjuntos-de-barras-de-direccion"
         },
         {
           "id": "cremalleras-de-direccion",
           "name": "Cremalleras de dirección",
-          "artwork": ""
+          "artwork": "livianos/direccion/cremalleras-de-direccion"
         },
         {
           "id": "bombas-de-direccion-asistida",
           "name": "Bombas de dirección asistida",
-          "artwork": ""
+          "artwork": "livianos/direccion/bombas-de-direccion-asistida"
         },
         {
           "id": "fuelles-de-cremallera-de-direccion",
           "name": "Fuelles de cremallera de dirección",
-          "artwork": ""
+          "artwork": "livianos/direccion/fuelles-de-cremallera-de-direccion"
         },
         {
           "id": "brazos-de-direccion",
           "name": "Brazos de dirección",
-          "artwork": ""
+          "artwork": "livianos/direccion/brazos-de-direccion"
         },
         {
           "id": "mangueras-de-direccion",
           "name": "Mangueras de dirección",
-          "artwork": ""
+          "artwork": "livianos/direccion/mangueras-de-direccion"
         },
         {
           "id": "columnas-de-direccion",
           "name": "Columnas de dirección",
-          "artwork": ""
+          "artwork": "livianos/direccion/columnas-de-direccion"
         },
         {
           "id": "amortiguadores-de-direccion",
           "name": "Amortiguadores de dirección",
-          "artwork": ""
+          "artwork": "livianos/direccion/amortiguadores-de-direccion"
         },
         {
           "id": "depositos-de-direccion-asistida",
           "name": "Depósitos de dirección asistida",
-          "artwork": ""
+          "artwork": "livianos/direccion/depositos-de-direccion-asistida"
         },
         {
           "id": "bloqueos-de-direccion",
           "name": "Bloqueos de dirección",
-          "artwork": ""
+          "artwork": "livianos/direccion/bloqueos-de-direccion"
         },
         {
           "id": "soportes-de-cremallera-de-direccion",
           "name": "Soportes de cremallera de dirección",
-          "artwork": ""
+          "artwork": "livianos/direccion/soportes-de-cremallera-de-direccion"
         }
       ]
     },
     {
       "id": "limpiaparabrisas-y-lavaparabrisas",
       "name": "Limpiaparabrisas y lavaparabrisas",
-      "artwork": "",
+      "artwork": "livianos/general/limpiaparabrisas-y-lavaparabrisas",
       "children": [
         {
           "id": "escobillas-limpiaparabrisas",
           "name": "Escobillas limpiaparabrisas",
-          "artwork": ""
+          "artwork": "livianos/limpiaparabrisas-y-lavaparabrisas/escobillas-limpiaparabrisas"
         },
         {
           "id": "motores-de-limpiaparabrisas",
           "name": "Motores de limpiaparabrisas",
-          "artwork": ""
+          "artwork": "livianos/limpiaparabrisas-y-lavaparabrisas/motores-de-limpiaparabrisas"
         },
         {
           "id": "bombas-de-lavaparabrisas",
           "name": "Bombas de lavaparabrisas",
-          "artwork": ""
+          "artwork": "livianos/limpiaparabrisas-y-lavaparabrisas/bombas-de-lavaparabrisas"
         },
         {
           "id": "mecanismos-de-limpiaparabrisas",
           "name": "Mecanismos de limpiaparabrisas",
-          "artwork": ""
+          "artwork": "livianos/limpiaparabrisas-y-lavaparabrisas/mecanismos-de-limpiaparabrisas"
         },
         {
           "id": "bombas-y-boquillas-lavafaros",
           "name": "Bombas y boquillas lavafaros",
-          "artwork": ""
+          "artwork": "livianos/limpiaparabrisas-y-lavaparabrisas/bombas-y-boquillas-lavafaros"
         },
         {
           "id": "brazos-de-limpiaparabrisas",
           "name": "Brazos de limpiaparabrisas",
-          "artwork": ""
+          "artwork": "livianos/limpiaparabrisas-y-lavaparabrisas/brazos-de-limpiaparabrisas"
         },
         {
           "id": "boquillas-de-lavaparabrisas",
           "name": "Boquillas de lavaparabrisas",
-          "artwork": ""
+          "artwork": "livianos/limpiaparabrisas-y-lavaparabrisas/boquillas-de-lavaparabrisas"
         },
         {
           "id": "depositos-de-liquido-lavaparabrisas",
           "name": "Depósitos de líquido lavaparabrisas",
-          "artwork": ""
+          "artwork": "livianos/limpiaparabrisas-y-lavaparabrisas/depositos-de-liquido-lavaparabrisas"
         }
       ]
     },
     {
       "id": "piezas-de-motor",
       "name": "Piezas de motor",
-      "artwork": "engine",
+      "artwork": "livianos/general/piezas-de-motor-transparent-v2",
       "children": [
         {
           "id": "juegos-de-correa-de-distribucion",
           "name": "Juegos de correa de distribución",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/juegos-de-correa-de-distribucion"
         },
         {
           "id": "juntas-y-sellos-de-motor",
           "name": "Juntas y sellos de motor",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/juntas-y-sellos-de-motor"
         },
         {
           "id": "juegos-de-cadena-de-distribucion",
           "name": "Juegos de cadena de distribución",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/juegos-de-cadena-de-distribucion"
         },
         {
           "id": "cuerpos-de-aceleracion",
           "name": "Cuerpos de aceleración",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/cuerpos-de-aceleracion"
         },
         {
           "id": "correas-y-cadenas-de-motor",
           "name": "Correas y cadenas de motor",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/correas-y-cadenas-de-motor"
         },
         {
           "id": "tensores-poleas-y-amortiguadores",
           "name": "Tensores, poleas y amortiguadores",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/tensores-poleas-y-amortiguadores"
         },
         {
           "id": "juegos-de-correa-trapezoidal-y-multicanal",
           "name": "Juegos de correa trapezoidal y multicanal",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/juegos-de-correa-trapezoidal-y-multicanal"
         },
-        { "id": "turbocompresores", "name": "Turbocompresores", "artwork": "" },
+        {
+          "id": "turbocompresores",
+          "name": "Turbocompresores",
+          "artwork": "livianos/piezas-de-motor/turbocompresores"
+        },
         {
           "id": "mangueras-de-turbocompresor",
           "name": "Mangueras de turbocompresor",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/mangueras-de-turbocompresor"
         },
         {
           "id": "piezas-de-turbocompresor",
           "name": "Piezas de turbocompresor",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/piezas-de-turbocompresor"
         },
-        { "id": "piezas-de-culata", "name": "Piezas de culata", "artwork": "" },
+        {
+          "id": "piezas-de-culata",
+          "name": "Piezas de culata",
+          "artwork": "livianos/piezas-de-motor/piezas-de-culata"
+        },
         {
           "id": "bloque-de-motor-y-ciguenal",
           "name": "Bloque de motor y cigüeñal",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/bloque-de-motor-y-ciguenal"
         },
         {
           "id": "lubricacion-del-motor",
           "name": "Lubricación del motor",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/lubricacion-del-motor"
         },
-        { "id": "sistema-egr", "name": "Sistema EGR", "artwork": "" },
+        {
+          "id": "sistema-egr",
+          "name": "Sistema EGR",
+          "artwork": "livianos/piezas-de-motor/sistema-egr"
+        },
         {
           "id": "colectores-de-admision",
           "name": "Colectores de admisión",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/colectores-de-admision"
         },
         {
           "id": "mangueras-de-suministro-de-aire",
           "name": "Mangueras de suministro de aire",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/mangueras-de-suministro-de-aire"
         },
         {
           "id": "soportes-de-motor",
           "name": "Soportes de motor",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/soportes-de-motor"
         },
         {
           "id": "cables-de-acelerador",
           "name": "Cables de acelerador",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/cables-de-acelerador"
         },
         {
           "id": "valvulas-de-control-de-ralenti",
           "name": "Válvulas de control de ralentí",
-          "artwork": ""
+          "artwork": "livianos/piezas-de-motor/valvulas-de-control-de-ralenti"
         }
       ]
     },
     {
       "id": "sistema-de-combustible",
       "name": "Sistema de combustible",
-      "artwork": "",
+      "artwork": "livianos/general/sistema-de-combustible",
       "children": [
         {
           "id": "boquillas-de-inyector",
           "name": "Boquillas de inyector",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/boquillas-de-inyector"
         },
         {
           "id": "piezas-de-inyectores-y-boquillas",
           "name": "Piezas de inyectores y boquillas",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/piezas-de-inyectores-y-boquillas"
         },
         {
           "id": "bombas-de-combustible-y-piezas",
           "name": "Bombas de combustible y piezas",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/bombas-de-combustible-y-piezas"
         },
         {
           "id": "juntas-y-sellos-del-sistema-de-combustible",
           "name": "Juntas y sellos del sistema de combustible",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/juntas-y-sellos-del-sistema-de-combustible"
         },
         {
           "id": "depositos-de-combustible",
           "name": "Depósitos de combustible",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/depositos-de-combustible"
         },
         {
           "id": "bombas-de-alta-presion",
           "name": "Bombas de alta presión",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/bombas-de-alta-presion"
         },
         {
           "id": "lineas-y-mangueras-de-combustible",
           "name": "Líneas y mangueras de combustible",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/lineas-y-mangueras-de-combustible"
         },
         {
           "id": "valvulas-del-sistema-de-combustible",
           "name": "Válvulas del sistema de combustible",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/valvulas-del-sistema-de-combustible"
         },
         {
           "id": "juegos-de-reparacion-de-boquillas-de-inyector",
           "name": "Juegos de reparación de boquillas de inyector",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/juegos-de-reparacion-de-boquillas-de-inyector"
         },
         {
           "id": "reguladores-de-presion-de-combustible",
           "name": "Reguladores de presión de combustible",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/reguladores-de-presion-de-combustible"
         },
         {
           "id": "instrumentos-y-medidores-de-combustible",
           "name": "Instrumentos y medidores de combustible",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/instrumentos-y-medidores-de-combustible"
         },
         {
           "id": "piezas-de-carburador",
           "name": "Piezas de carburador",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/piezas-de-carburador"
         },
         {
           "id": "sensores-de-agua-en-combustible",
           "name": "Sensores de agua en combustible",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/sensores-de-agua-en-combustible"
         },
         {
           "id": "juegos-de-reparacion-de-bomba-de-combustible",
           "name": "Juegos de reparación de bomba de combustible",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/juegos-de-reparacion-de-bomba-de-combustible"
         },
         {
           "id": "bombas-de-inyeccion-de-aire-secundario",
           "name": "Bombas de inyección de aire secundario",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/bombas-de-inyeccion-de-aire-secundario"
         },
         {
           "id": "depositos-de-adblue",
           "name": "Depósitos de AdBlue",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/depositos-de-adblue"
         },
         {
           "id": "modulos-dosificadores-de-adblue",
           "name": "Módulos dosificadores de AdBlue",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/modulos-dosificadores-de-adblue"
         },
         {
           "id": "valvulas-inyectoras-de-adblue",
           "name": "Válvulas inyectoras de AdBlue",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/valvulas-inyectoras-de-adblue"
         },
         {
           "id": "modulos-de-alimentacion-de-adblue",
           "name": "Módulos de alimentación de AdBlue",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/modulos-de-alimentacion-de-adblue"
         },
         {
           "id": "sensores-nox-y-adblue",
           "name": "Sensores NOx y AdBlue",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-combustible/sensores-nox-y-adblue"
         }
       ]
     },
     {
       "id": "sistema-de-escape",
       "name": "Sistema de escape",
-      "artwork": "",
+      "artwork": "livianos/general/sistema-de-escape",
       "children": [
-        { "id": "silenciadores", "name": "Silenciadores", "artwork": "" },
-        { "id": "tubos-de-escape", "name": "Tubos de escape", "artwork": "" },
+        {
+          "id": "silenciadores",
+          "name": "Silenciadores",
+          "artwork": "livianos/sistema-de-escape/silenciadores"
+        },
+        {
+          "id": "tubos-de-escape",
+          "name": "Tubos de escape",
+          "artwork": "livianos/sistema-de-escape/tubos-de-escape"
+        },
         {
           "id": "convertidores-cataliticos",
           "name": "Convertidores catalíticos",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-escape/convertidores-cataliticos"
         },
         {
           "id": "colectores-de-escape",
           "name": "Colectores de escape",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-escape/colectores-de-escape"
         },
         {
           "id": "filtros-de-particulas-diesel-dpf",
           "name": "Filtros de partículas diésel (DPF)",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-escape/filtros-de-particulas-diesel-dpf"
         },
-        { "id": "juntas-de-escape", "name": "Juntas de escape", "artwork": "" },
-        { "id": "sensores-lambda", "name": "Sensores lambda", "artwork": "" },
+        {
+          "id": "juntas-de-escape",
+          "name": "Juntas de escape",
+          "artwork": "livianos/sistema-de-escape/juntas-de-escape"
+        },
+        {
+          "id": "sensores-lambda",
+          "name": "Sensores lambda",
+          "artwork": "livianos/sistema-de-escape/sensores-lambda"
+        },
         {
           "id": "piezas-de-montaje-del-escape",
           "name": "Piezas de montaje del escape",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-escape/piezas-de-montaje-del-escape"
         },
         {
           "id": "sensores-del-sistema-de-escape",
           "name": "Sensores del sistema de escape",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-escape/sensores-del-sistema-de-escape"
         },
         {
           "id": "valvulas-del-sistema-de-escape",
           "name": "Válvulas del sistema de escape",
-          "artwork": ""
+          "artwork": "livianos/sistema-de-escape/valvulas-del-sistema-de-escape"
         }
       ]
     },
     {
       "id": "sistema-electrico",
       "name": "Sistema eléctrico",
-      "artwork": "electrical-system",
+      "artwork": "livianos/general/sistema-electrico-transparent-v2",
       "children": [
-        { "id": "alternadores", "name": "Alternadores", "artwork": "" },
+        {
+          "id": "alternadores",
+          "name": "Alternadores",
+          "artwork": "livianos/sistema-electrico/alternadores"
+        },
         {
           "id": "poleas-libres-de-alternador",
           "name": "Poleas libres de alternador",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/poleas-libres-de-alternador"
         },
-        { "id": "sensores", "name": "Sensores", "artwork": "" },
-        { "id": "bujias", "name": "Bujías", "artwork": "" },
+        {
+          "id": "sensores",
+          "name": "Sensores",
+          "artwork": "livianos/sistema-electrico/sensores"
+        },
+        {
+          "id": "bujias",
+          "name": "Bujías",
+          "artwork": "livianos/sistema-electrico/bujias"
+        },
         {
           "id": "motores-de-arranque",
           "name": "Motores de arranque",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/motores-de-arranque"
         },
         {
           "id": "bujias-de-precalentamiento",
           "name": "Bujías de precalentamiento",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/bujias-de-precalentamiento"
         },
         {
           "id": "bobinas-de-encendido",
           "name": "Bobinas de encendido",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/bobinas-de-encendido"
         },
-        { "id": "interruptores", "name": "Interruptores", "artwork": "" },
-        { "id": "cables-de-bujia", "name": "Cables de bujía", "artwork": "" },
+        {
+          "id": "interruptores",
+          "name": "Interruptores",
+          "artwork": "livianos/sistema-electrico/interruptores"
+        },
+        {
+          "id": "cables-de-bujia",
+          "name": "Cables de bujía",
+          "artwork": "livianos/sistema-electrico/cables-de-bujia"
+        },
         {
           "id": "piezas-del-distribuidor-de-encendido",
           "name": "Piezas del distribuidor de encendido",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/piezas-del-distribuidor-de-encendido"
         },
         {
           "id": "piezas-de-alternador",
           "name": "Piezas de alternador",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/piezas-de-alternador"
         },
         {
           "id": "reguladores-de-alternador",
           "name": "Reguladores de alternador",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/reguladores-de-alternador"
         },
         {
           "id": "piezas-del-motor-de-arranque",
           "name": "Piezas del motor de arranque",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/piezas-del-motor-de-arranque"
         },
         {
           "id": "unidades-de-control",
           "name": "Unidades de control",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/unidades-de-control"
         },
         {
           "id": "valvulas-solenoides",
           "name": "Válvulas solenoides",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/valvulas-solenoides"
         },
         {
           "id": "interruptores-solenoides",
           "name": "Interruptores solenoides",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/interruptores-solenoides"
         },
-        { "id": "bocinas-de-aire", "name": "Bocinas de aire", "artwork": "" },
+        {
+          "id": "bocinas-de-aire",
+          "name": "Bocinas de aire",
+          "artwork": "livianos/sistema-electrico/bocinas-de-aire"
+        },
         {
           "id": "arneses-electricos",
           "name": "Arneses eléctricos",
-          "artwork": ""
+          "artwork": "livianos/sistema-electrico/arneses-electricos"
         },
-        { "id": "cintas-de-airbag", "name": "Cintas de airbag", "artwork": "" }
+        {
+          "id": "cintas-de-airbag",
+          "name": "Cintas de airbag",
+          "artwork": "livianos/sistema-electrico/cintas-de-airbag"
+        }
       ]
     },
     {
       "id": "refrigeracion-del-motor",
       "name": "Refrigeración del motor",
-      "artwork": "",
+      "artwork": "livianos/general/refrigeracion-del-motor",
       "children": [
-        { "id": "bombas-de-agua", "name": "Bombas de agua", "artwork": "" },
+        {
+          "id": "bombas-de-agua",
+          "name": "Bombas de agua",
+          "artwork": "livianos/refrigeracion-del-motor/bombas-de-agua"
+        },
         {
           "id": "juntas-y-sellos-del-sistema-de-refrigeracion",
           "name": "Juntas y sellos del sistema de refrigeración",
-          "artwork": ""
+          "artwork": "livianos/refrigeracion-del-motor/juntas-y-sellos-del-sistema-de-refrigeracion"
         },
         {
           "id": "poleas-de-bomba-de-agua",
           "name": "Poleas de bomba de agua",
-          "artwork": ""
+          "artwork": "livianos/refrigeracion-del-motor/poleas-de-bomba-de-agua"
         },
         {
           "id": "radiadores-de-refrigeracion",
           "name": "Radiadores de refrigeración",
-          "artwork": ""
+          "artwork": "livianos/refrigeracion-del-motor/radiadores-de-refrigeracion"
         },
         {
           "id": "mangueras-y-tubos-de-radiador",
           "name": "Mangueras y tubos de radiador",
-          "artwork": ""
+          "artwork": "livianos/refrigeracion-del-motor/mangueras-y-tubos-de-radiador"
         },
         {
           "id": "ventiladores-de-radiador",
           "name": "Ventiladores de radiador",
-          "artwork": ""
+          "artwork": "livianos/refrigeracion-del-motor/ventiladores-de-radiador"
         },
-        { "id": "intercoolers", "name": "Intercoolers", "artwork": "" },
-        { "id": "termostatos", "name": "Termostatos", "artwork": "" },
+        {
+          "id": "intercoolers",
+          "name": "Intercoolers",
+          "artwork": "livianos/refrigeracion-del-motor/intercoolers"
+        },
+        {
+          "id": "termostatos",
+          "name": "Termostatos",
+          "artwork": "livianos/refrigeracion-del-motor/termostatos"
+        },
         {
           "id": "depositos-de-expansion-de-refrigerante",
           "name": "Depósitos de expansión de refrigerante",
-          "artwork": ""
+          "artwork": "livianos/refrigeracion-del-motor/depositos-de-expansion-de-refrigerante"
         },
-        { "id": "anticongelante", "name": "Anticongelante", "artwork": "" },
+        {
+          "id": "anticongelante",
+          "name": "Anticongelante",
+          "artwork": "livianos/refrigeracion-del-motor/anticongelante"
+        },
         {
           "id": "sensores-y-reles-del-sistema-de-refrigeracion",
           "name": "Sensores y relés del sistema de refrigeración",
-          "artwork": ""
+          "artwork": "livianos/refrigeracion-del-motor/sensores-y-reles-del-sistema-de-refrigeracion"
         },
         {
           "id": "soportes-de-radiador",
           "name": "Soportes de radiador",
-          "artwork": ""
+          "artwork": "livianos/refrigeracion-del-motor/soportes-de-radiador"
         },
         {
           "id": "enfriadores-y-tuberias-de-aceite",
           "name": "Enfriadores y tuberías de aceite",
-          "artwork": ""
+          "artwork": "livianos/refrigeracion-del-motor/enfriadores-y-tuberias-de-aceite"
         },
         {
           "id": "bridas-de-refrigerante",
           "name": "Bridas de refrigerante",
-          "artwork": ""
+          "artwork": "livianos/refrigeracion-del-motor/bridas-de-refrigerante"
         }
       ]
     },
     {
       "id": "calefaccion-y-ventilacion",
       "name": "Calefacción y ventilación",
-      "artwork": "",
+      "artwork": "livianos/general/calefaccion-y-ventilacion",
       "children": [
         {
           "id": "compresores-de-aire-acondicionado",
           "name": "Compresores de aire acondicionado",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/compresores-de-aire-acondicionado"
         },
         {
           "id": "condensadores-de-aire-acondicionado",
           "name": "Condensadores de aire acondicionado",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/condensadores-de-aire-acondicionado"
         },
         {
           "id": "secadores-de-aire-acondicionado",
           "name": "Secadores de aire acondicionado",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/secadores-de-aire-acondicionado"
         },
         {
           "id": "motores-del-ventilador-interior",
           "name": "Motores del ventilador interior",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/motores-del-ventilador-interior"
         },
         {
           "id": "intercambiadores-de-calor",
           "name": "Intercambiadores de calor",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/intercambiadores-de-calor"
         },
         {
           "id": "mangueras-de-calefaccion",
           "name": "Mangueras de calefacción",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/mangueras-de-calefaccion"
         },
         {
           "id": "calefactores-de-estacionamiento",
           "name": "Calefactores de estacionamiento",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/calefactores-de-estacionamiento"
         },
-        { "id": "evaporadores", "name": "Evaporadores", "artwork": "" },
+        {
+          "id": "evaporadores",
+          "name": "Evaporadores",
+          "artwork": "livianos/calefaccion-y-ventilacion/evaporadores"
+        },
         {
           "id": "mangueras-y-tuberias-de-aire-acondicionado",
           "name": "Mangueras y tuberías de aire acondicionado",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/mangueras-y-tuberias-de-aire-acondicionado"
         },
         {
           "id": "reles-de-aire-acondicionado",
           "name": "Relés de aire acondicionado",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/reles-de-aire-acondicionado"
         },
         {
           "id": "interruptores-y-actuadores-de-aire-acondicionado",
           "name": "Interruptores y actuadores de aire acondicionado",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/interruptores-y-actuadores-de-aire-acondicionado"
         },
         {
           "id": "sensores-de-temperatura-exterior-e-interior",
           "name": "Sensores de temperatura exterior e interior",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/sensores-de-temperatura-exterior-e-interior"
         },
         {
           "id": "unidades-de-control-y-valvulas-de-aire-acondicionado",
           "name": "Unidades de control y válvulas de aire acondicionado",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/unidades-de-control-y-valvulas-de-aire-acondicionado"
         },
         {
           "id": "unidades-de-control-y-valvulas-de-calefaccion",
           "name": "Unidades de control y válvulas de calefacción",
-          "artwork": ""
+          "artwork": "livianos/calefaccion-y-ventilacion/unidades-de-control-y-valvulas-de-calefaccion"
         }
       ]
     },
     {
       "id": "transmision-y-embrague",
       "name": "Transmisión y embrague",
-      "artwork": "transmission",
+      "artwork": "livianos/general/transmision-y-embrague-transparent-v2",
       "children": [
         {
           "id": "juegos-de-embrague",
           "name": "Juegos de embrague",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/juegos-de-embrague"
         },
-        { "id": "semiejes", "name": "Semiejes", "artwork": "" },
+        {
+          "id": "semiejes",
+          "name": "Semiejes",
+          "artwork": "livianos/transmision-y-embrague/semiejes"
+        },
         {
           "id": "volantes-de-motor",
           "name": "Volantes de motor",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/volantes-de-motor"
         },
         {
           "id": "juntas-homocineticas",
           "name": "Juntas homocinéticas",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/juntas-homocineticas"
         },
         {
           "id": "guardapolvos-de-junta-homocinetica",
           "name": "Guardapolvos de junta homocinética",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/guardapolvos-de-junta-homocinetica"
         },
         {
           "id": "piezas-individuales-de-embrague",
           "name": "Piezas individuales de embrague",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/piezas-individuales-de-embrague"
         },
         {
           "id": "juegos-de-cambio-de-aceite-de-transmision",
           "name": "Juegos de cambio de aceite de transmisión",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/juegos-de-cambio-de-aceite-de-transmision"
         },
         {
           "id": "juntas-universales-y-flexibles",
           "name": "Juntas universales y flexibles",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/juntas-universales-y-flexibles"
         },
         {
           "id": "juntas-y-sellos-de-transmision",
           "name": "Juntas y sellos de transmisión",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/juntas-y-sellos-de-transmision"
         },
         {
           "id": "ejes-de-transmision",
           "name": "Ejes de transmisión",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/ejes-de-transmision"
         },
         {
           "id": "cojinetes-centrales-del-eje-de-transmision",
           "name": "Cojinetes centrales del eje de transmisión",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/cojinetes-centrales-del-eje-de-transmision"
         },
         {
           "id": "cilindros-maestros-de-embrague",
           "name": "Cilindros maestros de embrague",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/cilindros-maestros-de-embrague"
         },
         {
           "id": "varillajes-y-juegos-de-reparacion-del-selector",
           "name": "Varillajes y juegos de reparación del selector",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/varillajes-y-juegos-de-reparacion-del-selector"
         },
         {
           "id": "soportes-de-transmision",
           "name": "Soportes de transmisión",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/soportes-de-transmision"
         },
         {
           "id": "enfriadores-de-aceite-de-transmision",
           "name": "Enfriadores de aceite de transmisión",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/enfriadores-de-aceite-de-transmision"
         },
         {
           "id": "tripodes-de-semieje",
           "name": "Trípodes de semieje",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/tripodes-de-semieje"
         },
         {
           "id": "pernos-y-tuercas-de-semieje",
           "name": "Pernos y tuercas de semieje",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/pernos-y-tuercas-de-semieje"
         },
         {
           "id": "carcasas-de-transmision",
           "name": "Carcasas de transmisión",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/carcasas-de-transmision"
         },
         {
           "id": "cojinetes-piloto-de-embrague",
           "name": "Cojinetes piloto de embrague",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/cojinetes-piloto-de-embrague"
         },
         {
           "id": "ejes-de-tacometro",
           "name": "Ejes de tacómetro",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/ejes-de-tacometro"
         },
         {
           "id": "carteres-de-aceite-de-transmision-automatica",
           "name": "Cárteres de aceite de transmisión automática",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/carteres-de-aceite-de-transmision-automatica"
         },
         {
           "id": "piezas-de-diferencial",
           "name": "Piezas de diferencial",
-          "artwork": ""
+          "artwork": "livianos/transmision-y-embrague/piezas-de-diferencial"
         }
       ]
     },
     {
       "id": "carroceria-e-interior",
       "name": "Carrocería e interior",
-      "artwork": "",
+      "artwork": "livianos/general/carroceria-e-interior",
       "children": [
         {
           "id": "manijas-y-cerraduras-de-puerta",
           "name": "Manijas y cerraduras de puerta",
-          "artwork": ""
+          "artwork": "livianos/carroceria-e-interior/manijas-y-cerraduras-de-puerta"
         },
-        { "id": "elevavidrios", "name": "Elevavidrios", "artwork": "" },
-        { "id": "resortes-de-gas", "name": "Resortes de gas", "artwork": "" },
+        {
+          "id": "elevavidrios",
+          "name": "Elevavidrios",
+          "artwork": "livianos/carroceria-e-interior/elevavidrios"
+        },
+        {
+          "id": "resortes-de-gas",
+          "name": "Resortes de gas",
+          "artwork": "livianos/carroceria-e-interior/resortes-de-gas"
+        },
         {
           "id": "piezas-de-parachoques",
           "name": "Piezas de parachoques",
-          "artwork": ""
+          "artwork": "livianos/carroceria-e-interior/piezas-de-parachoques"
         },
-        { "id": "guardafangos", "name": "Guardafangos", "artwork": "" },
-        { "id": "espejos", "name": "Espejos", "artwork": "" },
-        { "id": "salpicaderas", "name": "Salpicaderas", "artwork": "" },
+        {
+          "id": "guardafangos",
+          "name": "Guardafangos",
+          "artwork": "livianos/carroceria-e-interior/guardafangos"
+        },
+        {
+          "id": "espejos",
+          "name": "Espejos",
+          "artwork": "livianos/carroceria-e-interior/espejos"
+        },
+        {
+          "id": "salpicaderas",
+          "name": "Salpicaderas",
+          "artwork": "livianos/carroceria-e-interior/salpicaderas"
+        },
         {
           "id": "piezas-interiores",
           "name": "Piezas interiores",
-          "artwork": ""
+          "artwork": "livianos/carroceria-e-interior/piezas-interiores"
         },
-        { "id": "estribos", "name": "Estribos", "artwork": "" },
+        {
+          "id": "estribos",
+          "name": "Estribos",
+          "artwork": "livianos/carroceria-e-interior/estribos"
+        },
         {
           "id": "parrillas-delanteras",
           "name": "Parrillas delanteras",
-          "artwork": ""
+          "artwork": "livianos/carroceria-e-interior/parrillas-delanteras"
         },
-        { "id": "piezas-de-puerta", "name": "Piezas de puerta", "artwork": "" },
-        { "id": "capo-y-piezas", "name": "Capó y piezas", "artwork": "" },
+        {
+          "id": "piezas-de-puerta",
+          "name": "Piezas de puerta",
+          "artwork": "livianos/carroceria-e-interior/piezas-de-puerta"
+        },
+        {
+          "id": "capo-y-piezas",
+          "name": "Capó y piezas",
+          "artwork": "livianos/carroceria-e-interior/capo-y-piezas"
+        },
         {
           "id": "bastidores-de-soporte-del-motor",
           "name": "Bastidores de soporte del motor",
-          "artwork": ""
+          "artwork": "livianos/carroceria-e-interior/bastidores-de-soporte-del-motor"
         },
         {
           "id": "motor-de-apertura-del-porton-trasero",
           "name": "Motor de apertura del portón trasero",
-          "artwork": ""
+          "artwork": "livianos/carroceria-e-interior/motor-de-apertura-del-porton-trasero"
         },
         {
           "id": "molduras-y-tiras-protectoras",
           "name": "Molduras y tiras protectoras",
-          "artwork": ""
+          "artwork": "livianos/carroceria-e-interior/molduras-y-tiras-protectoras"
         },
-        { "id": "paneles-de-piso", "name": "Paneles de piso", "artwork": "" },
+        {
+          "id": "paneles-de-piso",
+          "name": "Paneles de piso",
+          "artwork": "livianos/carroceria-e-interior/paneles-de-piso"
+        },
         {
           "id": "sellos-de-ventana",
           "name": "Sellos de ventana",
-          "artwork": ""
+          "artwork": "livianos/carroceria-e-interior/sellos-de-ventana"
         },
         {
           "id": "tapas-de-remolque-del-parachoques",
           "name": "Tapas de remolque del parachoques",
-          "artwork": ""
+          "artwork": "livianos/carroceria-e-interior/tapas-de-remolque-del-parachoques"
         },
-        { "id": "portaplacas", "name": "Portaplacas", "artwork": "" },
+        {
+          "id": "portaplacas",
+          "name": "Portaplacas",
+          "artwork": "livianos/carroceria-e-interior/portaplacas"
+        },
         {
           "id": "cubiertas-de-motor",
           "name": "Cubiertas de motor",
-          "artwork": ""
+          "artwork": "livianos/carroceria-e-interior/cubiertas-de-motor"
         },
         {
           "id": "piezas-de-ajuste-de-asiento",
           "name": "Piezas de ajuste de asiento",
-          "artwork": ""
+          "artwork": "livianos/carroceria-e-interior/piezas-de-ajuste-de-asiento"
         }
       ]
     },
     {
       "id": "iluminacion",
       "name": "Iluminación",
-      "artwork": "",
+      "artwork": "livianos/general/iluminacion",
       "children": [
-        { "id": "luces-traseras", "name": "Luces traseras", "artwork": "" },
-        { "id": "faros-delanteros", "name": "Faros delanteros", "artwork": "" },
+        {
+          "id": "luces-traseras",
+          "name": "Luces traseras",
+          "artwork": "livianos/iluminacion/luces-traseras"
+        },
+        {
+          "id": "faros-delanteros",
+          "name": "Faros delanteros",
+          "artwork": "livianos/iluminacion/faros-delanteros"
+        },
         {
           "id": "piezas-de-faros-delanteros",
           "name": "Piezas de faros delanteros",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/piezas-de-faros-delanteros"
         },
         {
           "id": "piezas-de-luces-traseras",
           "name": "Piezas de luces traseras",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/piezas-de-luces-traseras"
         },
-        { "id": "bombillos", "name": "Bombillos", "artwork": "" },
+        {
+          "id": "bombillos",
+          "name": "Bombillos",
+          "artwork": "livianos/iluminacion/bombillos"
+        },
         {
           "id": "luces-direccionales",
           "name": "Luces direccionales",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/luces-direccionales"
         },
         {
           "id": "interruptores-de-iluminacion",
           "name": "Interruptores de iluminación",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/interruptores-de-iluminacion"
         },
         {
           "id": "luces-antiniebla-delanteras",
           "name": "Luces antiniebla delanteras",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/luces-antiniebla-delanteras"
         },
         {
           "id": "luces-antiniebla-traseras",
           "name": "Luces antiniebla traseras",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/luces-antiniebla-traseras"
         },
-        { "id": "luces-de-placa", "name": "Luces de placa", "artwork": "" },
-        { "id": "luces-de-reversa", "name": "Luces de reversa", "artwork": "" },
+        {
+          "id": "luces-de-placa",
+          "name": "Luces de placa",
+          "artwork": "livianos/iluminacion/luces-de-placa"
+        },
+        {
+          "id": "luces-de-reversa",
+          "name": "Luces de reversa",
+          "artwork": "livianos/iluminacion/luces-de-reversa"
+        },
         {
           "id": "luces-led-de-placa",
           "name": "Luces LED de placa",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/luces-led-de-placa"
         },
         {
           "id": "luces-de-circulacion-diurna",
           "name": "Luces de circulación diurna",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/luces-de-circulacion-diurna"
         },
-        { "id": "luces-de-freno", "name": "Luces de freno", "artwork": "" },
+        {
+          "id": "luces-de-freno",
+          "name": "Luces de freno",
+          "artwork": "livianos/iluminacion/luces-de-freno"
+        },
         {
           "id": "iluminacion-led-exterior",
           "name": "Iluminación LED exterior",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/iluminacion-led-exterior"
         },
         {
           "id": "iluminacion-led-interior",
           "name": "Iluminación LED interior",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/iluminacion-led-interior"
         },
         {
           "id": "canceladores-de-advertencia-can-bus",
           "name": "Canceladores de advertencia CAN-bus",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/canceladores-de-advertencia-can-bus"
         },
         {
           "id": "balastros-de-xenon",
           "name": "Balastros de xenón",
-          "artwork": ""
+          "artwork": "livianos/iluminacion/balastros-de-xenon"
         }
       ]
     },
     {
       "id": "aceites-y-fluidos",
       "name": "Aceites y fluidos",
-      "artwork": "lubricant",
+      "artwork": "livianos/general/aceites-y-fluidos-transparent-v2",
       "children": [
-        { "id": "aceite-de-motor", "name": "Aceite de motor", "artwork": "" },
-        { "id": "detallado", "name": "Detallado", "artwork": "" },
+        {
+          "id": "aceite-de-motor",
+          "name": "Aceite de motor",
+          "artwork": "livianos/aceites-y-fluidos/aceite-de-motor"
+        },
+        {
+          "id": "detallado",
+          "name": "Detallado",
+          "artwork": "livianos/aceites-y-fluidos/detallado"
+        },
         {
           "id": "aceite-de-transmision",
           "name": "Aceite de transmisión",
-          "artwork": ""
+          "artwork": "livianos/aceites-y-fluidos/aceite-de-transmision"
         },
         {
           "id": "aceite-hidraulico",
           "name": "Aceite hidráulico",
-          "artwork": ""
+          "artwork": "livianos/aceites-y-fluidos/aceite-hidraulico"
         },
-        { "id": "lubricantes", "name": "Lubricantes", "artwork": "" },
+        {
+          "id": "lubricantes",
+          "name": "Lubricantes",
+          "artwork": "livianos/aceites-y-fluidos/lubricantes"
+        },
         {
           "id": "liquido-de-frenos",
           "name": "Líquido de frenos",
-          "artwork": ""
+          "artwork": "livianos/aceites-y-fluidos/liquido-de-frenos"
         },
         {
           "id": "liquido-de-direccion-asistida",
           "name": "Líquido de dirección asistida",
-          "artwork": ""
+          "artwork": "livianos/aceites-y-fluidos/liquido-de-direccion-asistida"
         },
-        { "id": "refrigerante", "name": "Refrigerante", "artwork": "" },
+        {
+          "id": "refrigerante",
+          "name": "Refrigerante",
+          "artwork": "livianos/aceites-y-fluidos/refrigerante"
+        },
         {
           "id": "aditivos-de-combustible",
           "name": "Aditivos de combustible",
-          "artwork": ""
+          "artwork": "livianos/aceites-y-fluidos/aditivos-de-combustible"
         },
-        { "id": "adblue", "name": "AdBlue", "artwork": "" },
+        {
+          "id": "adblue",
+          "name": "AdBlue",
+          "artwork": "livianos/aceites-y-fluidos/adblue"
+        },
         {
           "id": "aditivos-de-aceite",
           "name": "Aditivos de aceite",
-          "artwork": ""
+          "artwork": "livianos/aceites-y-fluidos/aditivos-de-aceite"
         },
         {
           "id": "adhesivos-y-selladores",
           "name": "Adhesivos y selladores",
-          "artwork": ""
+          "artwork": "livianos/aceites-y-fluidos/adhesivos-y-selladores"
         },
         {
           "id": "liquido-lavaparabrisas",
           "name": "Líquido lavaparabrisas",
-          "artwork": ""
+          "artwork": "livianos/aceites-y-fluidos/liquido-lavaparabrisas"
         }
       ]
     },
     {
       "id": "accesorios-y-equipo",
       "name": "Accesorios y equipo",
-      "artwork": "accessories",
+      "artwork": "livianos/general/accesorios-y-equipo-transparent-v2",
       "children": [
         {
           "id": "alfombras-para-automovil",
           "name": "Alfombras para automóvil",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/alfombras-para-automovil"
         },
         {
           "id": "alfombras-para-maletero",
           "name": "Alfombras para maletero",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/alfombras-para-maletero"
         },
         {
           "id": "comodidad-y-proteccion-interior",
           "name": "Comodidad y protección interior",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/comodidad-y-proteccion-interior"
         },
         {
           "id": "accesorios-de-seguridad-para-automovil",
           "name": "Accesorios de seguridad para automóvil",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/accesorios-de-seguridad-para-automovil"
         },
         {
           "id": "accesorios-de-audio-para-automovil",
           "name": "Accesorios de audio para automóvil",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/accesorios-de-audio-para-automovil"
         },
         {
           "id": "bidones-de-combustible",
           "name": "Bidones de combustible",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/bidones-de-combustible"
         },
-        { "id": "bidones-de-agua", "name": "Bidones de agua", "artwork": "" },
+        {
+          "id": "bidones-de-agua",
+          "name": "Bidones de agua",
+          "artwork": "livianos/accesorios-y-equipo/bidones-de-agua"
+        },
         {
           "id": "refrigeradores-y-hieleras-para-automovil",
           "name": "Refrigeradores y hieleras para automóvil",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/refrigeradores-y-hieleras-para-automovil"
         },
-        { "id": "bombas-de-aire", "name": "Bombas de aire", "artwork": "" },
+        {
+          "id": "bombas-de-aire",
+          "name": "Bombas de aire",
+          "artwork": "livianos/accesorios-y-equipo/bombas-de-aire"
+        },
         {
           "id": "compresores-de-aire",
           "name": "Compresores de aire",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/compresores-de-aire"
         },
         {
           "id": "accesorios-de-viaje-para-mascotas",
           "name": "Accesorios de viaje para mascotas",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/accesorios-de-viaje-para-mascotas"
         },
         {
           "id": "perillas-de-cambio",
           "name": "Perillas de cambio",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/perillas-de-cambio"
         },
-        { "id": "bolsas-de-viaje", "name": "Bolsas de viaje", "artwork": "" },
+        {
+          "id": "bolsas-de-viaje",
+          "name": "Bolsas de viaje",
+          "artwork": "livianos/accesorios-y-equipo/bolsas-de-viaje"
+        },
         {
           "id": "correas-de-sujecion-de-carga",
           "name": "Correas de sujeción de carga",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/correas-de-sujecion-de-carga"
         },
         {
           "id": "accesorios-para-telefono",
           "name": "Accesorios para teléfono",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/accesorios-para-telefono"
         },
         {
           "id": "iluminacion-adicional",
           "name": "Iluminación adicional",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/iluminacion-adicional"
         },
         {
           "id": "enganches-y-kits-de-cableado",
           "name": "Enganches y kits de cableado",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/enganches-y-kits-de-cableado"
         },
         {
           "id": "cuerdas-de-remolque",
           "name": "Cuerdas de remolque",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/cuerdas-de-remolque"
         },
         {
           "id": "productos-de-invierno",
           "name": "Productos de invierno",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/productos-de-invierno"
         },
         {
           "id": "cadenas-y-fundas-para-nieve",
           "name": "Cadenas y fundas para nieve",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/cadenas-y-fundas-para-nieve"
         },
         {
           "id": "cables-de-arranque",
           "name": "Cables de arranque",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/cables-de-arranque"
         },
         {
           "id": "sensores-universales-de-estacionamiento",
           "name": "Sensores universales de estacionamiento",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/sensores-universales-de-estacionamiento"
         },
         {
           "id": "camaras-de-reversa",
           "name": "Cámaras de reversa",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/camaras-de-reversa"
         },
         {
           "id": "barras-de-techo-y-accesorios",
           "name": "Barras de techo y accesorios",
-          "artwork": ""
+          "artwork": "livianos/accesorios-y-equipo/barras-de-techo-y-accesorios"
         },
-        { "id": "portabicicletas", "name": "Portabicicletas", "artwork": "" },
-        { "id": "cubiertas", "name": "Cubiertas", "artwork": "" },
-        { "id": "tapacubos", "name": "Tapacubos", "artwork": "" }
+        {
+          "id": "portabicicletas",
+          "name": "Portabicicletas",
+          "artwork": "livianos/accesorios-y-equipo/portabicicletas"
+        },
+        {
+          "id": "cubiertas",
+          "name": "Cubiertas",
+          "artwork": "livianos/accesorios-y-equipo/cubiertas"
+        },
+        {
+          "id": "tapacubos",
+          "name": "Tapacubos",
+          "artwork": "livianos/accesorios-y-equipo/tapacubos"
+        }
       ]
     },
     {
       "id": "herramientas",
       "name": "Herramientas",
-      "artwork": "",
-      "quoteEnabled": false,
+      "artwork": "livianos/general/herramientas",
+      "quoteEnabled": true,
       "children": []
     }
   ]

@@ -13,6 +13,9 @@ node_modules/
 # Production output
 /build
 
+# Generated design and review artifacts
+/outputs/
+
 # Local environment files (commit only the example)
 .env
 .env.local
@@ -44,3 +47,4 @@ pnpm-debug.log*
 # Standalone Sanity Studio output
 sanity-studio/dist/
 sanity-studio/.sanity/
+.env*

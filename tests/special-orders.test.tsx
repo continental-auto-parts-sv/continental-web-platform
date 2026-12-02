@@ -13,6 +13,7 @@ import SpecialOrdersPage from "../src/app/pedidos-especiales/page";
 afterEach(() => {
   cleanup();
   vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
 });
 
 describe("special orders page", () => {
@@ -20,7 +21,7 @@ describe("special orders page", () => {
     render(<SpecialOrdersPage />);
 
     expect(
-      screen.getByRole("heading", { name: "Pedidos especiales." }),
+      screen.getByRole("heading", { name: "Pedidos especiales" }),
     ).toBeTruthy();
     expect(screen.getByText("Compártenos los datos")).toBeTruthy();
     expect(screen.getByText(/VIN o número de chasis/)).toBeTruthy();
@@ -52,9 +53,8 @@ describe("special orders page", () => {
     ).toBe("Ej. WVWZZZ1KZBW000001");
     expect(screen.getByLabelText("Modelo")).toBeTruthy();
     expect(screen.getByLabelText("Año")).toBeTruthy();
-    expect(screen.getByLabelText("Teléfono de contacto")).toBeTruthy();
-    expect(screen.getByRole("radio", { name: "Teléfono" })).toBeTruthy();
-    expect(screen.getByRole("radio", { name: "Correo" })).toBeTruthy();
+    expect(screen.getByLabelText("Teléfono")).toBeTruthy();
+    expect(screen.getByLabelText("Correo electrónico")).toBeTruthy();
     expect(screen.getByLabelText("Nombre")).toBeTruthy();
 
     const yearInput = screen.getByLabelText("Año");
@@ -83,8 +83,16 @@ describe("special orders page", () => {
     expect(yearPicker?.hasAttribute("open")).toBe(false);
   });
 
-  it("prepares a special-order inquiry independently from the quote form", () => {
-    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "50370000000");
+  it("submits a special-order request and shows its tracker", async () => {
+    vi.stubEnv("NEXT_PUBLIC_FORM_ENDPOINT", "/api/inquiries");
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ ok: true }), {
+        headers: { "content-type": "application/json" },
+        status: 200,
+      }),
+    );
+
+    vi.stubGlobal("fetch", fetchMock);
     render(<SpecialOrdersPage />);
 
     fireEvent.click(
@@ -93,9 +101,11 @@ describe("special orders page", () => {
     fireEvent.change(screen.getByLabelText("Nombre"), {
       target: { value: "Ana López" },
     });
-    fireEvent.click(screen.getByRole("radio", { name: "Correo" }));
-    fireEvent.change(screen.getByLabelText("Correo electrónico de contacto"), {
+    fireEvent.change(screen.getByLabelText("Correo electrónico"), {
       target: { value: "ana@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText("Teléfono"), {
+      target: { value: "7877 1478" },
     });
     fireEvent.change(screen.getByLabelText("Marca"), {
       target: { value: "Volkswagen" },
@@ -130,21 +140,24 @@ describe("special orders page", () => {
     );
 
     expect(screen.getByText("2 fotografías seleccionadas")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Preparar consulta" }));
+    fireEvent.click(screen.getByRole("button", { name: "Enviar consulta" }));
 
-    const whatsappLink = screen.getByRole("link", {
-      name: /Continuar en WhatsApp/,
+    await waitFor(() => {
+      expect(screen.getByRole("status").textContent).toContain(
+        "Solicitud enviada",
+      );
     });
-    const url = new URL(whatsappLink.getAttribute("href")!);
-    const message = url.searchParams.get("text");
 
-    expect(url.pathname).toBe("/50370000000");
-    expect(message).toContain("Ana López");
-    expect(message).toContain("Volkswagen Golf GTI, año 2020");
-    expect(message).toContain("VIN o chasis WAUZZZ1KZAW000001");
-    expect(message).toContain("Repuesto: Módulo ABS");
-    expect(message).toContain("Mi correo de contacto es ana@example.com.");
-    expect(message).toContain("frente.jpg, lateral.png");
+    const request = fetchMock.mock.calls[0][1] as RequestInit;
+    const body = request.body as FormData;
+
+    expect(body.get("kind")).toBe("special-order");
+    expect(body.get("name")).toBe("Ana López");
+    expect(body.get("brand")).toBe("Volkswagen");
+    expect(body.get("model")).toBe("Golf GTI");
+    expect(body.get("vin")).toBe("wauzzz1kzaw000001");
+    expect(screen.getByText("Respuesta del equipo")).toBeTruthy();
+    expect(screen.getByText("Recibe tu repuesto")).toBeTruthy();
   });
 
   it("shows application validation instead of browser validation", async () => {
@@ -153,7 +166,7 @@ describe("special orders page", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "Consultar mi pedido especial" }),
     );
-    fireEvent.click(screen.getByRole("button", { name: "Preparar consulta" }));
+    fireEvent.click(screen.getByRole("button", { name: "Enviar consulta" }));
 
     const nameInput = screen.getByLabelText("Nombre");
 

@@ -1,4 +1,6 @@
 import React from "react";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -24,27 +26,146 @@ describe("product category catalog", () => {
     expect(catalog.categories).toHaveLength(17);
     expect(subcategoryCount).toBe(269);
     expect(categoryById.get("sistema-de-frenos")?.children).toHaveLength(21);
+    expect(
+      categoryById
+        .get("sistema-de-escape")
+        ?.children.every((category) => category.artwork !== undefined),
+    ).toBe(true);
+    expect(
+      categoryById
+        .get("sistema-electrico")
+        ?.children.every((category) => category.artwork !== undefined),
+    ).toBe(true);
+    expect(
+      categoryById
+        .get("refrigeracion-del-motor")
+        ?.children.every((category) => category.artwork !== undefined),
+    ).toBe(true);
+    expect(
+      categoryById
+        .get("calefaccion-y-ventilacion")
+        ?.children.every((category) => category.artwork !== undefined),
+    ).toBe(true);
+    expect(
+      categoryById
+        .get("transmision-y-embrague")
+        ?.children.every((category) => category.artwork !== undefined),
+    ).toBe(true);
+    expect(
+      categoryById
+        .get("carroceria-e-interior")
+        ?.children.every((category) => category.artwork !== undefined),
+    ).toBe(true);
+    expect(
+      categoryById
+        .get("iluminacion")
+        ?.children.every((category) => category.artwork !== undefined),
+    ).toBe(true);
+    expect(
+      categoryById
+        .get("aceites-y-fluidos")
+        ?.children.every((category) => category.artwork !== undefined),
+    ).toBe(true);
+    expect(
+      categoryById
+        .get("accesorios-y-equipo")
+        ?.children.every((category) => category.artwork !== undefined),
+    ).toBe(true);
     expect(categoryById.get("aceites-y-fluidos")?.children).toHaveLength(13);
     expect(categoryById.get("accesorios-y-equipo")?.children).toHaveLength(27);
     expect(categoryById.get("herramientas")?.children).toHaveLength(0);
-    expect(categoryById.get("sistema-de-frenos")?.artwork).toBe("brake");
-    expect(categoryById.get("filtros")?.artwork).toBe("filter-v2");
-    expect(categoryById.get("suspension")?.artwork).toBe("suspension");
-    expect(categoryById.get("piezas-de-motor")?.artwork).toBe("engine");
+    expect(categoryById.get("sistema-de-frenos")?.artwork).toBe(
+      "livianos/general/sistema-de-frenos-transparent-v2",
+    );
+    expect(categoryById.get("filtros")?.artwork).toBe(
+      "livianos/general/filtros-transparent-v2",
+    );
+    expect(categoryById.get("suspension")?.artwork).toBe(
+      "livianos/general/suspension-transparent-v2",
+    );
+    expect(categoryById.get("piezas-de-motor")?.artwork).toBe(
+      "livianos/general/piezas-de-motor-transparent-v2",
+    );
     expect(categoryById.get("sistema-electrico")?.artwork).toBe(
-      "electrical-system",
+      "livianos/general/sistema-electrico-transparent-v2",
     );
     expect(categoryById.get("transmision-y-embrague")?.artwork).toBe(
-      "transmission",
+      "livianos/general/transmision-y-embrague-transparent-v2",
     );
-    expect(categoryById.get("aceites-y-fluidos")?.artwork).toBe("lubricant");
+    expect(categoryById.get("aceites-y-fluidos")?.artwork).toBe(
+      "livianos/general/aceites-y-fluidos-transparent-v2",
+    );
     expect(categoryById.get("accesorios-y-equipo")?.artwork).toBe(
-      "accessories",
+      "livianos/general/accesorios-y-equipo-transparent-v2",
     );
-    expect(categoryById.get("herramientas")?.quoteEnabled).toBe(false);
+    expect(categoryById.get("herramientas")?.quoteEnabled).toBe(true);
     expect(
       catalog.categories.filter((category) => category.artwork === undefined),
-    ).toHaveLength(9);
+    ).toHaveLength(0);
+    expect(
+      catalog.categories
+        .flatMap((category) => category.children)
+        .filter((category) => category.artwork !== undefined),
+    ).toHaveLength(269);
+  });
+
+  it("has WebP light and dark artwork for every configured image", () => {
+    const catalog = parseProductCategoryCatalog(lightCategoryCatalogJson);
+    const categoriesWithArtwork = catalog.categories
+      .flatMap((category) => [category, ...category.children])
+      .filter((category) => category.artwork);
+    const nestedOtherArtwork = catalog.categories
+      .filter((category) => category.children.length > 0)
+      .map((category) => `livianos/${category.id}/${category.id}-otro`);
+    const artworkPaths = [
+      ...categoriesWithArtwork.map((category) => category.artwork),
+      "livianos/general/otro",
+      ...nestedOtherArtwork,
+    ];
+
+    expect(artworkPaths).toHaveLength(303);
+
+    for (const artwork of artworkPaths) {
+      for (const theme of ["dark", "light"]) {
+        expect(
+          existsSync(
+            join(
+              process.cwd(),
+              "public/images/categories",
+              `${artwork}-${theme}.webp`,
+            ),
+          ),
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("has paired artwork for every commercial category", () => {
+    const commercialCategoryIds = [
+      "motor",
+      "transmision-y-caja",
+      "sistema-de-frenos",
+      "suspension-y-direccion",
+      "tren-de-rodaje-y-ejes",
+      "sistema-hidraulico",
+      "sistema-electrico-y-electronico",
+      "lubricantes-y-fluidos",
+      "otro",
+    ];
+
+    for (const categoryId of commercialCategoryIds) {
+      for (const theme of ["dark", "light"]) {
+        expect(
+          existsSync(
+            join(
+              process.cwd(),
+              "public/images/categories/comercial/general",
+              `${categoryId}-${theme}.webp`,
+            ),
+          ),
+        ).toBe(true);
+      }
+    }
   });
 
   it("normalizes recursive JSON categories at any depth", () => {

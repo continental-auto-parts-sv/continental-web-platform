@@ -16,6 +16,11 @@
       "source": "User-provided Codex image attachments",
       "importedOn": "2026-10-19",
       "destination": "08 Logo Mercadito Continental"
+    },
+    {
+      "source": "/Users/carlosgonzalez/Downloads/ICONOS MÉTODOS DE PAGO.zip",
+      "importedOn": "2026-11-18",
+      "destination": "09 Iconos Metodos de Pago"
     }
   ],
   "files": [
@@ -457,6 +462,78 @@
       "format": "PNG",
       "width": 1518,
       "height": 356,
+      "mode": "RGBA"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/COMPRA CLICK BAC/COMPRA-CLICK-BAC-01.svg",
+      "bytes": 10646,
+      "sha256": "49aeb68dfc4778b21716c7fecadfe34c80cd4575aabc598f1643d86d60c524f3"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/COMPRA CLICK BAC/COMPRA-CLICK-BAC-01.svgz",
+      "bytes": 4124,
+      "sha256": "0078be0a145525d42051f6ffaa35daac5f92fd8903f4cf193b5362595dc4d1e9"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/COMPRA CLICK BAC/COMPRA-CLICK-BAC.ai",
+      "bytes": 240416,
+      "sha256": "bd7c2304bbe4ab1b799da300b2cfeee79bd69a33dd36004b60edc74aed01361f"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/COMPRA CLICK BAC/COMPRA-CLICK-BAC.png",
+      "bytes": 35815,
+      "sha256": "60cee66ab928944fcf02c9f6d9dd099fd19b612f711427600bcd06860321234c",
+      "format": "PNG",
+      "width": 2296,
+      "height": 516,
+      "mode": "RGBA"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/COMPRA CON TASA CERO/TASA CERO-01.svg",
+      "bytes": 2361,
+      "sha256": "c59e1d1629eb10785aaf11b35a367661344c7cc594c83b7e634fb2d6d1abe3ec"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/COMPRA CON TASA CERO/TASA CERO.ai",
+      "bytes": 249720,
+      "sha256": "8faee5e4ce790e131ed5d38b9a483af649781d3a1b3873e6b985ff3de8a2e37a"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/COMPRA CON TASA CERO/TASA CERO.svgz",
+      "bytes": 1222,
+      "sha256": "87265553b6dd4eaaa4760c7abc5ae36a0588cb4e27464245fa4ff3f23bec3dc1"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/COMPRA CON TASA CERO/TASA-CERO.png",
+      "bytes": 26633,
+      "sha256": "fbfeb5559534ea291da01040bd3e573997719bff861f49ed07ba29a6a41a53ff",
+      "format": "PNG",
+      "width": 1537,
+      "height": 516,
+      "mode": "RGBA"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/N1CO/N1CO-01.svg",
+      "bytes": 8525,
+      "sha256": "9b5237092ee97ff477c5a0366f7823afcf69deae37f0f2aa8ef0649b476b3c2b"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/N1CO/N1CO-01.svgz",
+      "bytes": 3527,
+      "sha256": "a3431d6d287a33ba90973fc5e37c262411c1dff70d2b4f39b4f68421cb26100d"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/N1CO/N1CO.ai",
+      "bytes": 243722,
+      "sha256": "ab54fd137e656c8983c417be70e9d82fc8ea678c28696de1c052bd3fa5640b24"
+    },
+    {
+      "path": "09 Iconos Metodos de Pago/N1CO/N1CO.png",
+      "bytes": 21602,
+      "sha256": "b4c022954e0e40caa47cad178791b9eebdf1c39992796e1c3a922d6c554ff55e",
+      "format": "PNG",
+      "width": 1537,
+      "height": 516,
       "mode": "RGBA"
     },
     {

@@ -61,7 +61,7 @@ export function SiteFooter({ topHref = "#contenido" }: { topHref?: string }) {
                   </svg>
                 </a>
                 <a
-                  href="https://wa.me/50378401749"
+                  href="https://wa.me/50378401684"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"

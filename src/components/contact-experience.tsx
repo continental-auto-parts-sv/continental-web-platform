@@ -26,8 +26,8 @@ export function ContactExperience() {
               <div className="contact-detail contact-detail-email">
                 <dt>Correo electrónico</dt>
                 <dd>
-                  <a href="mailto:atencionalcliente@fremarca.com">
-                    atencionalcliente@fremarca.com
+                  <a href="mailto:contacto@continentalautopartssv.com">
+                    contacto@continentalautopartssv.com
                   </a>
                 </dd>
               </div>
@@ -44,11 +44,11 @@ export function ContactExperience() {
                 <dt>WhatsApp</dt>
                 <dd>
                   <a
-                    href="https://wa.me/50378401749"
+                    href="https://wa.me/50378401684"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    (+503) 7840-1749
+                    (+503) 7840-1684
                   </a>
                 </dd>
               </div>

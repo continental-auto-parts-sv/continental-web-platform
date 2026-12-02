@@ -10,10 +10,10 @@ describe("contact information", () => {
   it("shows official channels without embedding the quote form", () => {
     render(<ContactExperience />);
 
-    expect(screen.getByRole("heading", { name: "Hablemos." })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Hablemos" })).toBeTruthy();
     expect(
-      screen.getByRole("link", { name: /7840-1749/ }).getAttribute("href"),
-    ).toBe("https://wa.me/50378401749");
+      screen.getByRole("link", { name: /7840-1684/ }).getAttribute("href"),
+    ).toBe("https://wa.me/50378401684");
     expect(
       screen
         .getByTitle("Ubicación de Continental Auto Parts")
@@ -30,9 +30,9 @@ describe("contact information", () => {
 
     expect(
       screen
-        .getByRole("link", { name: "Contacto@fremarca.com" })
+        .getByRole("link", { name: "contacto@continentalautopartssv.com" })
         .getAttribute("href"),
-    ).toBe("mailto:Contacto@fremarca.com");
+    ).toBe("mailto:contacto@continentalautopartssv.com");
     expect(
       screen.getByRole("link", { name: /2235-1667/ }).getAttribute("href"),
     ).toBe("tel:+50322351667");

@@ -44,7 +44,7 @@ export default function WorkWithUsPage() {
                 <strong>Antes de adjuntar</strong>
                 <ul>
                   <li>Formato PDF únicamente.</li>
-                  <li>Peso máximo de 5 MB.</li>
+                  <li>Peso máximo de 3 MB.</li>
                   <li>No incluyas información sensible innecesaria.</li>
                 </ul>
               </div>

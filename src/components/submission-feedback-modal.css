@@ -1,0 +1,263 @@
+.submission-feedback-modal {
+  position: fixed;
+  z-index: 1400;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.submission-feedback-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(15 16 18 / 58%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.submission-feedback-card {
+  position: relative;
+  width: min(100%, 520px);
+  overflow: hidden;
+  padding: 44px 38px 34px;
+  border: 1px solid color-mix(in srgb, var(--border) 78%, white 22%);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--surface-elevated) 94%, transparent);
+  box-shadow:
+    0 32px 90px rgb(0 0 0 / 30%),
+    inset 0 1px 0 rgb(255 255 255 / 48%);
+  color: var(--ink);
+  outline: none;
+}
+
+.submission-feedback-content {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.submission-feedback-content h2 {
+  margin: 22px 0 0;
+  color: var(--ink);
+  font-size: clamp(1.55rem, 5vw, 2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.submission-feedback-content > p {
+  max-width: 34ch;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.submission-feedback-spinner {
+  width: 68px;
+  height: 68px;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--muted) 22%, transparent);
+  stroke-width: 4;
+}
+
+.submission-feedback-spinner path {
+  stroke: var(--red);
+  stroke-linecap: round;
+}
+
+.submission-feedback-success-icon {
+  width: 76px;
+  height: 76px;
+  color: #178a4b;
+}
+
+.submission-feedback-success-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.submission-feedback-success-icon circle {
+  fill: color-mix(in srgb, currentColor 13%, var(--surface-elevated));
+  stroke: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.submission-feedback-check {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 42;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 6;
+}
+
+.submission-feedback-error-icon {
+  display: grid;
+  width: 70px;
+  height: 70px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--red) 24%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--red) 10%, var(--surface-elevated));
+  color: var(--red);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.submission-feedback-progress {
+  width: 100%;
+  margin-top: 38px;
+}
+
+.submission-feedback-progress-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+}
+
+.submission-feedback-progress-fill {
+  display: block;
+  width: 34%;
+  height: 100%;
+  border-radius: inherit;
+  background: #178a4b;
+  transform-origin: left center;
+}
+
+.submission-feedback-progress ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.submission-feedback-progress li {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.69rem;
+  line-height: 1.25;
+}
+
+.submission-feedback-progress li > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 34%, transparent);
+}
+
+.submission-feedback-progress li[data-active="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.submission-feedback-progress li[data-active="true"] > span {
+  background: #178a4b;
+  box-shadow: 0 0 0 5px color-mix(in srgb, #178a4b 12%, transparent);
+}
+
+.submission-feedback-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.submission-feedback-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  min-height: 48px;
+  margin-top: 34px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.submission-feedback-actions .submission-feedback-button {
+  margin-top: 0;
+}
+
+.submission-feedback-button[data-secondary="true"] {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink);
+}
+
+.submission-feedback-button:hover {
+  opacity: 0.86;
+}
+
+.submission-feedback-button:active {
+  transform: scale(0.97);
+}
+
+.submission-feedback-button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--red) 28%, transparent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .submission-feedback-modal {
+    align-items: end;
+    padding: 12px;
+  }
+
+  .submission-feedback-card {
+    padding: 38px 22px 28px;
+    border-radius: 26px;
+  }
+
+  .submission-feedback-progress li {
+    font-size: 0.63rem;
+  }
+
+  .submission-feedback-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .submission-feedback-actions .submission-feedback-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submission-feedback-button {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .submission-feedback-backdrop {
+    background: rgb(15 16 18 / 76%);
+    backdrop-filter: none;
+  }
+
+  .submission-feedback-card {
+    background: var(--surface-elevated);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .submission-feedback-card {
+    border-color: var(--ink);
+    background: var(--surface-elevated);
+  }
+}

@@ -206,21 +206,28 @@
 
 .home-page .header-inner {
   height: 80px;
-  width: calc(100% - clamp(32px, 5vw, 96px));
+  width: min(1720px, calc(100% - clamp(40px, 5vw, 96px)));
   display: grid;
-  grid-template-columns: minmax(190px, 1fr) auto minmax(190px, 1fr);
+  grid-template-columns:
+    clamp(170px, 12vw, 200px)
+    minmax(0, 1fr)
+    auto;
+  column-gap: clamp(28px, 3vw, 56px);
   justify-content: initial;
 }
 
 .home-page .header .continental-logo {
-  width: 190px;
+  width: clamp(170px, 12vw, 200px);
   justify-self: start;
 }
 
 .home-page .navigation {
+  width: 100%;
+  max-width: 920px;
   justify-self: center;
-  font-size: 0.975rem;
-  gap: 32px;
+  justify-content: space-between;
+  gap: clamp(18px, 2vw, 36px);
+  font-size: clamp(0.84rem, 0.82rem + 0.12vw, 0.975rem);
 }
 
 .home-page .header-actions {
@@ -892,8 +899,56 @@
 }
 
 .home-page .payment-methods-section {
-  min-height: 300px;
+  padding-block: clamp(72px, 8vw, 112px);
   background: var(--surface);
+}
+
+.home-page .payment-methods-section h2 {
+  margin: 0;
+}
+
+.home-page .payment-methods-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+  align-items: stretch;
+  margin: clamp(32px, 4vw, 52px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-page .payment-methods-list li {
+  display: grid;
+  min-height: clamp(132px, 15vw, 188px);
+  place-items: center;
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgb(20 20 24 / 5%);
+}
+
+.home-page .payment-methods-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 104px;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .home-page .payment-methods-list {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page .payment-methods-list li {
+    min-height: 148px;
+  }
+
+  .home-page .payment-methods-list img {
+    max-width: 520px;
+    max-height: 92px;
+  }
 }
 
 .home-page .inquiry-grid {
@@ -1107,11 +1162,6 @@
   color: #fff;
 }
 
-.home-page .inquiry-result {
-  background: var(--paper);
-  border-radius: 16px;
-}
-
 .home-page .site-footer {
   background: #252527;
   color: #fff;
@@ -1150,9 +1200,10 @@
   }
 }
 
-@media (max-width: 1600px) and (min-width: 1181px) {
+@media (max-width: 1500px) and (min-width: 1321px) {
   .home-page .header-inner {
-    grid-template-columns: minmax(170px, 1fr) auto minmax(52px, 1fr);
+    grid-template-columns: 170px minmax(0, 1fr) auto;
+    column-gap: 24px;
   }
 
   .home-page .header .continental-logo {
@@ -1160,16 +1211,17 @@
   }
 
   .home-page .navigation {
-    gap: 12px;
-    font-size: 0.8rem;
+    gap: 16px;
+    font-size: 0.84rem;
   }
 
-  .home-page .header-cta {
-    display: none;
+  .home-page .button.small {
+    padding-inline: 16px;
+    gap: 12px;
   }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .home-page .header-inner {
     height: 72px;
     width: 90%;
