@@ -1245,7 +1245,12 @@
     min-width: 44px;
     min-height: 44px;
     display: block;
+    padding: 4px;
+    border: 0;
+    background: none;
     color: var(--ink);
+    font-size: 27.6px;
+    line-height: 1;
   }
 
   .home-page .navigation {
