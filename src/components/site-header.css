@@ -119,17 +119,6 @@ body.wallpaper-viewer-exiting .home-page main > :not(.hero) {
   position: relative;
 }
 
-.home-page .header-quote .header-cta[data-has-items="false"] {
-  border: 1px solid var(--theme-control-border);
-  background: var(--theme-control-background);
-  color: var(--muted);
-}
-
-.home-page .header-quote .header-cta[data-has-items="false"]:hover {
-  border-color: var(--border);
-  background: var(--surface-elevated);
-}
-
 .header-cta .header-cta-label,
 .home-page .header-cta .header-cta-label {
   font-size: inherit;
@@ -540,6 +529,17 @@ body.wallpaper-viewer-exiting .home-page main > :not(.hero) {
 
   .home-page .header-quote-mobile-icon {
     display: block;
+  }
+
+  .home-page .header-quote .header-cta[data-has-items="false"] {
+    border: 1px solid var(--theme-control-border);
+    background: var(--theme-control-background);
+    color: var(--muted);
+  }
+
+  .home-page .header-quote .header-cta[data-has-items="false"]:hover {
+    border-color: var(--border);
+    background: var(--surface-elevated);
   }
 
   .header-quote-overview {
