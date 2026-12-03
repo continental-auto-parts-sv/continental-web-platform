@@ -870,17 +870,67 @@
   text-transform: uppercase;
 }
 
-.products-brand-rail ul {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 8px;
+.products-brand-toggle {
+  flex: 0 0 auto;
+  padding: 4px 0;
+  border: 0;
+  color: var(--red);
+  background: transparent;
+  font-family: "Volkswagen Text", system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.products-brand-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.products-brand-toggle:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+.products-brand-display.is-carousel {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 3%,
+    black 97%,
+    transparent
+  );
+}
+
+.products-brand-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.products-brand-list {
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
-.products-line-livianos .products-brand-rail ul {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+.products-brand-display.is-carousel .products-brand-list {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.products-brand-display.is-carousel li {
+  flex: 0 0 142px;
+}
+
+.products-brand-display.is-expanded .products-brand-list {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .products-brand-rail li {
@@ -990,8 +1040,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .products-brand-rail ul,
-  .products-line-livianos .products-brand-rail ul {
+  .products-brand-display.is-expanded .products-brand-list,
+  .products-line-livianos
+    .products-brand-display.is-expanded
+    .products-brand-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -1341,10 +1393,25 @@
     letter-spacing: 0.08em;
   }
 
-  .products-brand-rail ul,
-  .products-line-livianos .products-brand-rail ul {
+  .products-brand-toggle {
+    font-size: 0.72rem;
+  }
+
+  .products-brand-display.is-expanded .products-brand-list,
+  .products-line-livianos
+    .products-brand-display.is-expanded
+    .products-brand-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
+  }
+
+  .products-brand-display.is-carousel .products-brand-list {
+    gap: 6px;
+    padding-right: 6px;
+  }
+
+  .products-brand-display.is-carousel li {
+    flex-basis: 106px;
   }
 
   .products-brand-rail li {
@@ -1374,8 +1441,10 @@
 }
 
 @media (max-width: 360px) {
-  .products-brand-rail ul,
-  .products-line-livianos .products-brand-rail ul {
+  .products-brand-display.is-expanded .products-brand-list,
+  .products-line-livianos
+    .products-brand-display.is-expanded
+    .products-brand-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1438,6 +1507,25 @@
 
   .products-category-grid {
     scroll-behavior: auto;
+  }
+
+  .products-brand-display.is-carousel {
+    overflow-x: auto;
+    mask-image: none;
+    scrollbar-width: none;
+  }
+
+  .products-brand-display.is-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .products-brand-track {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .products-brand-list[aria-hidden="true"] {
+    display: none;
   }
 
   .products-category-card:hover,

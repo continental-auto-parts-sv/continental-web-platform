@@ -21,6 +21,16 @@
       "source": "/Users/carlosgonzalez/Downloads/ICONOS MÉTODOS DE PAGO.zip",
       "importedOn": "2026-11-18",
       "destination": "09 Iconos Metodos de Pago"
+    },
+    {
+      "source": "/Users/carlosgonzalez/Downloads/imagnes de marcas que se comercializan/Marcas.zip",
+      "importedOn": "2026-12-02",
+      "destination": "10 Logos Marcas Comercializadas"
+    },
+    {
+      "source": "/Users/carlosgonzalez/Downloads/seleccion-marcas (1).xlsx",
+      "importedOn": "2026-12-02",
+      "destination": "10 Logos Marcas Comercializadas"
     }
   ],
   "files": [
@@ -540,6 +550,266 @@
       "path": "MANUAL DE MARCA CONTINENTAL AUTOPARTS.pdf",
       "bytes": 9548845,
       "sha256": "3a56aaa701a669d08f5f0652f9959ba61422b469049d3e6bce9fdbf4ffd5faff"
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/BORSEHUNG copy.png",
+      "bytes": 7180,
+      "sha256": "c505ac0b9271507496cbf510bacf63a0b00242d23b60bafa34f9b8ab2aff9366",
+      "format": "PNG",
+      "width": 447,
+      "height": 447,
+      "mode": "RGB"
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/Logo-Dai copy.png",
+      "bytes": 85459,
+      "sha256": "d6e05219b1aa27d101a4b60e94128ab79f8a5e93996a7cfe5966a36771d50382",
+      "format": "PNG",
+      "width": 750,
+      "height": 328,
+      "mode": "RGBA"
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/Logo_bbr_automotive copy.jpg",
+      "bytes": 38728,
+      "sha256": "37cf766d2561f995dc004b31e2fbc9729e2eb7f2f94bb62f7a9ae87cd2aca12c",
+      "format": "JPEG",
+      "width": 600,
+      "height": 300,
+      "mode": "RGB"
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/TRW.jpg",
+      "bytes": 13097,
+      "sha256": "ff54607625a3f708eb137490413aed43499fbd41d5e7863f5791e9715f264216",
+      "format": "JPEG",
+      "width": 400,
+      "height": 300,
+      "mode": "RGB"
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/bendix-commercial-vehicles-systems-vector-logo.svg",
+      "bytes": 2906,
+      "sha256": "d2b29d7f32bbf556f3f39a2a80ad02fe72065037d6f077668cff853f92b66e74",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/beru-ignition-parts-vector-logo.svg",
+      "bytes": 2284,
+      "sha256": "797728b1478955f20bdb38ca0d4effcc8f5cf3bff1b380ddbb3088560a95bbe8",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/bilstein-vector-logo.svg",
+      "bytes": 9245,
+      "sha256": "af07b83690f1f509abe20628db0ae25528b922b464e738c0a69d8afb148658be",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/bosch-seeklogo.png",
+      "bytes": 33572,
+      "sha256": "b73690fdd6298b93939c07217591f53aa5d80ce6fbbeb82040c0771c0f30bb51",
+      "format": "PNG",
+      "width": 2000,
+      "height": 438,
+      "mode": "RGBA"
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/continental-vector-logo.svg",
+      "bytes": 3210,
+      "sha256": "c2ae4eb9c42b5d10f3c46ab5ba5f515a54f8dc5d32b2ec3ec4ac82ff8d24df98",
+      "format": "SVG",
+      "width": 220,
+      "height": 41
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/coolxpert-bbr-automotive-01 copy.jpg",
+      "bytes": 31071,
+      "sha256": "11ce14ad68a5c324da45d6672c9623ed43fd6d612919ac628ffffce519762fec",
+      "format": "JPEG",
+      "width": 683,
+      "height": 269,
+      "mode": "RGB"
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/delco-remy-vector-logo.svg",
+      "bytes": 4653,
+      "sha256": "562a9a1f94df24096138919a8eec798c10e304d010ff553d6890c4014fc5e3c7",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/elring-das-original-vector-logo.svg",
+      "bytes": 9277,
+      "sha256": "b1a94cb26447aeb7a7759ff6c3b0fa636341dba00037e8933e0a3eb4b388211d",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/febi-seeklogo.svg",
+      "bytes": 4547,
+      "sha256": "a8f226b026e8cfce2e76cad51b92abd8b8b5e240e495d84811def37866a62eae",
+      "format": "SVG",
+      "width": 145,
+      "height": 129
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/ferodo-vector-logo.svg",
+      "bytes": 3580,
+      "sha256": "7c683c66868fa71e8eb50ed2982cd5632357f2e75ec2a83f5c7e9e55fca448f8",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/hengst-filtration-vector-logo.svg",
+      "bytes": 3288,
+      "sha256": "b081d6005f34d9e4c12664876239f8591f3b94a08b9a535ea016edcd99c3a376",
+      "format": "SVG",
+      "width": 178,
+      "height": 85
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/images copy.png",
+      "bytes": 10091,
+      "sha256": "e2b334051ecd7c077943ef5d05184152c3cd2bf8abfc5d81c753463dd29dc30c",
+      "format": "PNG",
+      "width": 447,
+      "height": 447,
+      "mode": "RGB"
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/knorr-bremse-vector-logo.svg",
+      "bytes": 4466,
+      "sha256": "7f31fcbad1054c6bd121e6bc66eb2374125d1e8c61ea455d2a2fd299b01bc553",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/lemforder-vector-logo.svg",
+      "bytes": 4856,
+      "sha256": "54794e9fed4804e0196473d3e1e0db306d870892137222accea2c9caf8f3cb32",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/magneti-marelli-vector-logo.svg",
+      "bytes": 5269,
+      "sha256": "e6085f3cb0bfed58f5407acb8d86216e80f3bbc4b192b8d8acd4401a6501661c",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/mahle-vector-logo.svg",
+      "bytes": 5334,
+      "sha256": "5fcfecb01f82504830bd5227a26007da24a7c637434d69ccbe9d28c0df14561f",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/meyle-vector-logo.svg",
+      "bytes": 9705,
+      "sha256": "6c82dfa3f83507ecbd0f34012e29043a8bb66b0b87e442991b84858d8bb4760c",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/motorservice-vector-logo.svg",
+      "bytes": 6237,
+      "sha256": "3d046f399e56d485cfeeee5204f4e9d1e2b1da91ec853ca8c5901ceb2a1135c6",
+      "format": "SVG",
+      "width": 432,
+      "height": 87
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/ngk-spark-plugs-vector-logo.svg",
+      "bytes": 13145,
+      "sha256": "af1737eeff8577da36e8f3459865dd5a370bd0f9cf0f97807e646b78e1bafa12",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/pierburg-vector-logo.svg",
+      "bytes": 4827,
+      "sha256": "db06bd518a1248cc7ab8078d179386e9205caac16ce2cc92e268823c781025a7",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/rheinmetall-group-vector-logo.svg",
+      "bytes": 8472,
+      "sha256": "abce0320f13b4c088474689e0d22c37c506621b5a226d02fdd1b5c67efc01a6a",
+      "format": "SVG",
+      "width": 184,
+      "height": 54
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/sachs-vector-logo.svg",
+      "bytes": 2376,
+      "sha256": "5d2b2c9a4fb2de30d0b75ab8ead09f921f3f8971ff17a298283ae7ea4d850e65",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/textar-brake-technology-vector-logo.svg",
+      "bytes": 7726,
+      "sha256": "9b5f2b7a315e9d27e254e2104f74d75c14dddbf87ff217e414e72b6c4238a1b9",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/trw-automotive-vector-logo.svg",
+      "bytes": 1303,
+      "sha256": "a1a942e39df4bbae1c04ac3203c61b672815e9433ac1969c757bf7af5ca93d90",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/valeo-vector-logo.svg",
+      "bytes": 7716,
+      "sha256": "ac69d06ddadfe8f3f56f71e74d89e28fb5a0a0ac56e44758e58620d019324cb4",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/wabco-vector-logo.svg",
+      "bytes": 1715,
+      "sha256": "8925350447c483723505ea0bb79b2e191acc8cd430cca5c8d05e26887898f130",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/zf-friedrichshafen-ag-vector-logo.svg",
+      "bytes": 1416,
+      "sha256": "42309674db3f603599b4c2fdbc7fc1154c947070fd29314c4d1511ce1cecabf9",
+      "format": "SVG",
+      "width": 652,
+      "height": 652
+    },
+    {
+      "path": "10 Logos Marcas Comercializadas/seleccion-marcas.xlsx",
+      "bytes": 338465,
+      "sha256": "430436634a615a859dd2d3b4b725c0b8942e7ec63a3a7b1a8c850a25f6aceb1e"
     }
   ]
 }

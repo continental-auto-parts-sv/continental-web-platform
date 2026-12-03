@@ -38,16 +38,20 @@ gsap.registerPlugin(useGSAP);
 
 const usesStaticImageLoader = Boolean(process.env.NEXT_PUBLIC_BASE_PATH);
 
+type ProductLineId = "livianos" | "comercial";
+
+type ProductBrand = {
+  name: string;
+  src: string;
+  shape?: "square" | "wide";
+};
+
 type ProductLine = {
-  id: "livianos" | "comercial";
+  id: ProductLineId;
   title: string;
   description: string;
   categories: ProductCategory[];
-  brands: Array<{
-    name: string;
-    src: string;
-    shape?: "square" | "wide";
-  }>;
+  brands: ProductBrand[];
 };
 
 function normalizeSearchValue(value: string) {
@@ -222,6 +226,232 @@ const commercialCategoryCatalog = parseProductCategoryCatalog({
   ],
 });
 
+const existingProductBrands: Record<ProductLineId, ProductBrand[]> = {
+  livianos: [
+    {
+      name: "Bosch",
+      src: "/images/product-brands/light/bosch.png",
+    },
+    {
+      name: "TRW",
+      src: "/images/product-brands/light/trw.png",
+    },
+    {
+      name: "Febi Bilstein",
+      src: "/images/product-brands/light/febi-bilstein.png",
+      shape: "square",
+    },
+    {
+      name: "ZF",
+      src: "/images/product-brands/light/zf.png",
+      shape: "square",
+    },
+    {
+      name: "JP Group",
+      src: "/images/product-brands/light/jp-group.webp",
+    },
+    {
+      name: "EMPI",
+      src: "/images/product-brands/light/empi.png",
+      shape: "square",
+    },
+  ],
+  comercial: [
+    {
+      name: "WABCO",
+      src: "/images/product-brands/heavy/wabco.png",
+    },
+    {
+      name: "Mercedes-Benz",
+      src: "/images/product-brands/heavy/mercedes-benz.png",
+      shape: "square",
+    },
+    {
+      name: "TRW",
+      src: "/images/product-brands/heavy/trw.png",
+    },
+    {
+      name: "Bosch",
+      src: "/images/product-brands/heavy/bosch.png",
+    },
+    {
+      name: "Febi Bilstein",
+      src: "/images/product-brands/heavy/febi-bilstein.png",
+      shape: "square",
+    },
+    {
+      name: "Kolbenschmidt",
+      src: "/images/product-brands/heavy/kolbenschmidt.webp",
+    },
+    {
+      name: "Valeo",
+      src: "/images/product-brands/heavy/valeo.webp",
+    },
+    {
+      name: "Blue Print",
+      src: "/images/product-brands/heavy/blue-print.png",
+      shape: "square",
+    },
+  ],
+};
+
+const selectedProductBrands: Array<ProductBrand & { lines: ProductLineId[] }> =
+  [
+    {
+      lines: ["livianos"],
+      name: "BBR Automotive",
+      src: "/images/product-brands/shared/bbr-automotive.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "Bendix",
+      src: "/images/product-brands/shared/bendix.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "BERU",
+      shape: "square",
+      src: "/images/product-brands/shared/beru.webp",
+    },
+    {
+      lines: ["livianos"],
+      name: "Bilstein",
+      src: "/images/product-brands/shared/bilstein.webp",
+    },
+    {
+      lines: ["livianos"],
+      name: "Borsehung",
+      shape: "square",
+      src: "/images/product-brands/shared/borsehung.webp",
+    },
+    {
+      lines: ["livianos"],
+      name: "Continental",
+      src: "/images/product-brands/shared/continental.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "CoolXpert",
+      src: "/images/product-brands/shared/coolxpert.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "DAI",
+      src: "/images/product-brands/shared/dai.webp",
+    },
+    {
+      lines: ["livianos"],
+      name: "Delco Remy",
+      shape: "square",
+      src: "/images/product-brands/shared/delco-remy.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "Elring",
+      shape: "square",
+      src: "/images/product-brands/shared/elring.webp",
+    },
+    {
+      lines: ["livianos"],
+      name: "Ferodo",
+      src: "/images/product-brands/shared/ferodo.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "Hengst Filtration",
+      src: "/images/product-brands/shared/hengst-filtration.webp",
+    },
+    {
+      lines: ["comercial"],
+      name: "Knorr-Bremse",
+      src: "/images/product-brands/shared/knorr-bremse.webp",
+    },
+    {
+      lines: ["livianos"],
+      name: "Lemförder",
+      src: "/images/product-brands/shared/lemforder.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "Magneti Marelli",
+      src: "/images/product-brands/shared/magneti-marelli.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "MAHLE",
+      src: "/images/product-brands/shared/mahle.webp",
+    },
+    {
+      lines: ["livianos"],
+      name: "MEYLE",
+      src: "/images/product-brands/shared/meyle.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "Motorservice",
+      src: "/images/product-brands/shared/motorservice.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "NGK",
+      shape: "square",
+      src: "/images/product-brands/shared/ngk.webp",
+    },
+    {
+      lines: ["livianos"],
+      name: "Pierburg",
+      src: "/images/product-brands/shared/pierburg.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "Rheinmetall",
+      src: "/images/product-brands/shared/rheinmetall.webp",
+    },
+    {
+      lines: ["livianos", "comercial"],
+      name: "SACHS",
+      src: "/images/product-brands/shared/sachs.webp",
+    },
+    {
+      lines: ["livianos"],
+      name: "Textar",
+      src: "/images/product-brands/shared/textar.webp",
+    },
+    {
+      lines: ["livianos"],
+      name: "Valeo",
+      src: "/images/product-brands/heavy/valeo.webp",
+    },
+    {
+      lines: ["comercial"],
+      name: "ZF",
+      shape: "square",
+      src: "/images/product-brands/light/zf.png",
+    },
+  ];
+
+function getProductBrands(lineId: ProductLineId) {
+  const brands = [
+    ...existingProductBrands[lineId],
+    ...selectedProductBrands
+      .filter((brand) => brand.lines.includes(lineId))
+      .map(({ name, shape, src }) => ({ name, shape, src })),
+  ];
+  const uniqueBrands = new Map<string, ProductBrand>();
+
+  for (const brand of brands) {
+    const key = normalizeSearchValue(brand.name);
+
+    if (!uniqueBrands.has(key)) {
+      uniqueBrands.set(key, brand);
+    }
+  }
+
+  return [...uniqueBrands.values()].sort((left, right) =>
+    left.name.localeCompare(right.name, "es", { sensitivity: "base" }),
+  );
+}
+
 const productLines: ProductLine[] = [
   {
     id: "livianos",
@@ -232,35 +462,7 @@ const productLines: ProductLine[] = [
       "livianos/general/otro",
       (category) => `livianos/${category.id}/${category.id}-otro`,
     ),
-    brands: [
-      {
-        name: "Bosch",
-        src: "/images/product-brands/light/bosch.png",
-      },
-      {
-        name: "TRW",
-        src: "/images/product-brands/light/trw.png",
-      },
-      {
-        name: "Febi Bilstein",
-        src: "/images/product-brands/light/febi-bilstein.png",
-        shape: "square",
-      },
-      {
-        name: "ZF",
-        src: "/images/product-brands/light/zf.png",
-        shape: "square",
-      },
-      {
-        name: "JP Group",
-        src: "/images/product-brands/light/jp-group.webp",
-      },
-      {
-        name: "EMPI",
-        src: "/images/product-brands/light/empi.png",
-        shape: "square",
-      },
-    ],
+    brands: getProductBrands("livianos"),
   },
   {
     id: "comercial",
@@ -270,43 +472,7 @@ const productLines: ProductLine[] = [
       commercialCategoryCatalog.categories,
       "comercial/general/otro",
     ),
-    brands: [
-      {
-        name: "WABCO",
-        src: "/images/product-brands/heavy/wabco.png",
-      },
-      {
-        name: "Mercedes-Benz",
-        src: "/images/product-brands/heavy/mercedes-benz.png",
-        shape: "square",
-      },
-      {
-        name: "TRW",
-        src: "/images/product-brands/heavy/trw.png",
-      },
-      {
-        name: "Bosch",
-        src: "/images/product-brands/heavy/bosch.png",
-      },
-      {
-        name: "Febi Bilstein",
-        src: "/images/product-brands/heavy/febi-bilstein.png",
-        shape: "square",
-      },
-      {
-        name: "Kolbenschmidt",
-        src: "/images/product-brands/heavy/kolbenschmidt.webp",
-      },
-      {
-        name: "Valeo",
-        src: "/images/product-brands/heavy/valeo.webp",
-      },
-      {
-        name: "Blue Print",
-        src: "/images/product-brands/heavy/blue-print.png",
-        shape: "square",
-      },
-    ],
+    brands: getProductBrands("comercial"),
   },
 ];
 
@@ -514,11 +680,13 @@ function ProductLineSection({
   quoteItems: QuoteItem[];
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [areBrandsExpanded, setAreBrandsExpanded] = useState(false);
   const [categoryPath, setCategoryPath] = useState<ProductCategory[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [canScrollBack, setCanScrollBack] = useState(false);
   const [canScrollForward, setCanScrollForward] = useState(true);
   const carouselRef = useRef<HTMLDivElement>(null);
+  const brandTrackRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const suggestionListRef = useRef<HTMLUListElement>(null);
   const currentCategory = categoryPath.at(-1);
@@ -596,6 +764,35 @@ function ProductLineSection({
       resizeObserver?.disconnect();
     };
   }, [currentCategory?.id, isExpanded, searchQuery]);
+
+  useGSAP(
+    () => {
+      const brandTrack = brandTrackRef.current;
+      const prefersReducedMotion =
+        Boolean(
+          brandTrack?.closest<HTMLElement>("[data-reduced-motion='true']"),
+        ) || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+      if (!brandTrack || areBrandsExpanded || prefersReducedMotion) {
+        return;
+      }
+
+      gsap.fromTo(
+        brandTrack,
+        { xPercent: 0 },
+        {
+          duration: Math.max(28, line.brands.length * 2.2),
+          ease: "none",
+          repeat: -1,
+          xPercent: -50,
+        },
+      );
+    },
+    {
+      dependencies: [areBrandsExpanded, line.brands.length],
+      revertOnUpdate: true,
+    },
+  );
 
   const scrollCarousel = (direction: -1 | 1) => {
     const carousel = carouselRef.current;
@@ -926,22 +1123,68 @@ function ProductLineSection({
         <div className="products-brand-rail">
           <div className="products-brand-heading">
             <p>Marcas que Comercializamos</p>
+            <button
+              className="products-brand-toggle"
+              type="button"
+              aria-controls={`${line.id}-brands`}
+              aria-expanded={areBrandsExpanded}
+              onClick={() => setAreBrandsExpanded((current) => !current)}
+            >
+              {areBrandsExpanded ? "Ver menos" : "Ver más"}
+            </button>
           </div>
-          <ul>
-            {line.brands.map((brand) => (
-              <li key={brand.name}>
-                <Image
-                  className={`products-brand-logo products-brand-logo-${brand.shape ?? "wide"}`}
-                  src={brand.src}
-                  alt={brand.name}
-                  width={360}
-                  height={180}
-                  loading="eager"
-                  sizes="(max-width: 520px) 35vw, (max-width: 900px) 22vw, 140px"
-                />
-              </li>
-            ))}
-          </ul>
+          <div
+            className={`products-brand-display ${
+              areBrandsExpanded ? "is-expanded" : "is-carousel"
+            }`}
+            id={`${line.id}-brands`}
+          >
+            {areBrandsExpanded ? (
+              <ul
+                className="products-brand-list"
+                aria-label={`Marcas de ${line.title}`}
+              >
+                {line.brands.map((brand) => (
+                  <li key={brand.name}>
+                    <Image
+                      className={`products-brand-logo products-brand-logo-${brand.shape ?? "wide"}`}
+                      src={brand.src}
+                      alt={brand.name}
+                      width={360}
+                      height={180}
+                      sizes="(max-width: 520px) 35vw, (max-width: 900px) 22vw, 140px"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="products-brand-track" ref={brandTrackRef}>
+                {[false, true].map((isDuplicate) => (
+                  <ul
+                    className="products-brand-list"
+                    aria-hidden={isDuplicate || undefined}
+                    aria-label={
+                      isDuplicate ? undefined : `Marcas de ${line.title}`
+                    }
+                    key={isDuplicate ? "duplicate" : "primary"}
+                  >
+                    {line.brands.map((brand) => (
+                      <li key={brand.name}>
+                        <Image
+                          className={`products-brand-logo products-brand-logo-${brand.shape ?? "wide"}`}
+                          src={brand.src}
+                          alt={isDuplicate ? "" : brand.name}
+                          width={360}
+                          height={180}
+                          sizes="(max-width: 520px) 35vw, (max-width: 900px) 22vw, 140px"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

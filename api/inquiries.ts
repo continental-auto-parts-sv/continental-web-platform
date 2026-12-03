@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -7,11 +8,21 @@ const MAX_REQUEST_SIZE = 4_000_000;
 const MAX_ATTACHMENT_SIZE = 3 * 1024 * 1024;
 const MAX_PHOTOS = 3;
 const MIN_COMPLETION_TIME = 2_000;
+const REFERENCE_RANDOM_SPACE = 36 ** 4;
+const REFERENCE_TIME_ZONE = "America/El_Salvador";
 
 type SubmissionKind = "career" | "commercial" | "quote" | "special-order";
 
+const referencePrefixes: Record<SubmissionKind, string> = {
+  career: "EMP",
+  commercial: "COM",
+  quote: "LIV",
+  "special-order": "ESP",
+};
+
 type EmailRow = {
   label: string;
+  nowrap?: boolean;
   value: string;
 };
 
@@ -51,6 +62,39 @@ class SubmissionError extends Error {
   }
 }
 
+export function createInquiryReference(
+  kind: SubmissionKind,
+  date = new Date(),
+  randomValue = randomInt(REFERENCE_RANDOM_SPACE),
+) {
+  if (
+    !Number.isInteger(randomValue) ||
+    randomValue < 0 ||
+    randomValue >= REFERENCE_RANDOM_SPACE
+  ) {
+    throw new RangeError("The reference random value is out of range.");
+  }
+
+  const dateParts = new Intl.DateTimeFormat("en-CA", {
+    day: "2-digit",
+    hour: "2-digit",
+    hourCycle: "h23",
+    minute: "2-digit",
+    month: "2-digit",
+    second: "2-digit",
+    timeZone: REFERENCE_TIME_ZONE,
+    year: "2-digit",
+  }).formatToParts(date);
+  const values = Object.fromEntries(
+    dateParts.map(({ type, value }) => [type, value]),
+  );
+  const datePart = `${values.year}${values.month}${values.day}`;
+  const timePart = `${values.hour}${values.minute}${values.second}`;
+  const randomPart = randomValue.toString(36).toUpperCase().padStart(4, "0");
+
+  return `${referencePrefixes[kind]}-${datePart}-${timePart}-${randomPart}`;
+}
+
 function textField(
   formData: FormData,
   name: string,
@@ -81,21 +125,27 @@ function escapeHtml(value: string) {
 
 function renderDetailRows(rows: EmailRow[]) {
   return rows
-    .map(
-      ({ label, value }) => `
+    .map(({ label, nowrap, value }) => {
+      const renderedValue = nowrap
+        ? `<span style="white-space:nowrap;">${escapeHtml(value)}</span>`
+        : escapeHtml(value);
+
+      return `
         <tr>
-          <th style="border-bottom:1px solid #ececeb;color:#6d625c;
-            font-size:12px;font-weight:600;padding:12px 0;text-align:left;
-            vertical-align:top;width:34%;">
-            ${escapeHtml(label)}
-          </th>
-          <td style="border-bottom:1px solid #ececeb;color:#252527;
-            font-size:14px;font-weight:600;padding:12px 0 12px 16px;
-            text-align:left;white-space:pre-wrap;">
-            ${escapeHtml(value)}
+          <td colspan="2" style="border-bottom:1px solid #ececeb;
+            padding:14px 0;text-align:left;vertical-align:top;">
+            <div style="color:#6d625c;font-size:12px;font-weight:600;
+              line-height:1.4;margin:0 0 5px;">
+              ${escapeHtml(label)}
+            </div>
+            <div style="color:#252527;font-size:14px;font-weight:600;
+              line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;
+              word-break:break-word;">
+              ${renderedValue}
+            </div>
           </td>
-        </tr>`,
-    )
+        </tr>`;
+    })
     .join("");
 }
 
@@ -500,7 +550,7 @@ async function readAttachments(formData: FormData, kind: SubmissionKind) {
   return attachments;
 }
 
-function quoteEmail(formData: FormData) {
+function quoteEmail(formData: FormData, reference: string) {
   const name = textField(formData, "name", 120);
   const email = textField(formData, "email", 254);
   const phone = textField(formData, "phone", 20);
@@ -509,6 +559,7 @@ function quoteEmail(formData: FormData) {
   const items = parseQuoteItems(formData);
   const replyTo = validateContactFields(email, phone);
   const details = [
+    { label: "Número de solicitud", nowrap: true, value: reference },
     { label: "Nombre", value: name },
     { label: "Correo electrónico", value: email },
     { label: "Teléfono", value: phone },
@@ -519,7 +570,7 @@ function quoteEmail(formData: FormData) {
   ];
 
   return {
-    customerSubject: "Recibimos tu solicitud de cotización",
+    customerSubject: `[${reference}] Recibimos tu solicitud de cotización`,
     customerTitle: `Recibimos tu solicitud, ${name}`,
     details,
     items:
@@ -528,12 +579,16 @@ function quoteEmail(formData: FormData) {
         : [{ category: "No especificada", line: "Repuestos", name: parts }],
     quoteType: "Cotización de repuestos",
     replyTo,
-    subject: `Nueva cotización web — ${vehicle.brand} ${vehicle.model}`,
+    subject: `[${reference}] Nueva cotización web — ${vehicle.brand} ${vehicle.model}`,
     title: "Nueva solicitud de cotización",
   };
 }
 
-function specialOrderEmail(formData: FormData, kind: SubmissionKind) {
+function specialOrderEmail(
+  formData: FormData,
+  kind: SubmissionKind,
+  reference: string,
+) {
   const name = textField(formData, "name", 120);
   const email = textField(formData, "email", 254);
   const phone = textField(formData, "phone", 20);
@@ -547,6 +602,7 @@ function specialOrderEmail(formData: FormData, kind: SubmissionKind) {
 
   const commercial = kind === "commercial";
   const details = [
+    { label: "Número de solicitud", nowrap: true, value: reference },
     { label: "Nombre", value: name },
     { label: "Correo electrónico", value: email },
     { label: "Teléfono", value: phone },
@@ -559,8 +615,8 @@ function specialOrderEmail(formData: FormData, kind: SubmissionKind) {
 
   return {
     customerSubject: commercial
-      ? "Recibimos tu solicitud de Línea Comercial"
-      : "Recibimos tu solicitud de pedido especial",
+      ? `[${reference}] Recibimos tu solicitud de Línea Comercial`
+      : `[${reference}] Recibimos tu solicitud de pedido especial`,
     customerTitle: `Recibimos tu solicitud, ${name}`,
     details,
     items: [
@@ -573,15 +629,15 @@ function specialOrderEmail(formData: FormData, kind: SubmissionKind) {
     quoteType: commercial ? "Línea Comercial" : "Pedido especial",
     replyTo: validateContactFields(email, phone),
     subject: commercial
-      ? `Nueva cotización comercial — ${part}`
-      : `Nuevo pedido especial — ${part}`,
+      ? `[${reference}] Nueva cotización comercial — ${part}`
+      : `[${reference}] Nuevo pedido especial — ${part}`,
     title: commercial
       ? "Nueva solicitud de Línea Comercial"
       : "Nueva solicitud de pedido especial",
   };
 }
 
-function careerEmail(formData: FormData) {
+function careerEmail(formData: FormData, reference: string) {
   const firstName = textField(formData, "firstName", 60);
   const lastName = textField(formData, "lastName", 60);
   const email = textField(formData, "email", 254);
@@ -607,6 +663,7 @@ function careerEmail(formData: FormData) {
   }
 
   const details = [
+    { label: "Número de solicitud", nowrap: true, value: reference },
     { label: "Nombre", value: `${firstName} ${lastName}` },
     { label: "Correo", value: email },
     { label: "Teléfono", value: phone },
@@ -615,12 +672,12 @@ function careerEmail(formData: FormData) {
   ];
 
   return {
-    customerSubject: "Recibimos tu solicitud de empleo",
+    customerSubject: `[${reference}] Recibimos tu solicitud de empleo`,
     customerTitle: `Recibimos tu solicitud, ${firstName}`,
     details,
     quoteType: "Solicitud de empleo",
     replyTo: email,
-    subject: `Nueva solicitud de empleo — ${firstName} ${lastName}`,
+    subject: `[${reference}] Nueva solicitud de empleo — ${firstName} ${lastName}`,
     title: "Nueva solicitud de empleo",
   };
 }
@@ -654,12 +711,14 @@ async function handleRequest(request: Request) {
     );
   }
 
+  const reference = createInquiryReference(kind);
+
   const email =
     kind === "quote"
-      ? quoteEmail(formData)
+      ? quoteEmail(formData, reference)
       : kind === "career"
-        ? careerEmail(formData)
-        : specialOrderEmail(formData, kind);
+        ? careerEmail(formData, reference)
+        : specialOrderEmail(formData, kind, reference);
   const attachments = await readAttachments(formData, kind);
   const logo = await readFile(logoPath);
   const resend = new Resend(apiKey);

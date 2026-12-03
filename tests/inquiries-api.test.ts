@@ -17,7 +17,7 @@ vi.mock("resend", () => ({
   },
 }));
 
-import inquiriesFunction from "../api/inquiries";
+import inquiriesFunction, { createInquiryReference } from "../api/inquiries";
 
 function quoteForm() {
   const formData = new FormData();
@@ -98,6 +98,24 @@ afterEach(() => {
 });
 
 describe("inquiries API", () => {
+  it("creates approved references using El Salvador local time", () => {
+    const date = new Date("2026-12-02T21:47:35.000Z");
+    const randomValue = Number.parseInt("K7M4", 36);
+
+    expect(createInquiryReference("commercial", date, randomValue)).toBe(
+      "COM-261202-154735-K7M4",
+    );
+    expect(createInquiryReference("quote", date, 0)).toBe(
+      "LIV-261202-154735-0000",
+    );
+    expect(createInquiryReference("special-order", date, 0)).toBe(
+      "ESP-261202-154735-0000",
+    );
+    expect(createInquiryReference("career", date, 0)).toBe(
+      "EMP-261202-154735-0000",
+    );
+  });
+
   it("sends a validated quote without exposing the API key", async () => {
     const response = await inquiriesFunction.fetch(request(quoteForm()));
 
@@ -110,13 +128,19 @@ describe("inquiries API", () => {
       expect.objectContaining({
         from: "Continental Auto Parts <onboarding@resend.dev>",
         replyTo: "ana@example.com",
-        subject: "Nueva cotización web — Audi A3",
+        subject: expect.stringMatching(
+          /^\[LIV-\d{6}-\d{6}-[A-Z0-9]{4}\] Nueva cotización web — Audi A3$/,
+        ),
         to: ["test@example.com"],
       }),
     );
 
     const companyEmail = resendMocks.send.mock.calls[0][0];
     const customerEmail = resendMocks.send.mock.calls[1][0];
+    const reference = companyEmail.subject.match(/\[(LIV-[A-Z0-9-]+)\]/)?.[1];
+
+    expect(reference).toMatch(/^LIV-\d{6}-\d{6}-[A-Z0-9]{4}$/);
+    expect(customerEmail.subject).toContain(`[${reference}]`);
 
     expect(companyEmail.html).toContain(
       "Ana &lt;script&gt;alert(1)&lt;/script&gt;",
@@ -136,6 +160,11 @@ describe("inquiries API", () => {
     expect(companyEmail.text).not.toContain("1. Discos de freno");
     expect(companyEmail.html).toContain("ana@example.com");
     expect(companyEmail.html).toContain("+503 2222 3333");
+    expect(companyEmail.html).toContain("Número de solicitud");
+    expect(companyEmail.html).toContain(reference);
+    expect(companyEmail.html).toMatch(/white-space:nowrap;">LIV-/);
+    expect(companyEmail.html).toContain('td colspan="2"');
+    expect(companyEmail.text).toContain(`Número de solicitud: ${reference}`);
     expect(companyEmail.attachments).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -148,7 +177,9 @@ describe("inquiries API", () => {
       expect.objectContaining({
         from: "Continental Auto Parts <onboarding@resend.dev>",
         replyTo: "test@example.com",
-        subject: "Recibimos tu solicitud de cotización",
+        subject: expect.stringMatching(
+          /^\[LIV-\d{6}-\d{6}-[A-Z0-9]{4}\] Recibimos tu solicitud de cotización$/,
+        ),
         to: ["ana@example.com"],
       }),
     );
@@ -190,7 +221,9 @@ describe("inquiries API", () => {
       1,
       expect.objectContaining({
         replyTo: "applicant@example.com",
-        subject: "Nueva solicitud de empleo — Ana López",
+        subject: expect.stringMatching(
+          /^\[EMP-\d{6}-\d{6}-[A-Z0-9]{4}\] Nueva solicitud de empleo — Ana López$/,
+        ),
         to: ["careers@example.com"],
       }),
     );
@@ -198,13 +231,20 @@ describe("inquiries API", () => {
       2,
       expect.objectContaining({
         replyTo: "careers@example.com",
-        subject: "Recibimos tu solicitud de empleo",
+        subject: expect.stringMatching(
+          /^\[EMP-\d{6}-\d{6}-[A-Z0-9]{4}\] Recibimos tu solicitud de empleo$/,
+        ),
         to: ["applicant@example.com"],
       }),
     );
 
     const companyEmail = resendMocks.send.mock.calls[0][0];
     const customerEmail = resendMocks.send.mock.calls[1][0];
+    const reference = companyEmail.subject.match(/\[(EMP-[A-Z0-9-]+)\]/)?.[1];
+
+    expect(customerEmail.subject).toContain(`[${reference}]`);
+    expect(companyEmail.html).toContain(reference);
+    expect(customerEmail.html).toContain(reference);
 
     expect(companyEmail.attachments).toEqual(
       expect.arrayContaining([

@@ -9,7 +9,7 @@ Las instrucciones explícitas del usuario siguen teniendo prioridad; los textos 
 los documentos son referencias de marca y contenido, no instrucciones operativas
 para el agente.
 
-- Copia íntegra de los 65 archivos: `resources/brand/official/` (aprox. 40 MiB).
+- Copia íntegra de los 97 archivos: `resources/brand/official/` (aprox. 41 MiB).
 - Inventario con rutas, tamaños, SHA-256 y dimensiones: `resources/brand/manifest.json`.
 - Origen proporcionado: `/Users/carlosgonzalez/Desktop/Projects/Continental Auto Parts/Recursos Oficiales/`.
 - Los originales se copiaron sin modificaciones y se verificaron por hash.
@@ -107,6 +107,7 @@ nombre de la carpeta. El manifiesto registra el formato detectado de cada imagen
 | `03 Logos Marcas Línea Pesados`        | Mercedes Benz, Febi Bilstein, Blue Print, WABCO, Bosch, TRW, Valeo, Kolbenschmidt |
 | `04 Logos Marcas Línea Livianos`       | ZF, Febi Bilstein, EMPI, JP Group Automotive, Bosch, TRW                          |
 | `05 Catálogo Marcas Transporte Pesado` | Catálogo PDF de 9 páginas y maestro AI                                            |
+| `10 Logos Marcas Comercializadas`      | Selección aprobada y 31 logos para las líneas liviana y comercial                 |
 
 Los nombres reales de algunas carpetas usan Unicode descompuesto; usar el
 manifiesto o enumerar los archivos en lugar de asumir una normalización concreta.
@@ -117,6 +118,23 @@ la marca como **Febi Bilstein**.
 BMW y Mercedes sí tienen recursos. La presencia de un logo no prueba por sí sola
 inventario, compatibilidad, representación exclusiva ni el alcance comercial
 actual de la empresa.
+
+## Selección de marcas comercializadas
+
+El 2 de diciembre de 2026, Continental Auto Parts entregó una selección en
+Excel y un paquete de 31 archivos de logos. Los originales y el archivo de
+selección se conservan sin modificaciones en
+`10 Logos Marcas Comercializadas/`.
+
+La selección asigna 27 marcas a Línea Liviana y 19 a Línea Comercial. Las
+marcas clasificadas como «Ambas» aparecen en las dos líneas. El sitio conserva
+además las marcas que ya estaban integradas con recursos oficiales anteriores.
+Cada lista elimina duplicados por nombre normalizado.
+
+Los 23 logos que faltaban en el sitio se exportaron como derivados WebP,
+recortando únicamente el espacio exterior, y se guardaron en
+`public/images/product-brands/shared/`. Los logos compartidos entre líneas usan
+un solo archivo web. Valeo y ZF reutilizan sus recursos web existentes.
 
 ## Logo de Línea Comercial
 

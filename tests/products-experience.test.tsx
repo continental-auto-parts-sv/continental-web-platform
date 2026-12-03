@@ -122,6 +122,124 @@ describe("products catalog", () => {
     ).toBeNull();
   });
 
+  it("assigns each selected brand to the correct product lines once", () => {
+    const { container } = render(<ProductsExperience />);
+
+    let lightBrands = screen.getByRole("list", {
+      name: "Marcas de Línea de Livianos",
+    });
+    let commercialBrands = screen.getByRole("list", {
+      name: "Marcas de Línea Comercial",
+    });
+    const brandToggles = screen.getAllByRole("button", { name: "Ver más" });
+
+    expect(within(lightBrands).getAllByRole("img")).toHaveLength(29);
+    expect(within(commercialBrands).getAllByRole("img")).toHaveLength(22);
+    expect(
+      container.querySelectorAll("#livianos-brands .products-brand-list"),
+    ).toHaveLength(2);
+    expect(container.querySelector("#livianos-brands")?.classList).toContain(
+      "is-carousel",
+    );
+    expect(brandToggles).toHaveLength(2);
+    expect(brandToggles[0].getAttribute("aria-expanded")).toBe("false");
+
+    fireEvent.click(brandToggles[0]);
+    fireEvent.click(brandToggles[1]);
+
+    lightBrands = screen.getByRole("list", {
+      name: "Marcas de Línea de Livianos",
+    });
+    commercialBrands = screen.getByRole("list", {
+      name: "Marcas de Línea Comercial",
+    });
+
+    const lightNames = within(lightBrands)
+      .getAllByRole("img")
+      .map((image) => image.getAttribute("alt"));
+    const commercialNames = within(commercialBrands)
+      .getAllByRole("img")
+      .map((image) => image.getAttribute("alt"));
+
+    expect(lightNames).toEqual([
+      "BBR Automotive",
+      "Bendix",
+      "BERU",
+      "Bilstein",
+      "Borsehung",
+      "Bosch",
+      "Continental",
+      "CoolXpert",
+      "DAI",
+      "Delco Remy",
+      "Elring",
+      "EMPI",
+      "Febi Bilstein",
+      "Ferodo",
+      "Hengst Filtration",
+      "JP Group",
+      "Lemförder",
+      "Magneti Marelli",
+      "MAHLE",
+      "MEYLE",
+      "Motorservice",
+      "NGK",
+      "Pierburg",
+      "Rheinmetall",
+      "SACHS",
+      "Textar",
+      "TRW",
+      "Valeo",
+      "ZF",
+    ]);
+    expect(commercialNames).toEqual([
+      "Bendix",
+      "BERU",
+      "Blue Print",
+      "Bosch",
+      "CoolXpert",
+      "DAI",
+      "Elring",
+      "Febi Bilstein",
+      "Hengst Filtration",
+      "Knorr-Bremse",
+      "Kolbenschmidt",
+      "Magneti Marelli",
+      "MAHLE",
+      "Mercedes-Benz",
+      "Motorservice",
+      "NGK",
+      "Rheinmetall",
+      "SACHS",
+      "TRW",
+      "Valeo",
+      "WABCO",
+      "ZF",
+    ]);
+    expect(new Set(lightNames).size).toBe(lightNames.length);
+    expect(new Set(commercialNames).size).toBe(commercialNames.length);
+    expect(lightNames).not.toContain("Knorr-Bremse");
+    expect(commercialNames).not.toContain("BBR Automotive");
+    expect(brandToggles[0].textContent).toBe("Ver menos");
+    expect(brandToggles[0].getAttribute("aria-expanded")).toBe("true");
+
+    fireEvent.click(brandToggles[0]);
+
+    lightBrands = screen.getByRole("list", {
+      name: "Marcas de Línea de Livianos",
+    });
+
+    expect(within(lightBrands).getAllByRole("img")).toHaveLength(29);
+    expect(
+      container.querySelectorAll("#livianos-brands .products-brand-list"),
+    ).toHaveLength(2);
+    expect(brandToggles[0].textContent).toBe("Ver más");
+    expect(brandToggles[0].getAttribute("aria-expanded")).toBe("false");
+    expect(container.querySelector("#livianos-brands")?.classList).toContain(
+      "is-carousel",
+    );
+  });
+
   it("expands a carousel into the complete category grid", () => {
     render(<ProductsExperience />);
 
