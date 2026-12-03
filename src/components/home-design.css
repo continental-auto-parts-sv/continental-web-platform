@@ -1477,6 +1477,18 @@
     padding: 24px 16px;
     border-radius: 22px;
   }
+
+  .home-page .vehicle-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-page .vehicle-details > * {
+    min-width: 0;
+  }
+
+  .home-page .vehicle-identity-field {
+    grid-column: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

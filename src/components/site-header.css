@@ -513,6 +513,35 @@ body.wallpaper-viewer-exiting .home-page main > :not(.hero) {
     margin-left: auto;
   }
 
+  .home-page .header-quote .header-cta {
+    display: inline-flex;
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .home-page .header-quote .header-cta-label,
+  .home-page .header-quote .header-cta-arrow {
+    display: none;
+  }
+
+  .home-page .header-quote-mobile-icon {
+    display: block;
+  }
+
+  .home-page .header-quote .header-cta[data-has-items="false"] {
+    border: 1px solid var(--theme-control-border);
+    background: var(--theme-control-background);
+    color: var(--muted);
+  }
+
+  .home-page .header-quote .header-cta[data-has-items="false"]:hover {
+    border-color: var(--border);
+    background: var(--surface-elevated);
+  }
+
   .header-quote-overview {
     display: none;
   }

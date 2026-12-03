@@ -676,13 +676,29 @@
 
   .special-order-form-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 10px;
   }
 
   .special-order-cancel,
   .special-order-submit {
+    min-width: 0;
     width: 100%;
     justify-content: center;
+  }
+
+  .home-page .special-order-form-actions .special-order-submit {
+    gap: 7px;
+    padding: 12px 10px;
+    font-size: clamp(0.76rem, 3.4vw, 0.88rem);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .home-page .special-order-form-actions .special-order-submit span {
+    flex: 0 0 auto;
+    font-size: 1.1rem;
+    line-height: 1;
   }
 
   .special-orders-closing .special-order-submit {

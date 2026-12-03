@@ -275,6 +275,7 @@ export function SiteHeader({
           >
             <Link
               className="button small header-cta"
+              data-has-items={quoteItems.length > 0}
               href={buildQuoteHref("/cotizar-repuestos", quoteItems)}
               ref={quoteLinkRef}
               aria-label={
