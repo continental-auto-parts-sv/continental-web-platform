@@ -111,58 +111,141 @@
 }
 
 .submission-feedback-progress {
+  --submission-pending: color-mix(in srgb, #f17824 58%, var(--muted));
+
+  position: relative;
   width: 100%;
   margin-top: 38px;
 }
 
-.submission-feedback-progress-track {
-  height: 4px;
+.submission-feedback-stage-line {
+  position: absolute;
+  top: 18px;
+  left: 16.667%;
+  width: 66.666%;
+  height: 2px;
   overflow: hidden;
   border-radius: 999px;
   background: color-mix(in srgb, var(--muted) 18%, transparent);
 }
 
-.submission-feedback-progress-fill {
+.submission-feedback-stage-line-fill {
   display: block;
-  width: 34%;
+  width: 50%;
   height: 100%;
   border-radius: inherit;
-  background: #178a4b;
+  background: linear-gradient(
+    90deg,
+    #178a4b 0%,
+    var(--submission-pending) 100%
+  );
   transform-origin: left center;
 }
 
 .submission-feedback-progress ol {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 12px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.submission-feedback-progress li {
+.submission-feedback-stage {
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: 10px;
   color: var(--muted);
   font-size: 0.69rem;
   line-height: 1.25;
 }
 
-.submission-feedback-progress li > span {
-  width: 8px;
-  height: 8px;
+.submission-feedback-stage-icon {
+  position: relative;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--muted) 20%, transparent);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--muted) 34%, transparent);
+  background: var(--surface-elevated);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 7%);
 }
 
-.submission-feedback-progress li[data-active="true"] {
+.submission-feedback-stage-icon > svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.submission-feedback-stage-label {
+  max-width: 12ch;
+}
+
+.submission-feedback-stage[data-active="true"] {
   color: var(--ink);
   font-weight: 700;
 }
 
-.submission-feedback-progress li[data-active="true"] > span {
-  background: #178a4b;
-  box-shadow: 0 0 0 5px color-mix(in srgb, #178a4b 12%, transparent);
+.submission-feedback-stage[data-active="true"] .submission-feedback-stage-icon {
+  border-color: color-mix(in srgb, #178a4b 28%, transparent);
+  background: color-mix(in srgb, #178a4b 11%, var(--surface-elevated));
+  color: #178a4b;
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, #178a4b 9%, transparent),
+    0 6px 16px rgb(0 0 0 / 7%);
+}
+
+.submission-feedback-stage[data-pending="true"] {
+  color: var(--submission-pending);
+  font-weight: 700;
+}
+
+.submission-feedback-stage[data-pending="true"]
+  .submission-feedback-stage-icon {
+  border-color: color-mix(in srgb, var(--submission-pending) 32%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--submission-pending) 8%,
+    var(--surface-elevated)
+  );
+  color: var(--submission-pending);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--submission-pending) 7%, transparent),
+    0 7px 18px rgb(0 0 0 / 8%);
+}
+
+.submission-feedback-clock-badge {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  display: grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(
+    in srgb,
+    var(--submission-pending) 56%,
+    var(--surface-elevated)
+  );
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 16%);
+  transform-origin: center;
+}
+
+.submission-feedback-clock-badge svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
 }
 
 .submission-feedback-actions {

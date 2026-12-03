@@ -176,16 +176,88 @@ export function SubmissionFeedbackModal({
           );
 
         if (variant === "request") {
-          timeline.fromTo(
-            ".submission-feedback-progress-fill",
-            { scaleX: 0 },
-            {
-              duration: reducedMotion ? 0.12 : 0.72,
-              ease: "power2.inOut",
-              scaleX: 1,
-            },
-            reducedMotion ? 0 : "-=0.08",
-          );
+          const stageDuration = reducedMotion ? 0.12 : 0.34;
+
+          timeline
+            .fromTo(
+              ".submission-feedback-stage",
+              {
+                opacity: 0,
+                scale: reducedMotion ? 1 : 0.92,
+                y: reducedMotion ? 0 : 6,
+              },
+              {
+                duration: stageDuration,
+                ease: "power2.out",
+                opacity: 1,
+                scale: 1,
+                stagger: reducedMotion ? 0.04 : 0.22,
+                y: 0,
+              },
+              reducedMotion ? 0 : "-=0.08",
+            )
+            .fromTo(
+              ".submission-feedback-stage-line-fill",
+              { scaleX: 0 },
+              {
+                duration: reducedMotion ? 0.12 : 0.54,
+                ease: "power2.inOut",
+                scaleX: 1,
+              },
+              reducedMotion ? 0 : "-=0.42",
+            )
+            .fromTo(
+              ".submission-feedback-stage[data-active='true'] .submission-feedback-stage-icon",
+              { scale: 1 },
+              {
+                duration: reducedMotion ? 0.12 : 0.38,
+                ease: reducedMotion ? "power2.out" : "back.out(1.7)",
+                scale: reducedMotion ? 1 : 1.08,
+                yoyo: true,
+                repeat: 1,
+              },
+              reducedMotion ? 0 : "-=0.18",
+            )
+            .fromTo(
+              ".submission-feedback-stage[data-pending='true'] .submission-feedback-stage-icon",
+              { scale: reducedMotion ? 1 : 0.9 },
+              {
+                duration: reducedMotion ? 0.12 : 0.72,
+                ease: reducedMotion ? "power2.out" : "elastic.out(1, 0.46)",
+                scale: reducedMotion ? 1 : 1.08,
+              },
+              reducedMotion ? 0 : "-=0.08",
+            )
+            .fromTo(
+              ".submission-feedback-stage[data-pending='true'] .submission-feedback-stage-label",
+              {
+                opacity: reducedMotion ? 1 : 0.58,
+                y: reducedMotion ? 0 : 3,
+              },
+              {
+                duration: reducedMotion ? 0.12 : 0.34,
+                ease: "power2.out",
+                opacity: 1,
+                y: 0,
+              },
+              reducedMotion ? 0 : "-=0.48",
+            )
+            .fromTo(
+              ".submission-feedback-clock-badge",
+              {
+                opacity: 0,
+                rotation: reducedMotion ? 0 : -24,
+                scale: reducedMotion ? 1 : 0.72,
+              },
+              {
+                duration: reducedMotion ? 0.12 : 0.3,
+                ease: reducedMotion ? "power2.out" : "back.out(1.5)",
+                opacity: 1,
+                rotation: 0,
+                scale: 1,
+              },
+              reducedMotion ? 0 : "-=0.42",
+            );
         }
       }
     },
@@ -257,21 +329,60 @@ export function SubmissionFeedbackModal({
                 className="submission-feedback-progress"
                 aria-label="Solicitud enviada; respuesta del equipo y recepción del repuesto pendientes"
               >
-                <div className="submission-feedback-progress-track">
-                  <span className="submission-feedback-progress-fill" />
+                <div
+                  className="submission-feedback-stage-line"
+                  aria-hidden="true"
+                >
+                  <span className="submission-feedback-stage-line-fill" />
                 </div>
                 <ol>
-                  <li data-active="true">
-                    <span aria-hidden="true" />
-                    Solicitud enviada
+                  <li className="submission-feedback-stage" data-active="true">
+                    <span
+                      className="submission-feedback-stage-icon"
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 0 24 24">
+                        <path d="m4 11 15-7-6.6 16-1.9-6.5L4 11Z" />
+                        <path d="m10.5 13.5 4-4" />
+                      </svg>
+                    </span>
+                    <span className="submission-feedback-stage-label">
+                      Solicitud enviada
+                    </span>
                   </li>
-                  <li>
-                    <span aria-hidden="true" />
-                    Respuesta del equipo
+                  <li className="submission-feedback-stage" data-pending="true">
+                    <span
+                      className="submission-feedback-stage-icon"
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 0 24 24">
+                        <path d="M5 5.5h14v10H9l-4 3v-13Z" />
+                        <path d="M9 9h6M9 12h4" />
+                      </svg>
+                      <span className="submission-feedback-clock-badge">
+                        <svg viewBox="0 0 16 16">
+                          <circle cx="8" cy="8" r="5.5" />
+                          <path d="M8 4.7v3.6l2.4 1.4" />
+                        </svg>
+                      </span>
+                    </span>
+                    <span className="submission-feedback-stage-label">
+                      Respuesta del equipo
+                    </span>
                   </li>
-                  <li>
-                    <span aria-hidden="true" />
-                    Recibe tu repuesto
+                  <li className="submission-feedback-stage">
+                    <span
+                      className="submission-feedback-stage-icon"
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 0 24 24">
+                        <path d="m4.5 7 7.5-4 7.5 4v10L12 21l-7.5-4V7Z" />
+                        <path d="m4.5 7 7.5 4 7.5-4M12 11v10M8.5 5l7.5 4" />
+                      </svg>
+                    </span>
+                    <span className="submission-feedback-stage-label">
+                      Recibe tu repuesto
+                    </span>
                   </li>
                 </ol>
               </div>

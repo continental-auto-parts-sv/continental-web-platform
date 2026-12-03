@@ -9,6 +9,39 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import SpecialOrdersPage from "../src/app/pedidos-especiales/page";
+import { SpecialOrderRequestModal } from "../src/components/special-order-request-modal";
+
+function fillRequiredSpecialOrderFields(
+  partLabel: "Categoría" | "Repuesto" = "Repuesto",
+) {
+  fireEvent.change(screen.getByLabelText("Nombre"), {
+    target: { value: "Ana López" },
+  });
+  fireEvent.change(screen.getByLabelText("Correo electrónico"), {
+    target: { value: "ana@example.com" },
+  });
+  fireEvent.change(screen.getByLabelText("Teléfono"), {
+    target: { value: "7877 1478" },
+  });
+  fireEvent.change(screen.getByLabelText("Marca"), {
+    target: { value: "Volkswagen" },
+  });
+  fireEvent.change(screen.getByLabelText("Modelo"), {
+    target: { value: "Golf GTI" },
+  });
+  fireEvent.change(screen.getByLabelText("Año"), {
+    target: { value: "2020" },
+  });
+  fireEvent.change(screen.getByLabelText("VIN o chasis"), {
+    target: { value: "wauzzz1kzaw000001" },
+  });
+  fireEvent.change(screen.getByLabelText(partLabel), {
+    target: { value: "Módulo ABS" },
+  });
+  fireEvent.change(screen.getByLabelText("Descripción"), {
+    target: { value: "Necesito el módulo completo con su bomba." },
+  });
+}
 
 afterEach(() => {
   cleanup();
@@ -44,7 +77,9 @@ describe("special orders page", () => {
     expect(screen.queryByText("Pedido especial")).toBeNull();
     expect(screen.getByLabelText("Marca")).toBeTruthy();
     expect(screen.getByLabelText("Repuesto")).toBeTruthy();
-    expect(screen.getByLabelText("Descripción")).toBeTruthy();
+    expect(screen.getByLabelText("Descripción").getAttribute("minlength")).toBe(
+      null,
+    );
     expect(
       screen.getByLabelText("Fotografías del repuesto, opcionales"),
     ).toBeTruthy();
@@ -98,33 +133,7 @@ describe("special orders page", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "Consultar mi pedido especial" }),
     );
-    fireEvent.change(screen.getByLabelText("Nombre"), {
-      target: { value: "Ana López" },
-    });
-    fireEvent.change(screen.getByLabelText("Correo electrónico"), {
-      target: { value: "ana@example.com" },
-    });
-    fireEvent.change(screen.getByLabelText("Teléfono"), {
-      target: { value: "7877 1478" },
-    });
-    fireEvent.change(screen.getByLabelText("Marca"), {
-      target: { value: "Volkswagen" },
-    });
-    fireEvent.change(screen.getByLabelText("Modelo"), {
-      target: { value: "Golf GTI" },
-    });
-    fireEvent.change(screen.getByLabelText("Año"), {
-      target: { value: "2020" },
-    });
-    fireEvent.change(screen.getByLabelText("VIN o chasis"), {
-      target: { value: "wauzzz1kzaw000001" },
-    });
-    fireEvent.change(screen.getByLabelText("Repuesto"), {
-      target: { value: "Módulo ABS" },
-    });
-    fireEvent.change(screen.getByLabelText("Descripción"), {
-      target: { value: "Necesito el módulo completo con su bomba." },
-    });
+    fillRequiredSpecialOrderFields();
     const frontPhoto = new File(["front"], "frente.jpg", {
       type: "image/jpeg",
     });
@@ -158,6 +167,115 @@ describe("special orders page", () => {
     expect(body.get("vin")).toBe("wauzzz1kzaw000001");
     expect(screen.getByText("Respuesta del equipo")).toBeTruthy();
     expect(screen.getByText("Recibe tu repuesto")).toBeTruthy();
+  });
+
+  it("keeps the form open when the photo picker is cancelled", () => {
+    render(<SpecialOrdersPage />);
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Consultar mi pedido especial" }),
+    );
+
+    const dialog = screen.getByRole("dialog");
+    const photoInput = screen.getByLabelText(
+      "Fotografías del repuesto, opcionales",
+    );
+
+    fireEvent(
+      photoInput,
+      new Event("cancel", { bubbles: true, cancelable: true }),
+    );
+
+    expect(dialog.hasAttribute("open")).toBe(true);
+  });
+
+  it("shows feedback above the form and ignores repeated submissions", async () => {
+    vi.stubEnv("NEXT_PUBLIC_FORM_ENDPOINT", "/api/inquiries");
+
+    let resolveRequest: ((response: Response) => void) | undefined;
+    const fetchMock = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          resolveRequest = resolve;
+        }),
+    );
+
+    vi.stubGlobal("fetch", fetchMock);
+    render(<SpecialOrdersPage />);
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Consultar mi pedido especial" }),
+    );
+    fillRequiredSpecialOrderFields();
+
+    const requestDialog = screen.getByRole("dialog");
+    const submitButton = screen.getByRole("button", {
+      name: "Enviar consulta",
+    });
+    const form = submitButton.closest("form");
+
+    expect(form).toBeTruthy();
+    fireEvent.submit(form!);
+    fireEvent.submit(form!);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(requestDialog.hasAttribute("open")).toBe(false);
+    expect(screen.getByRole("status").textContent).toContain(
+      "Enviando solicitud",
+    );
+
+    resolveRequest?.(
+      new Response(JSON.stringify({ ok: true }), {
+        headers: { "content-type": "application/json" },
+        status: 200,
+      }),
+    );
+
+    await waitFor(() => {
+      expect(screen.getByRole("status").textContent).toContain(
+        "Solicitud enviada",
+      );
+    });
+  });
+
+  it("shows commercial-line feedback after dismissing its form dialog", async () => {
+    vi.stubEnv("NEXT_PUBLIC_FORM_ENDPOINT", "/api/inquiries");
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ ok: true }), {
+        headers: { "content-type": "application/json" },
+        status: 200,
+      }),
+    );
+
+    vi.stubGlobal("fetch", fetchMock);
+    render(
+      <SpecialOrderRequestModal
+        autoOpen
+        initialPart="Motor"
+        mode="commercial"
+      />,
+    );
+
+    fillRequiredSpecialOrderFields("Categoría");
+    fireEvent.change(screen.getByLabelText("Descripción"), {
+      target: { value: "X" },
+    });
+
+    const requestDialog = screen.getByRole("dialog");
+
+    fireEvent.click(screen.getByRole("button", { name: "Enviar consulta" }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("status").textContent).toContain(
+        "Solicitud enviada",
+      );
+    });
+
+    const request = fetchMock.mock.calls[0][1] as RequestInit;
+    const body = request.body as FormData;
+
+    expect(requestDialog.hasAttribute("open")).toBe(false);
+    expect(body.get("kind")).toBe("commercial");
   });
 
   it("shows application validation instead of browser validation", async () => {

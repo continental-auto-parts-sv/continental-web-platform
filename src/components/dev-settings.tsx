@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
+import { SubmissionFeedbackModal } from "./submission-feedback-modal";
+
 import "./dev-settings.css";
 
 export type HeroLayout = "complete" | "slideshow";
@@ -286,150 +288,177 @@ export function DevSettings({
   showCategoryFontControls?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [showConfirmationPreview, setShowConfirmationPreview] = useState(false);
 
   if (process.env.NODE_ENV !== "development") return null;
 
   return (
-    <aside className="dev-settings">
-      {open && (
-        <div className="dev-settings-panel">
-          <div className="dev-settings-heading">
-            <div>
-              <strong>Ajustes de desarrollo</strong>
-              <span>Vista, escala y accesibilidad</span>
-            </div>
-            <button
-              type="button"
-              aria-label="Cerrar ajustes de desarrollo"
-              onClick={() => setOpen(false)}
-            >
-              ×
-            </button>
-          </div>
-          {showHeroControls && (
-            <section className="dev-settings-section">
-              <p>Hero</p>
-              <div
-                className="dev-settings-options"
-                role="group"
-                aria-label="Hero"
-              >
-                <button
-                  type="button"
-                  aria-pressed={heroLayout === "complete"}
-                  onClick={() => onHeroLayoutChange("complete")}
-                >
-                  <strong>Hero completo</strong>
-                  <span>Beneficios al final de la vista.</span>
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={heroLayout === "slideshow"}
-                  onClick={() => onHeroLayoutChange("slideshow")}
-                >
-                  <strong>Slideshow completo</strong>
-                  <span>La imagen ocupa toda la vista.</span>
-                </button>
+    <>
+      <aside className="dev-settings">
+        {open && (
+          <div className="dev-settings-panel">
+            <div className="dev-settings-heading">
+              <div>
+                <strong>Ajustes de desarrollo</strong>
+                <span>Vista, escala y accesibilidad</span>
               </div>
-            </section>
-          )}
-          {showCategoryFontControls && onCategoryTitleFontChange && (
-            <section className="dev-settings-section">
-              <p>Tipografía de categorías</p>
-              <div
-                className="dev-settings-options"
-                role="group"
-                aria-label="Tipografía de títulos de categorías"
+              <button
+                type="button"
+                aria-label="Cerrar ajustes de desarrollo"
+                onClick={() => setOpen(false)}
               >
-                <button
-                  type="button"
-                  aria-pressed={categoryTitleFont === "primary"}
-                  onClick={() => onCategoryTitleFontChange("primary")}
-                >
-                  <strong>Fuente principal</strong>
-                  <span>Formula 1 Display en todos los títulos.</span>
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={categoryTitleFont === "secondary"}
-                  onClick={() => onCategoryTitleFontChange("secondary")}
-                >
-                  <strong>Fuente secundaria</strong>
-                  <span>Volkswagen Text en todos los títulos.</span>
-                </button>
-              </div>
-            </section>
-          )}
-          <section className="dev-settings-section">
-            <div className="dev-settings-section-heading">
-              <p>Escala de página</p>
-              <output>{pageScale}%</output>
+                ×
+              </button>
             </div>
-            <div
-              className="dev-settings-scale"
-              role="group"
-              aria-label="Escala de página"
-            >
-              {pageScales.map((scale) => (
-                <button
-                  key={scale}
-                  type="button"
-                  aria-label={`${scale}%`}
-                  aria-pressed={pageScale === scale}
-                  onClick={() => onPageScaleChange(scale)}
+            {showHeroControls && (
+              <section className="dev-settings-section">
+                <p>Hero</p>
+                <div
+                  className="dev-settings-options"
+                  role="group"
+                  aria-label="Hero"
                 >
-                  {scale}
-                </button>
-              ))}
-            </div>
-            <span className="dev-settings-scale-note">
-              Ajusta texto, espacios, imágenes y componentes.
-            </span>
-          </section>
-          <section className="dev-settings-section">
-            <p>Vista de accesibilidad</p>
-            <div
-              className="dev-settings-accessibility"
-              role="group"
-              aria-label="Vista de accesibilidad"
-            >
-              {accessibilityOptions.map((option) => {
-                const enabled = Boolean(accessibilityPreview & option.bit);
-
-                return (
                   <button
-                    key={option.bit}
                     type="button"
-                    aria-pressed={enabled}
-                    onClick={() =>
-                      onAccessibilityPreviewChange(
-                        (accessibilityPreview ^
-                          option.bit) as AccessibilityPreview,
-                      )
-                    }
+                    aria-pressed={heroLayout === "complete"}
+                    onClick={() => onHeroLayoutChange("complete")}
                   >
-                    <span>
-                      <strong>{option.label}</strong>
-                      <small>{option.description}</small>
-                    </span>
-                    <i aria-hidden="true" />
+                    <strong>Hero completo</strong>
+                    <span>Beneficios al final de la vista.</span>
                   </button>
-                );
-              })}
-            </div>
-          </section>
-        </div>
-      )}
-      <button
-        className="dev-settings-trigger"
-        type="button"
-        aria-label="Ajustes de desarrollo"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        <span aria-hidden="true">⚙</span>
-        Dev
-      </button>
-    </aside>
+                  <button
+                    type="button"
+                    aria-pressed={heroLayout === "slideshow"}
+                    onClick={() => onHeroLayoutChange("slideshow")}
+                  >
+                    <strong>Slideshow completo</strong>
+                    <span>La imagen ocupa toda la vista.</span>
+                  </button>
+                </div>
+              </section>
+            )}
+            {showCategoryFontControls && onCategoryTitleFontChange && (
+              <section className="dev-settings-section">
+                <p>Tipografía de categorías</p>
+                <div
+                  className="dev-settings-options"
+                  role="group"
+                  aria-label="Tipografía de títulos de categorías"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={categoryTitleFont === "primary"}
+                    onClick={() => onCategoryTitleFontChange("primary")}
+                  >
+                    <strong>Fuente principal</strong>
+                    <span>Formula 1 Display en todos los títulos.</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={categoryTitleFont === "secondary"}
+                    onClick={() => onCategoryTitleFontChange("secondary")}
+                  >
+                    <strong>Fuente secundaria</strong>
+                    <span>Volkswagen Text en todos los títulos.</span>
+                  </button>
+                </div>
+              </section>
+            )}
+            <section className="dev-settings-section">
+              <p>Confirmación</p>
+              <div
+                className="dev-settings-options"
+                role="group"
+                aria-label="Vista previa de confirmación"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    setShowConfirmationPreview(true);
+                  }}
+                >
+                  <strong>Probar animación</strong>
+                  <span>Abre el modal sin enviar formulario ni correo.</span>
+                </button>
+              </div>
+            </section>
+            <section className="dev-settings-section">
+              <div className="dev-settings-section-heading">
+                <p>Escala de página</p>
+                <output>{pageScale}%</output>
+              </div>
+              <div
+                className="dev-settings-scale"
+                role="group"
+                aria-label="Escala de página"
+              >
+                {pageScales.map((scale) => (
+                  <button
+                    key={scale}
+                    type="button"
+                    aria-label={`${scale}%`}
+                    aria-pressed={pageScale === scale}
+                    onClick={() => onPageScaleChange(scale)}
+                  >
+                    {scale}
+                  </button>
+                ))}
+              </div>
+              <span className="dev-settings-scale-note">
+                Ajusta texto, espacios, imágenes y componentes.
+              </span>
+            </section>
+            <section className="dev-settings-section">
+              <p>Vista de accesibilidad</p>
+              <div
+                className="dev-settings-accessibility"
+                role="group"
+                aria-label="Vista de accesibilidad"
+              >
+                {accessibilityOptions.map((option) => {
+                  const enabled = Boolean(accessibilityPreview & option.bit);
+
+                  return (
+                    <button
+                      key={option.bit}
+                      type="button"
+                      aria-pressed={enabled}
+                      onClick={() =>
+                        onAccessibilityPreviewChange(
+                          (accessibilityPreview ^
+                            option.bit) as AccessibilityPreview,
+                        )
+                      }
+                    >
+                      <span>
+                        <strong>{option.label}</strong>
+                        <small>{option.description}</small>
+                      </span>
+                      <i aria-hidden="true" />
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          </div>
+        )}
+        <button
+          className="dev-settings-trigger"
+          type="button"
+          aria-label="Ajustes de desarrollo"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <span aria-hidden="true">⚙</span>
+          Dev
+        </button>
+      </aside>
+      <SubmissionFeedbackModal
+        state={showConfirmationPreview ? "success" : "idle"}
+        variant="request"
+        onClose={() => setShowConfirmationPreview(false)}
+      />
+    </>
   );
 }

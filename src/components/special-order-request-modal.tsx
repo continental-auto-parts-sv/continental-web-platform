@@ -89,6 +89,7 @@ export function SpecialOrderRequestModal({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dialogCardRef = useRef<HTMLDivElement>(null);
   const firstInputRef = useRef<HTMLInputElement>(null);
+  const submissionInFlightRef = useRef(false);
   const [photoState, setPhotoState] = useState<PhotoState>({});
   const [year, setYear] = useState("");
   const [formErrors, setFormErrors] = useState<SpecialOrderErrors>({});
@@ -160,6 +161,20 @@ export function SpecialOrderRequestModal({
     onClose?.();
   }
 
+  function hideDialogForFeedback() {
+    const dialog = dialogRef.current;
+
+    if (!dialog) {
+      return;
+    }
+
+    if (typeof dialog.close === "function") {
+      dialog.close();
+    } else {
+      dialog.removeAttribute("open");
+    }
+  }
+
   function clearFeedback() {
     setFormErrors({});
     setSendError("");
@@ -182,6 +197,11 @@ export function SpecialOrderRequestModal({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (submissionInFlightRef.current) {
+      return;
+    }
+
     const form = event.currentTarget;
     const photoInput = form.elements.namedItem("photo") as HTMLInputElement;
     const nextPhotoState = validatePhotos(Array.from(photoInput.files ?? []));
@@ -245,8 +265,6 @@ export function SpecialOrderRequestModal({
       errors.description = isCommercialRequest
         ? "Escribe el nombre del repuesto o una descripción."
         : "Describe el repuesto que necesitas.";
-    } else if (description.length < 10) {
-      errors.description = "La descripción debe tener al menos 10 caracteres.";
     }
 
     if (nextPhotoState.error) {
@@ -289,6 +307,8 @@ export function SpecialOrderRequestModal({
         ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`
         : "",
     );
+    submissionInFlightRef.current = true;
+    hideDialogForFeedback();
     setIsSending(true);
 
     data.set("kind", isCommercialRequest ? "commercial" : "special-order");
@@ -305,6 +325,7 @@ export function SpecialOrderRequestModal({
           : "No pudimos enviar tu consulta. Inténtalo de nuevo.",
       );
     } finally {
+      submissionInFlightRef.current = false;
       setIsSending(false);
     }
   }
@@ -328,6 +349,10 @@ export function SpecialOrderRequestModal({
         aria-labelledby="special-order-dialog-title"
         aria-modal="true"
         onCancel={(event) => {
+          if (event.target !== event.currentTarget) {
+            return;
+          }
+
           event.preventDefault();
           closeDialog();
         }}
@@ -598,7 +623,6 @@ export function SpecialOrderRequestModal({
                   }
                   aria-invalid={Boolean(formErrors.description)}
                   maxLength={1200}
-                  minLength={10}
                   name="description"
                   placeholder={
                     isCommercialRequest
@@ -703,6 +727,7 @@ export function SpecialOrderRequestModal({
         variant="request"
         onClose={() => {
           const requestWasSent = sent;
+          const requestFailed = Boolean(sendError);
 
           setSendError("");
           setSent(false);
@@ -710,6 +735,8 @@ export function SpecialOrderRequestModal({
 
           if (requestWasSent) {
             closeDialog();
+          } else if (requestFailed) {
+            openDialog();
           }
         }}
       />

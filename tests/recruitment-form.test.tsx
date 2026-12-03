@@ -127,6 +127,56 @@ describe("recruitment form", () => {
     );
   });
 
+  it("ignores repeated submissions while an application is sending", async () => {
+    vi.stubEnv("NEXT_PUBLIC_FORM_ENDPOINT", "/api/inquiries");
+
+    let resolveRequest: ((response: Response) => void) | undefined;
+    const fetch = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          resolveRequest = resolve;
+        }),
+    );
+
+    vi.stubGlobal("fetch", fetch);
+    render(<RecruitmentForm />);
+    fillRequiredFields();
+
+    const resume = screen.getByLabelText("Adjunta tu currículum");
+    const pdf = new File(["resume"], "ana-lopez.pdf", {
+      type: "application/pdf",
+    });
+
+    fireEvent.change(resume, { target: { files: [pdf] } });
+
+    const submitButton = screen.getByRole("button", {
+      name: "Enviar mi solicitud",
+    });
+    const form = submitButton.closest("form");
+
+    expect(form).toBeTruthy();
+    fireEvent.submit(form!);
+    fireEvent.submit(form!);
+
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("status").textContent).toContain(
+      "Enviando solicitud",
+    );
+
+    resolveRequest?.(
+      new Response(JSON.stringify({ ok: true }), {
+        headers: { "content-type": "application/json" },
+        status: 200,
+      }),
+    );
+
+    await waitFor(() => {
+      expect(screen.getByRole("status").textContent).toContain(
+        "Solicitud enviada",
+      );
+    });
+  });
+
   it("keeps the anti-spam field out of browser autofill", () => {
     const { container } = render(<RecruitmentForm />);
     const honeypot = container.querySelector<HTMLInputElement>(

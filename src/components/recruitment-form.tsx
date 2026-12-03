@@ -38,6 +38,7 @@ function validateResume(file: File | undefined): FileState {
 export function RecruitmentForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const formStartedAt = useRef(0);
+  const submissionInFlightRef = useRef(false);
   const [fileState, setFileState] = useState<FileState>({});
   const [isSending, setIsSending] = useState(false);
   const [sendError, setSendError] = useState("");
@@ -57,6 +58,11 @@ export function RecruitmentForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (submissionInFlightRef.current) {
+      return;
+    }
+
     const form = event.currentTarget;
     const input = form.elements.namedItem("resume") as HTMLInputElement;
     const nextState = validateResume(input.files?.[0]);
@@ -79,6 +85,7 @@ export function RecruitmentForm() {
 
     data.set("kind", "career");
     data.set("startedAt", String(formStartedAt.current));
+    submissionInFlightRef.current = true;
     setIsSending(true);
     setSendError("");
     setSent(false);
@@ -96,6 +103,7 @@ export function RecruitmentForm() {
           : "No pudimos enviar tu solicitud. Inténtalo de nuevo.",
       );
     } finally {
+      submissionInFlightRef.current = false;
       setIsSending(false);
     }
   }

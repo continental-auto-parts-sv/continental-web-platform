@@ -73,6 +73,25 @@ function careerForm() {
   return formData;
 }
 
+function specialOrderForm(kind: "commercial" | "special-order") {
+  const formData = new FormData();
+
+  formData.set("brand", "Volkswagen");
+  formData.set("description", "X");
+  formData.set("email", "ana@example.com");
+  formData.set("kind", kind);
+  formData.set("model", "Golf GTI");
+  formData.set("name", "Ana López");
+  formData.set("part", kind === "commercial" ? "Motor" : "Módulo ABS");
+  formData.set("phone", "+503 7000 0000");
+  formData.set("startedAt", String(Date.now() - 3_000));
+  formData.set("vin", "WVWZZZ1KZBW000001");
+  formData.set("website", "");
+  formData.set("year", "2020");
+
+  return formData;
+}
+
 function request(formData: FormData, origin = "https://example.com") {
   return new Request("https://example.com/api/inquiries", {
     body: formData,
@@ -140,7 +159,8 @@ describe("inquiries API", () => {
     const reference = companyEmail.subject.match(/\[(LIV-[A-Z0-9-]+)\]/)?.[1];
 
     expect(reference).toMatch(/^LIV-\d{6}-\d{6}-[A-Z0-9]{4}$/);
-    expect(customerEmail.subject).toContain(`[${reference}]`);
+    expect(customerEmail.subject).toBe("Recibimos tu solicitud de cotización");
+    expect(customerEmail.subject).not.toContain(reference);
 
     expect(companyEmail.html).toContain(
       "Ana &lt;script&gt;alert(1)&lt;/script&gt;",
@@ -177,9 +197,7 @@ describe("inquiries API", () => {
       expect.objectContaining({
         from: "Continental Auto Parts <onboarding@resend.dev>",
         replyTo: "test@example.com",
-        subject: expect.stringMatching(
-          /^\[LIV-\d{6}-\d{6}-[A-Z0-9]{4}\] Recibimos tu solicitud de cotización$/,
-        ),
+        subject: "Recibimos tu solicitud de cotización",
         to: ["ana@example.com"],
       }),
     );
@@ -231,9 +249,7 @@ describe("inquiries API", () => {
       2,
       expect.objectContaining({
         replyTo: "careers@example.com",
-        subject: expect.stringMatching(
-          /^\[EMP-\d{6}-\d{6}-[A-Z0-9]{4}\] Recibimos tu solicitud de empleo$/,
-        ),
+        subject: "Recibimos tu solicitud de empleo",
         to: ["applicant@example.com"],
       }),
     );
@@ -242,7 +258,7 @@ describe("inquiries API", () => {
     const customerEmail = resendMocks.send.mock.calls[1][0];
     const reference = companyEmail.subject.match(/\[(EMP-[A-Z0-9-]+)\]/)?.[1];
 
-    expect(customerEmail.subject).toContain(`[${reference}]`);
+    expect(customerEmail.subject).not.toContain(reference);
     expect(companyEmail.html).toContain(reference);
     expect(customerEmail.html).toContain(reference);
 
@@ -253,6 +269,28 @@ describe("inquiries API", () => {
     );
     expect(customerEmail.attachments).toHaveLength(1);
   });
+
+  it.each(["special-order", "commercial"] as const)(
+    "accepts a non-empty one-character description for %s requests",
+    async (kind) => {
+      const response = await inquiriesFunction.fetch(
+        request(specialOrderForm(kind)),
+      );
+
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ ok: true });
+      expect(resendMocks.send).toHaveBeenCalledTimes(2);
+      expect(resendMocks.send.mock.calls[0][0].text).toContain(
+        "Descripción: X",
+      );
+      expect(resendMocks.send.mock.calls[1][0].subject).toBe(
+        kind === "commercial"
+          ? "Recibimos tu solicitud de Línea Comercial"
+          : "Recibimos tu solicitud de pedido especial",
+      );
+      expect(resendMocks.send.mock.calls[1][0].subject).not.toContain("[");
+    },
+  );
 
   it("returns a service error when Resend is not configured", async () => {
     vi.stubEnv("RESEND_API_KEY", "");

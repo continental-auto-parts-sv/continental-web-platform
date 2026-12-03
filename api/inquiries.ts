@@ -570,7 +570,7 @@ function quoteEmail(formData: FormData, reference: string) {
   ];
 
   return {
-    customerSubject: `[${reference}] Recibimos tu solicitud de cotización`,
+    customerSubject: "Recibimos tu solicitud de cotización",
     customerTitle: `Recibimos tu solicitud, ${name}`,
     details,
     items:
@@ -596,10 +596,6 @@ function specialOrderEmail(
   const part = textField(formData, "part", 140);
   const description = textField(formData, "description", 1_200);
 
-  if (description.length < 10) {
-    throw new SubmissionError("La descripción es demasiado corta.");
-  }
-
   const commercial = kind === "commercial";
   const details = [
     { label: "Número de solicitud", nowrap: true, value: reference },
@@ -615,8 +611,8 @@ function specialOrderEmail(
 
   return {
     customerSubject: commercial
-      ? `[${reference}] Recibimos tu solicitud de Línea Comercial`
-      : `[${reference}] Recibimos tu solicitud de pedido especial`,
+      ? "Recibimos tu solicitud de Línea Comercial"
+      : "Recibimos tu solicitud de pedido especial",
     customerTitle: `Recibimos tu solicitud, ${name}`,
     details,
     items: [
@@ -672,7 +668,7 @@ function careerEmail(formData: FormData, reference: string) {
   ];
 
   return {
-    customerSubject: `[${reference}] Recibimos tu solicitud de empleo`,
+    customerSubject: "Recibimos tu solicitud de empleo",
     customerTitle: `Recibimos tu solicitud, ${firstName}`,
     details,
     quoteType: "Solicitud de empleo",
