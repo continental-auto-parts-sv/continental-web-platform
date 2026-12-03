@@ -31,9 +31,12 @@ export function StoreCta({ products = false }: { products?: boolean }) {
             sizes="(max-width: 720px) 82vw, 340px"
           />
         </span>
-        <h2 id={products ? "products-store-title" : "store-title"}>
-          Aprovecha nuestras promociones.
-        </h2>
+        <div className="store-cta-copy">
+          <span className="store-cta-status">Próximamente</span>
+          <h2 id={products ? "products-store-title" : "store-title"}>
+            Aprovecha nuestras promociones.
+          </h2>
+        </div>
         <Link className="store-cta-link" href={siteConfig.shopUrl}>
           Visitar la tienda
         </Link>
