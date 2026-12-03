@@ -363,6 +363,14 @@ describe("contact inquiries", () => {
     render(<HomeExperience hero={<div />} page="quote" />);
     expect(screen.getByText("Frenos")).toBeTruthy();
     expect(screen.getByText("Categoría: Sistema de frenos")).toBeTruthy();
+    const noteField = screen.getByLabelText("Detalles o notas para Frenos");
+
+    expect(noteField.getAttribute("placeholder")).toBe(
+      "Escribe aquí el nombre exacto de la pieza, lado (izq/der), motor o código OEM...",
+    );
+    fireEvent.change(noteField, {
+      target: { value: "Lado izquierdo, motor 2.0, código OEM 1K0-123" },
+    });
     fireEvent.click(screen.getByRole("radio", { name: "Audi" }));
     fireEvent.change(screen.getByLabelText("Modelo"), {
       target: { value: "A3" },
@@ -401,7 +409,13 @@ describe("contact inquiries", () => {
     expect(body.get("parts")).toContain(
       "Frenos (categoría: Sistema de frenos)",
     );
+    expect(body.get("parts")).toContain(
+      "Detalles: Lado izquierdo, motor 2.0, código OEM 1K0-123",
+    );
     expect(body.get("quoteItems")).toContain('"name":"Frenos"');
+    expect(body.get("quoteItems")).toContain(
+      '"note":"Lado izquierdo, motor 2.0, código OEM 1K0-123"',
+    );
     expect(storage.get("continental-quote-items")).toBe("[]");
     expect(screen.queryByText("Frenos")).toBeNull();
     expect(

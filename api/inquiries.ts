@@ -30,6 +30,7 @@ type EmailItem = {
   category: string;
   line: string;
   name: string;
+  note?: string;
 };
 
 type EmailContent = {
@@ -158,6 +159,15 @@ function renderItems(items: EmailItem[]) {
             font-size:14px;font-weight:700;line-height:1.45;
             padding:14px 12px;vertical-align:top;word-break:break-word;">
             ${escapeHtml(item.name)}
+            ${
+              item.note
+                ? `<div style="color:#6d625c;font-size:12px;font-weight:400;
+                  line-height:1.5;margin-top:7px;white-space:pre-wrap;">
+                  <strong style="color:#252527;">Detalles:</strong>
+                  ${escapeHtml(item.note)}
+                </div>`
+                : ""
+            }
           </td>
           <td style="border-bottom:1px solid #e5e5e3;color:#6d625c;
             font-size:13px;line-height:1.45;padding:14px 12px;
@@ -336,7 +346,10 @@ function renderText(email: EmailContent, audience: EmailAudience) {
       ? [
           "Elementos solicitados:",
           ...email.items.map(
-            (item) => `${item.name} — ${item.category} — ${item.line}`,
+            (item) =>
+              `${item.name} — ${item.category} — ${item.line}${
+                item.note ? ` — Detalles: ${item.note}` : ""
+              }`,
           ),
           "",
         ]
@@ -385,7 +398,7 @@ function validateVehicle(formData: FormData, vinRequired: boolean) {
 }
 
 function parseQuoteItems(formData: FormData): EmailItem[] {
-  const value = textField(formData, "quoteItems", 10_000, false);
+  const value = textField(formData, "quoteItems", 20_000, false);
 
   if (!value) {
     return [];
@@ -411,6 +424,7 @@ function parseQuoteItems(formData: FormData): EmailItem[] {
     const item = entry as Record<string, unknown>;
     const name = typeof item.name === "string" ? item.name.trim() : "";
     const line = typeof item.lineName === "string" ? item.lineName.trim() : "";
+    const note = typeof item.note === "string" ? item.note.trim() : "";
     const categoryPath = Array.isArray(item.categoryPath)
       ? item.categoryPath
       : [];
@@ -420,6 +434,7 @@ function parseQuoteItems(formData: FormData): EmailItem[] {
       name.length > 140 ||
       !line ||
       line.length > 80 ||
+      note.length > 500 ||
       categoryPath.length > 6 ||
       !categoryPath.every(
         (category) =>
@@ -437,6 +452,7 @@ function parseQuoteItems(formData: FormData): EmailItem[] {
         .join(" / "),
       line,
       name,
+      note,
     };
   });
 }
@@ -576,7 +592,14 @@ function quoteEmail(formData: FormData, reference: string) {
     items:
       items.length > 0
         ? items
-        : [{ category: "No especificada", line: "Repuestos", name: parts }],
+        : [
+            {
+              category: "No especificada",
+              line: "Repuestos",
+              name: parts,
+              note: "",
+            },
+          ],
     quoteType: "Cotización de repuestos",
     replyTo,
     subject: `[${reference}] Nueva cotización web — ${vehicle.brand} ${vehicle.model}`,

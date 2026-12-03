@@ -36,6 +36,7 @@ function quoteForm() {
         categoryPath: ["Sistema de frenos", "Frenos de disco"],
         lineName: "Línea de Livianos",
         name: "Discos de freno",
+        note: "Lado izquierdo, motor 2.0 <b>OEM 1K0-123</b>",
       },
     ]),
   );
@@ -174,8 +175,12 @@ describe("inquiries API", () => {
     expect(companyEmail.html).not.toMatch(/<td[^>]*>\s*1\s*<\/td>/);
     expect(companyEmail.html).toContain("Sistema de frenos / Frenos de disco");
     expect(companyEmail.html).toContain("Línea de Livianos");
+    expect(companyEmail.html).toContain("Detalles:");
+    expect(companyEmail.html).toContain(
+      "Lado izquierdo, motor 2.0 &lt;b&gt;OEM 1K0-123&lt;/b&gt;",
+    );
     expect(companyEmail.text).toContain(
-      "Discos de freno — Sistema de frenos / Frenos de disco — Línea de Livianos",
+      "Discos de freno — Sistema de frenos / Frenos de disco — Línea de Livianos — Detalles: Lado izquierdo, motor 2.0 <b>OEM 1K0-123</b>",
     );
     expect(companyEmail.text).not.toContain("1. Discos de freno");
     expect(companyEmail.html).toContain("ana@example.com");
@@ -208,6 +213,9 @@ describe("inquiries API", () => {
       "Gracias por contactar a Continental Auto Parts.",
     );
     expect(customerEmail.html).toContain("Elementos solicitados");
+    expect(customerEmail.html).toContain(
+      "Lado izquierdo, motor 2.0 &lt;b&gt;OEM 1K0-123&lt;/b&gt;",
+    );
     expect(customerEmail.html).not.toContain("Cotización de repuestos");
     expect(customerEmail.html).not.toMatch(/<td[^>]*>\s*1\s*<\/td>/);
     expect(customerEmail.attachments).toHaveLength(1);

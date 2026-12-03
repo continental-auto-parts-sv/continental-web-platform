@@ -11,6 +11,7 @@ export type QuoteItem = {
   name: string;
   lineId: string;
   lineName: string;
+  note?: string;
 };
 
 const emptyQuoteItems: QuoteItem[] = [];
@@ -62,7 +63,8 @@ function isQuoteItem(value: unknown): value is QuoteItem {
         item.categoryPath.every(
           (category) => typeof category === "string" && category.length > 0,
         ))) &&
-    (typeof item.artwork === "undefined" || typeof item.artwork === "string")
+    (typeof item.artwork === "undefined" || typeof item.artwork === "string") &&
+    (typeof item.note === "undefined" || typeof item.note === "string")
   );
 }
 

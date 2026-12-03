@@ -237,8 +237,14 @@ export function HomeExperience({
     const requestedParts = quoteItems
       .map((item) => {
         const category = getQuoteCategoryLabel(item);
+        const note = item.note?.trim();
+        const itemDescription = category
+          ? `${item.name} (categoría: ${category})`
+          : item.name;
 
-        return category ? `${item.name} (categoría: ${category})` : item.name;
+        return note
+          ? `${itemDescription} — Detalles: ${note}`
+          : itemDescription;
       })
       .join("; ");
     const vehicleIdentity = vin ? `, chasis o VIN ${vin}` : "";
@@ -259,10 +265,11 @@ export function HomeExperience({
     data.set(
       "quoteItems",
       JSON.stringify(
-        quoteItems.map(({ categoryPath, lineName, name }) => ({
+        quoteItems.map(({ categoryPath, lineName, name, note }) => ({
           categoryPath,
           lineName,
           name,
+          note: note?.trim() ?? "",
         })),
       ),
     );
@@ -476,6 +483,13 @@ export function HomeExperience({
                   validationAttempted={validationAttempted}
                   onBrandChange={setBrand}
                   onEdit={clearInquiryFeedback}
+                  onQuoteItemNoteChange={(key, note) => {
+                    writeQuoteItems(
+                      quoteItems.map((item) =>
+                        item.key === key ? { ...item, note } : item,
+                      ),
+                    );
+                  }}
                   onRemoveQuoteItem={(key) => {
                     writeQuoteItems(
                       quoteItems.filter((item) => item.key !== key),

@@ -39,6 +39,7 @@ export function VehicleFields({
   validationAttempted,
   onBrandChange,
   onEdit,
+  onQuoteItemNoteChange,
   onRemoveQuoteItem,
 }: {
   brand: string;
@@ -47,6 +48,7 @@ export function VehicleFields({
   validationAttempted: boolean;
   onBrandChange: (brand: string) => void;
   onEdit: () => void;
+  onQuoteItemNoteChange: (key: string, note: string) => void;
   onRemoveQuoteItem: (key: string) => void;
 }) {
   const [contactName, setContactName] = useState("");
@@ -141,7 +143,7 @@ export function VehicleFields({
           <ul className="quote-items-list">
             {quoteItems.map((item) => (
               <li key={item.key}>
-                <span>
+                <span className="quote-item-summary">
                   <strong>{item.name}</strong>
                   <small>{item.lineName}</small>
                   {getQuoteCategoryLabel(item) && (
@@ -158,6 +160,19 @@ export function VehicleFields({
                 >
                   Quitar
                 </button>
+                <label className="quote-item-note">
+                  <span>Detalles o notas de tu repuesto</span>
+                  <textarea
+                    aria-label={`Detalles o notas para ${item.name}`}
+                    maxLength={500}
+                    onChange={(event) => {
+                      onQuoteItemNoteChange(item.key, event.target.value);
+                      onEdit();
+                    }}
+                    placeholder="Escribe aquí el nombre exacto de la pieza, lado (izq/der), motor o código OEM..."
+                    value={item.note ?? ""}
+                  />
+                </label>
               </li>
             ))}
           </ul>
