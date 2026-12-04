@@ -15,6 +15,7 @@ function stubQuoteStorage(name: string) {
       "continental-quote-items",
       JSON.stringify([
         {
+          artwork: "livianos/sistema-de-frenos/discos-de-freno",
           categoryPath: ["Sistema de frenos"],
           key: `livianos:${name.toLowerCase()}`,
           id: name.toLowerCase(),
@@ -360,9 +361,22 @@ describe("contact inquiries", () => {
     );
 
     vi.stubGlobal("fetch", fetchMock);
-    render(<HomeExperience hero={<div />} page="quote" />);
+    const { container } = render(
+      <HomeExperience hero={<div />} page="quote" />,
+    );
     expect(screen.getByText("Frenos")).toBeTruthy();
     expect(screen.getByText("Categoría: Sistema de frenos")).toBeTruthy();
+    const categoryImages = Array.from(
+      container.querySelectorAll<HTMLImageElement>(".quote-item-image"),
+    );
+
+    expect(categoryImages).toHaveLength(2);
+    expect(decodeURIComponent(categoryImages[0].src)).toContain(
+      "/images/categories/livianos/sistema-de-frenos/discos-de-freno-dark.webp",
+    );
+    expect(decodeURIComponent(categoryImages[1].src)).toContain(
+      "/images/categories/livianos/sistema-de-frenos/discos-de-freno-light.webp",
+    );
     const noteField = screen.getByLabelText("Detalles o notas para Frenos");
 
     expect(noteField.getAttribute("placeholder")).toBe(

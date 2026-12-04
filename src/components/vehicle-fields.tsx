@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
@@ -143,6 +144,26 @@ export function VehicleFields({
           <ul className="quote-items-list">
             {quoteItems.map((item) => (
               <li key={item.key}>
+                {item.artwork && (
+                  <span className="quote-item-artwork" aria-hidden="true">
+                    <Image
+                      className="quote-item-image quote-item-image-dark"
+                      src={`/images/categories/${item.artwork}-dark.webp`}
+                      alt=""
+                      width={1024}
+                      height={1024}
+                      sizes="(max-width: 760px) 58px, 72px"
+                    />
+                    <Image
+                      className="quote-item-image quote-item-image-light"
+                      src={`/images/categories/${item.artwork}-light.webp`}
+                      alt=""
+                      width={1024}
+                      height={1024}
+                      sizes="(max-width: 760px) 58px, 72px"
+                    />
+                  </span>
+                )}
                 <span className="quote-item-summary">
                   <strong>{item.name}</strong>
                   <small>{item.lineName}</small>
