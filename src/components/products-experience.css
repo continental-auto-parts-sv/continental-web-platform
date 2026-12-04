@@ -151,16 +151,6 @@
   flex-direction: column;
 }
 
-.products-quote-dialog-category {
-  margin: 0 48px 12px 0;
-  color: var(--red);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
 .home-page .products-quote-dialog h2 {
   margin: 0;
   font-size: clamp(1.8rem, 3.4vw, 2.8rem);
@@ -219,23 +209,6 @@
   gap: 12px;
   align-items: center;
   margin-top: 24px;
-}
-
-.products-quote-dialog-cancel {
-  min-height: 48px;
-  padding: 12px 18px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
-.products-quote-dialog-cancel:hover,
-.products-quote-dialog-cancel:focus-visible {
-  color: var(--ink);
 }
 
 .products-quote-dialog-submit {
@@ -1262,59 +1235,103 @@
 
 @media (max-width: 760px) {
   .products-quote-dialog {
-    width: min(100% - 20px, 560px);
-    max-height: calc(100dvh - 20px);
-    border-radius: 22px;
+    width: min(100% - 24px, 480px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 20px;
   }
 
   .products-quote-dialog-card {
     grid-template-columns: 1fr;
-    max-height: calc(100dvh - 20px);
-    border-radius: 22px;
+    max-height: min(
+      calc(100dvh - 24px),
+      calc(var(--mobile-modal-viewport-height, 100dvh) - 24px)
+    );
+    overflow: hidden;
+    border-radius: 20px;
+    scroll-padding-block: 16px;
+  }
+
+  .products-quote-dialog-card[data-keyboard-active="true"] {
+    overflow-y: auto;
   }
 
   .products-quote-dialog-close {
-    top: 12px;
-    right: 12px;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    font-size: 1.15rem;
   }
 
   .products-quote-dialog-artwork {
-    min-height: 210px;
-    padding: 34px 56px 20px;
+    min-height: 116px;
+    padding: 12px 58px 8px;
     border-right: 0;
     border-bottom: 1px solid var(--border);
   }
 
   .products-quote-dialog-image {
-    max-width: 250px;
-    max-height: 190px;
+    max-width: 150px;
+    max-height: 106px;
+    filter: drop-shadow(0 10px 14px rgb(0 0 0 / 14%));
+  }
+
+  .products-quote-dialog-artwork-fallback {
+    width: 64px;
+    border-radius: 18px;
+    font-size: 2rem;
   }
 
   .products-quote-dialog-form {
-    padding: 26px 20px 20px;
+    padding: 16px;
   }
 
-  .products-quote-dialog-category {
-    margin-right: 0;
+  .products-quote-dialog-field textarea {
+    width: 100%;
+    height: 78px;
+    min-height: 78px;
+    max-height: 96px;
+    padding: 10px 12px;
+    resize: none;
+    scroll-margin-block: 16px;
+    font-size: 0.84rem;
+  }
+
+  .home-page .products-quote-dialog h2 {
+    font-size: clamp(1.4rem, 7vw, 1.8rem);
+    line-height: 1.04;
   }
 
   .products-quote-dialog-prompt {
-    margin: 12px 0 20px;
+    margin: 8px 0 12px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .products-quote-dialog-field {
+    gap: 6px;
+    font-size: 0.75rem;
   }
 
   .products-quote-dialog-actions {
-    display: grid;
-    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 12px;
   }
 
-  .products-quote-dialog-submit {
-    width: 100%;
+  .home-page .products-quote-dialog-submit {
+    width: auto;
+    min-height: 44px;
+    max-width: 100%;
     justify-content: center;
-    grid-row: 1;
+    gap: 7px;
+    padding: 9px 12px;
+    font-size: 0.72rem;
+    white-space: nowrap;
   }
 
-  .products-quote-dialog-cancel {
-    grid-row: 2;
+  .home-page .products-quote-dialog-submit span {
+    font-size: 0.95rem;
+    line-height: 1;
   }
 
   .products-hero-card {
@@ -1705,6 +1722,34 @@
 
   .products-final-cta .button {
     width: 100%;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 620px) {
+  .products-quote-dialog-artwork {
+    min-height: 78px;
+    padding-block: 6px;
+  }
+
+  .products-quote-dialog-image {
+    max-height: 70px;
+  }
+
+  .products-quote-dialog-form {
+    padding: 12px;
+  }
+
+  .products-quote-dialog-prompt {
+    display: none;
+  }
+
+  .products-quote-dialog-field textarea {
+    height: 64px;
+    min-height: 64px;
+  }
+
+  .products-quote-dialog-actions {
+    margin-top: 10px;
   }
 }
 

@@ -50,6 +50,33 @@ afterEach(() => {
 });
 
 describe("special orders page", () => {
+  it("opens the mobile form without focusing an input", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      addEventListener: vi.fn(),
+      addListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+      matches: query === "(max-width: 760px)",
+      media: query,
+      onchange: null,
+      removeEventListener: vi.fn(),
+      removeListener: vi.fn(),
+    }));
+
+    render(<SpecialOrdersPage />);
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Consultar mi pedido especial" }),
+    );
+
+    const nameInput = screen.getByLabelText("Nombre");
+    const dialog = screen.getByRole("dialog");
+
+    await waitFor(() => {
+      expect(document.activeElement).toBe(dialog);
+    });
+    expect(document.activeElement).not.toBe(nameInput);
+  });
+
   it("summarizes the request process and opens its dedicated form", () => {
     render(<SpecialOrdersPage />);
 

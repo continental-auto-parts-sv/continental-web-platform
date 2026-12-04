@@ -631,8 +631,12 @@
   }
 
   .special-order-dialog-card {
-    max-height: calc(100dvh - 20px);
+    max-height: min(
+      calc(100dvh - 20px),
+      calc(var(--mobile-modal-viewport-height, 100dvh) - 20px)
+    );
     border-radius: 18px;
+    scroll-padding-block: 24px;
   }
 
   .special-order-dialog-header {
@@ -660,6 +664,10 @@
   .special-order-form-grid {
     grid-template-columns: 1fr;
     gap: 15px;
+  }
+
+  .special-order-form-grid :is(input, select, textarea) {
+    scroll-margin-block: 24px;
   }
 
   .special-order-field-full {

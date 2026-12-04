@@ -5,6 +5,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -45,6 +46,39 @@ function confirmQuoteSelection(note = "") {
 }
 
 describe("products catalog", () => {
+  it("opens the mobile category modal without summoning the keyboard", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      addEventListener: vi.fn(),
+      addListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+      matches: query === "(max-width: 760px)",
+      media: query,
+      onchange: null,
+      removeEventListener: vi.fn(),
+      removeListener: vi.fn(),
+    }));
+
+    render(<ProductsExperience />);
+
+    openLightBrakeSystem();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Discos de freno. Cotizar repuesto",
+      }),
+    );
+
+    const note = screen.getByLabelText("Detalles o notas de tu repuesto");
+    const dialog = screen.getByRole("dialog");
+
+    await waitFor(() => {
+      expect(document.activeElement).toBe(dialog);
+    });
+    expect(document.activeElement).not.toBe(note);
+    expect(
+      within(dialog).queryByRole("button", { name: "Cancelar" }),
+    ).toBeNull();
+  });
+
   it("explains the future store integration and exposes its temporary link", () => {
     render(<ProductsExperience />);
 
@@ -786,7 +820,7 @@ describe("products catalog", () => {
       name: "Discos de freno",
     });
 
-    expect(dialog.textContent).toContain("Categoría: Sistema de frenos");
+    expect(dialog.textContent).not.toContain("Categoría:");
     expect(
       dialog.querySelector('img[src*="discos-de-freno-dark.webp"]'),
     ).toBeTruthy();

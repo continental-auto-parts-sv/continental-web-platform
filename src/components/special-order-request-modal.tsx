@@ -17,6 +17,11 @@ import {
   validatePhone,
 } from "./contact-method-field";
 import { SubmissionFeedbackModal } from "./submission-feedback-modal";
+import {
+  focusInvalidModalField,
+  openDialogWithResponsiveFocus,
+  useMobileModalInputVisibility,
+} from "./modal-keyboard";
 import { submitForm } from "../lib/form-submission";
 
 import "../app/pedidos-especiales/special-orders.css";
@@ -101,6 +106,8 @@ export function SpecialOrderRequestModal({
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
   const isCommercialRequest = mode === "commercial";
 
+  useMobileModalInputVisibility(dialogCardRef);
+
   useEffect(() => {
     formStartedAt.current = Date.now();
   }, []);
@@ -116,13 +123,7 @@ export function SpecialOrderRequestModal({
       return;
     }
 
-    if (typeof dialog.showModal === "function") {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute("open", "");
-    }
-
-    firstInputRef.current?.focus({ preventScroll: true });
+    openDialogWithResponsiveFocus(dialog, firstInputRef.current);
   }, [autoOpen]);
 
   function openDialog() {
@@ -132,13 +133,7 @@ export function SpecialOrderRequestModal({
       return;
     }
 
-    if (typeof dialog.showModal === "function") {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute("open", "");
-    }
-
-    firstInputRef.current?.focus({ preventScroll: true });
+    openDialogWithResponsiveFocus(dialog, firstInputRef.current);
 
     if (dialogCardRef.current) {
       dialogCardRef.current.scrollTop = 0;
@@ -281,7 +276,7 @@ export function SpecialOrderRequestModal({
         const invalidField = form.elements.namedItem(firstError);
 
         if (invalidField instanceof HTMLElement) {
-          invalidField.focus();
+          focusInvalidModalField(invalidField, dialogCardRef.current);
         }
       });
       return;
@@ -348,6 +343,7 @@ export function SpecialOrderRequestModal({
         ref={dialogRef}
         aria-labelledby="special-order-dialog-title"
         aria-modal="true"
+        tabIndex={-1}
         onCancel={(event) => {
           if (event.target !== event.currentTarget) {
             return;
@@ -358,7 +354,11 @@ export function SpecialOrderRequestModal({
         }}
         onClick={handleBackdropClick}
       >
-        <div className="special-order-dialog-card" ref={dialogCardRef}>
+        <div
+          className="special-order-dialog-card"
+          ref={dialogCardRef}
+          tabIndex={-1}
+        >
           <header className="special-order-dialog-header">
             <div>
               {isCommercialRequest && (

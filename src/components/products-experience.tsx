@@ -19,12 +19,15 @@ import {
 } from "../lib/product-category-catalog";
 import {
   addQuoteItem,
-  getQuoteCategoryLabel,
   type QuoteItem,
   useQuoteItems,
   writeQuoteItems,
 } from "../lib/quote-cart";
 import { DevSettings, useDevSettingsState } from "./dev-settings";
+import {
+  openDialogWithResponsiveFocus,
+  useMobileModalInputVisibility,
+} from "./modal-keyboard";
 import { PartIcon } from "./part-icon";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -536,7 +539,8 @@ function QuoteItemSelectionModal({
   const dialogCardRef = useRef<HTMLDivElement>(null);
   const noteRef = useRef<HTMLTextAreaElement>(null);
   const [note, setNote] = useState(item.note ?? "");
-  const categoryLabel = getQuoteCategoryLabel(item);
+
+  useMobileModalInputVisibility(dialogCardRef);
 
   useGSAP(
     () => {
@@ -547,13 +551,7 @@ function QuoteItemSelectionModal({
         return;
       }
 
-      if (typeof dialog.showModal === "function") {
-        dialog.showModal();
-      } else {
-        dialog.setAttribute("open", "");
-      }
-
-      noteRef.current?.focus({ preventScroll: true });
+      openDialogWithResponsiveFocus(dialog, noteRef.current);
 
       const prefersReducedMotion = window.matchMedia?.(
         "(prefers-reduced-motion: reduce)",
@@ -612,6 +610,7 @@ function QuoteItemSelectionModal({
       ref={dialogRef}
       aria-labelledby="products-quote-dialog-title"
       aria-modal="true"
+      tabIndex={-1}
       onCancel={(event) => {
         event.preventDefault();
         closeDialog();
@@ -622,7 +621,11 @@ function QuoteItemSelectionModal({
         }
       }}
     >
-      <div className="products-quote-dialog-card" ref={dialogCardRef}>
+      <div
+        className="products-quote-dialog-card"
+        ref={dialogCardRef}
+        tabIndex={-1}
+      >
         <button
           className="products-quote-dialog-close"
           type="button"
@@ -664,9 +667,6 @@ function QuoteItemSelectionModal({
             confirmSelection();
           }}
         >
-          <p className="products-quote-dialog-category">
-            {categoryLabel ? `Categoría: ${categoryLabel}` : item.lineName}
-          </p>
           <h2 id="products-quote-dialog-title">{item.name}</h2>
           <p className="products-quote-dialog-prompt">
             Cuéntanos un poco más sobre el repuesto que buscas para ayudarte a
@@ -686,13 +686,6 @@ function QuoteItemSelectionModal({
           </label>
 
           <div className="products-quote-dialog-actions">
-            <button
-              className="products-quote-dialog-cancel"
-              type="button"
-              onClick={closeDialog}
-            >
-              Cancelar
-            </button>
             <button
               className="button products-quote-dialog-submit"
               type="submit"
