@@ -10,6 +10,29 @@ function usesPhoneViewport() {
   return window.matchMedia?.(phoneViewportQuery).matches ?? false;
 }
 
+function scrollFieldVertically(
+  field: HTMLElement,
+  card: HTMLElement | null,
+  behavior: ScrollBehavior = "auto",
+) {
+  if (!card) {
+    return;
+  }
+
+  const fieldRect = field.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+  const fieldCenter = fieldRect.top + fieldRect.height / 2;
+  const cardCenter = cardRect.top + cardRect.height / 2;
+  const nextScrollTop = Math.max(0, card.scrollTop + fieldCenter - cardCenter);
+
+  if (typeof card.scrollTo === "function") {
+    card.scrollTo({ top: nextScrollTop, behavior });
+    return;
+  }
+
+  card.scrollTop = nextScrollTop;
+}
+
 export function openDialogWithResponsiveFocus(
   dialog: HTMLDialogElement,
   desktopTarget: HTMLElement | null,
@@ -40,7 +63,7 @@ export function focusInvalidModalField(
   card: HTMLElement | null,
 ) {
   if (usesPhoneViewport()) {
-    field.scrollIntoView({ block: "center", inline: "nearest" });
+    scrollFieldVertically(field, card);
     card?.focus({ preventScroll: true });
     return;
   }
@@ -83,11 +106,9 @@ export function useMobileModalInputVisibility(
 
       window.cancelAnimationFrame(scrollFrame);
       scrollFrame = window.requestAnimationFrame(() => {
-        activeField?.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-          inline: "nearest",
-        });
+        if (activeField) {
+          scrollFieldVertically(activeField, card, "smooth");
+        }
       });
     };
 
@@ -124,6 +145,8 @@ export function useMobileModalInputVisibility(
     updateViewportHeight();
     card.addEventListener("focusin", handleFocusIn);
     card.addEventListener("focusout", handleFocusOut);
+    window.addEventListener("resize", handleViewportResize);
+    window.addEventListener("orientationchange", handleViewportResize);
     viewport?.addEventListener("resize", handleViewportResize);
 
     return () => {
@@ -133,6 +156,8 @@ export function useMobileModalInputVisibility(
       delete card.dataset.keyboardActive;
       card.removeEventListener("focusin", handleFocusIn);
       card.removeEventListener("focusout", handleFocusOut);
+      window.removeEventListener("resize", handleViewportResize);
+      window.removeEventListener("orientationchange", handleViewportResize);
       viewport?.removeEventListener("resize", handleViewportResize);
     };
   }, [cardRef]);
