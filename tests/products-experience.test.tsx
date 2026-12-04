@@ -29,6 +29,21 @@ function openLightBrakeSystem() {
   );
 }
 
+function confirmQuoteSelection(note = "") {
+  const dialog = screen.getByRole("dialog");
+
+  if (note) {
+    fireEvent.change(
+      within(dialog).getByLabelText("Detalles o notas de tu repuesto"),
+      { target: { value: note } },
+    );
+  }
+
+  fireEvent.click(
+    within(dialog).getByRole("button", { name: /Agregar a cotización/ }),
+  );
+}
+
 describe("products catalog", () => {
   it("explains the future store integration and exposes its temporary link", () => {
     render(<ProductsExperience />);
@@ -708,6 +723,7 @@ describe("products catalog", () => {
 
     expect(otherCategory.textContent).toBe("Otro");
     fireEvent.click(otherCategory);
+    confirmQuoteSelection();
 
     expect(storage.get("continental-quote-items")).toContain(
       '"key":"livianos:otro"',
@@ -738,6 +754,7 @@ describe("products catalog", () => {
 
     expect(toolsCategory.textContent).toBe("Herramientas");
     fireEvent.click(toolsCategory);
+    confirmQuoteSelection();
 
     expect(storage.get("continental-quote-items")).toContain(
       '"key":"livianos:herramientas"',
@@ -765,6 +782,16 @@ describe("products catalog", () => {
       }),
     );
 
+    const dialog = screen.getByRole("dialog", {
+      name: "Discos de freno",
+    });
+
+    expect(dialog.textContent).toContain("Categoría: Sistema de frenos");
+    expect(
+      dialog.querySelector('img[src*="discos-de-freno-dark.webp"]'),
+    ).toBeTruthy();
+    confirmQuoteSelection("Delantero izquierdo, motor 2.0");
+
     expect(screen.getByText("1 repuesto agregado")).toBeTruthy();
     expect(
       screen
@@ -774,6 +801,9 @@ describe("products catalog", () => {
     expect(storage.get("continental-quote-items")).toContain("Discos de freno");
     expect(storage.get("continental-quote-items")).toContain(
       '"categoryPath":["Sistema de frenos"]',
+    );
+    expect(storage.get("continental-quote-items")).toContain(
+      '"note":"Delantero izquierdo, motor 2.0"',
     );
 
     fireEvent.click(
@@ -813,6 +843,7 @@ describe("products catalog", () => {
         name: "Discos de freno. Cotizar repuesto",
       }),
     );
+    confirmQuoteSelection();
 
     expect(container.querySelector(".products-quote-flyer")).toBeTruthy();
     expect(storage.get("continental-quote-items")).toContain("Discos de freno");
@@ -837,6 +868,7 @@ describe("products catalog", () => {
         name: "Otro. Cotizar repuesto",
       }),
     );
+    confirmQuoteSelection();
     fireEvent.click(
       screen.getByRole("button", {
         name: "Quitar filtro Sistema de frenos",
@@ -858,6 +890,7 @@ describe("products catalog", () => {
         name: "Otro. Cotizar repuesto",
       }),
     );
+    confirmQuoteSelection();
 
     expect(screen.getByText("2 repuestos agregados")).toBeTruthy();
     expect(storage.get("continental-quote-items")).toContain(
@@ -884,6 +917,7 @@ describe("products catalog", () => {
         name: "Discos de freno. Cotizar repuesto",
       }),
     );
+    confirmQuoteSelection();
 
     expect(screen.getByText("1 repuesto agregado")).toBeTruthy();
 
@@ -911,6 +945,7 @@ describe("products catalog", () => {
         name: "Discos de freno. Cotizar repuesto",
       }),
     );
+    confirmQuoteSelection();
 
     const overview = screen.getByText("1 repuesto agregado").closest("aside");
 
@@ -1071,6 +1106,7 @@ describe("products catalog", () => {
         name: "Discos de freno. Cotizar repuesto",
       }),
     );
+    confirmQuoteSelection();
     fireEvent.click(
       screen.getByRole("button", {
         name: "Quitar Discos de freno de la cotización",

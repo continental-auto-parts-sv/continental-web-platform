@@ -19,6 +19,7 @@ import {
 } from "../lib/product-category-catalog";
 import {
   addQuoteItem,
+  getQuoteCategoryLabel,
   type QuoteItem,
   useQuoteItems,
   writeQuoteItems,
@@ -519,6 +520,189 @@ function CategoryArtwork({ category }: { category: ProductCategory }) {
         unoptimized={shouldBypassOptimizer && !usesStaticImageLoader}
       />
     </span>
+  );
+}
+
+function QuoteItemSelectionModal({
+  item,
+  onClose,
+  onConfirm,
+}: {
+  item: QuoteItem;
+  onClose: () => void;
+  onConfirm: (note: string) => void;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const dialogCardRef = useRef<HTMLDivElement>(null);
+  const noteRef = useRef<HTMLTextAreaElement>(null);
+  const [note, setNote] = useState(item.note ?? "");
+  const categoryLabel = getQuoteCategoryLabel(item);
+
+  useGSAP(
+    () => {
+      const dialog = dialogRef.current;
+      const dialogCard = dialogCardRef.current;
+
+      if (!dialog || !dialogCard) {
+        return;
+      }
+
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
+
+      noteRef.current?.focus({ preventScroll: true });
+
+      const prefersReducedMotion = window.matchMedia?.(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (!prefersReducedMotion) {
+        gsap.fromTo(
+          dialog,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.2, ease: "power2.out" },
+        );
+        gsap.fromTo(
+          dialogCard,
+          { scale: 0.96, y: 18 },
+          {
+            duration: 0.42,
+            ease: "back.out(1.45)",
+            scale: 1,
+            y: 0,
+          },
+        );
+      }
+
+      return () => {
+        if (dialog.open && typeof dialog.close === "function") {
+          dialog.close();
+        }
+      };
+    },
+    { scope: dialogRef },
+  );
+
+  function closeDialog() {
+    const dialog = dialogRef.current;
+
+    if (dialog && typeof dialog.close === "function") {
+      dialog.close();
+    }
+
+    onClose();
+  }
+
+  function confirmSelection() {
+    const dialog = dialogRef.current;
+
+    if (dialog && typeof dialog.close === "function") {
+      dialog.close();
+    }
+
+    onConfirm(note.trim());
+  }
+
+  return (
+    <dialog
+      className="products-quote-dialog"
+      ref={dialogRef}
+      aria-labelledby="products-quote-dialog-title"
+      aria-modal="true"
+      onCancel={(event) => {
+        event.preventDefault();
+        closeDialog();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          closeDialog();
+        }
+      }}
+    >
+      <div className="products-quote-dialog-card" ref={dialogCardRef}>
+        <button
+          className="products-quote-dialog-close"
+          type="button"
+          aria-label="Cerrar detalle del repuesto"
+          onClick={closeDialog}
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+
+        <div className="products-quote-dialog-artwork" aria-hidden="true">
+          {item.artwork ? (
+            <>
+              <Image
+                className="products-quote-dialog-image products-category-image-dark"
+                src={`/images/categories/${item.artwork}-dark.webp`}
+                alt=""
+                width={1024}
+                height={1024}
+                sizes="(max-width: 680px) 72vw, 360px"
+              />
+              <Image
+                className="products-quote-dialog-image products-category-image-light"
+                src={`/images/categories/${item.artwork}-light.webp`}
+                alt=""
+                width={1024}
+                height={1024}
+                sizes="(max-width: 680px) 72vw, 360px"
+              />
+            </>
+          ) : (
+            <span className="products-quote-dialog-artwork-fallback">+</span>
+          )}
+        </div>
+
+        <form
+          className="products-quote-dialog-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            confirmSelection();
+          }}
+        >
+          <p className="products-quote-dialog-category">
+            {categoryLabel ? `Categoría: ${categoryLabel}` : item.lineName}
+          </p>
+          <h2 id="products-quote-dialog-title">{item.name}</h2>
+          <p className="products-quote-dialog-prompt">
+            Cuéntanos un poco más sobre el repuesto que buscas para ayudarte a
+            identificar la pieza correcta.
+          </p>
+
+          <label className="products-quote-dialog-field">
+            <span>Detalles o notas de tu repuesto</span>
+            <textarea
+              ref={noteRef}
+              maxLength={500}
+              rows={4}
+              value={note}
+              placeholder="Escribe aquí el nombre exacto de la pieza, lado (izq/der), motor o código OEM..."
+              onChange={(event) => setNote(event.target.value)}
+            />
+          </label>
+
+          <div className="products-quote-dialog-actions">
+            <button
+              className="products-quote-dialog-cancel"
+              type="button"
+              onClick={closeDialog}
+            >
+              Cancelar
+            </button>
+            <button
+              className="button products-quote-dialog-submit"
+              type="submit"
+            >
+              Agregar a cotización <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
   );
 }
 
@@ -1199,6 +1383,10 @@ export function ProductsExperience() {
   const animateQuoteToBagRef = useRef<
     (sourceElement: HTMLButtonElement) => void
   >(() => undefined);
+  const pendingQuoteSourceRef = useRef<HTMLButtonElement | null>(null);
+  const [pendingQuoteItem, setPendingQuoteItem] = useState<QuoteItem | null>(
+    null,
+  );
   const [commercialCategory, setCommercialCategory] =
     useState<QuoteItem | null>(null);
   const {
@@ -1339,15 +1527,34 @@ export function ProductsExperience() {
       (quoteItem) => quoteItem.key === item.key,
     );
 
-    if (!isAlreadyQuoted && sourceElement) {
-      animateQuoteToBagRef.current(sourceElement);
+    if (!isAlreadyQuoted) {
+      pendingQuoteSourceRef.current = sourceElement ?? null;
+      setPendingQuoteItem(item);
+
+      return;
     }
 
     writeQuoteItems(
-      isAlreadyQuoted
-        ? quoteItems.filter((quoteItem) => quoteItem.key !== item.key)
-        : addQuoteItem(quoteItems, item),
+      quoteItems.filter((quoteItem) => quoteItem.key !== item.key),
     );
+  };
+
+  const confirmQuoteItem = (note: string) => {
+    if (!pendingQuoteItem) {
+      return;
+    }
+
+    const sourceElement = pendingQuoteSourceRef.current;
+    const item = note ? { ...pendingQuoteItem, note } : pendingQuoteItem;
+
+    setPendingQuoteItem(null);
+    pendingQuoteSourceRef.current = null;
+
+    if (sourceElement) {
+      animateQuoteToBagRef.current(sourceElement);
+    }
+
+    writeQuoteItems(addQuoteItem(quoteItems, item));
   };
 
   return (
@@ -1431,6 +1638,17 @@ export function ProductsExperience() {
             initialPart={commercialCategory.name}
             mode="commercial"
             onClose={() => setCommercialCategory(null)}
+          />
+        )}
+
+        {pendingQuoteItem && (
+          <QuoteItemSelectionModal
+            item={pendingQuoteItem}
+            onClose={() => {
+              pendingQuoteSourceRef.current = null;
+              setPendingQuoteItem(null);
+            }}
+            onConfirm={confirmQuoteItem}
           />
         )}
 

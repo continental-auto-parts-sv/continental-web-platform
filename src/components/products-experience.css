@@ -42,6 +42,218 @@
   font-weight: 700;
 }
 
+.products-quote-dialog {
+  width: min(820px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 26px;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.products-quote-dialog::backdrop {
+  background: rgb(15 15 17 / 66%);
+  backdrop-filter: blur(7px);
+}
+
+.products-quote-dialog-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(250px, 0.82fr) minmax(340px, 1.18fr);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--surface-elevated) 98%, transparent);
+  box-shadow: 0 28px 90px rgb(0 0 0 / 32%);
+  overscroll-behavior: contain;
+  will-change: transform;
+}
+
+.products-quote-dialog-close {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 100ms ease-out;
+}
+
+.products-quote-dialog-close:hover,
+.products-quote-dialog-close:focus-visible {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+
+.products-quote-dialog-close:active {
+  transform: scale(0.94);
+}
+
+.products-quote-dialog-artwork {
+  display: grid;
+  min-height: 460px;
+  padding: 54px 28px 40px;
+  place-items: center;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 50% 45%, rgb(229 36 50 / 8%), transparent 56%),
+    var(--paper);
+}
+
+.products-quote-dialog-image {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgb(0 0 0 / 15%));
+}
+
+.products-quote-dialog-artwork-fallback {
+  display: grid;
+  width: 124px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 32px;
+  background: color-mix(in srgb, var(--red) 10%, var(--surface-elevated));
+  color: var(--red);
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.products-quote-dialog-form {
+  display: flex;
+  min-width: 0;
+  padding: 58px 40px 38px;
+  flex-direction: column;
+}
+
+.products-quote-dialog-category {
+  margin: 0 48px 12px 0;
+  color: var(--red);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.home-page .products-quote-dialog h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.products-quote-dialog-prompt {
+  margin: 16px 0 24px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.products-quote-dialog-field {
+  display: grid;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.products-quote-dialog-field textarea {
+  width: 100%;
+  min-height: 128px;
+  padding: 14px 16px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  outline: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.5;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.products-quote-dialog-field textarea:focus {
+  border-color: rgb(229 36 50 / 60%);
+  box-shadow: 0 0 0 4px rgb(229 36 50 / 9%);
+}
+
+.products-quote-dialog-field textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.72;
+}
+
+.products-quote-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.products-quote-dialog-cancel {
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.products-quote-dialog-cancel:hover,
+.products-quote-dialog-cancel:focus-visible {
+  color: var(--ink);
+}
+
+.products-quote-dialog-submit {
+  min-height: 50px;
+  gap: 12px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgb(229 36 50 / 17%);
+}
+
+.products-quote-dialog-submit span {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.products-quote-dialog-submit:hover span {
+  transform: translate(2px, -2px);
+}
+
 .products-page .header-cta {
   display: inline-flex;
 }
@@ -1049,6 +1261,62 @@
 }
 
 @media (max-width: 760px) {
+  .products-quote-dialog {
+    width: min(100% - 20px, 560px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 22px;
+  }
+
+  .products-quote-dialog-card {
+    grid-template-columns: 1fr;
+    max-height: calc(100dvh - 20px);
+    border-radius: 22px;
+  }
+
+  .products-quote-dialog-close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .products-quote-dialog-artwork {
+    min-height: 210px;
+    padding: 34px 56px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .products-quote-dialog-image {
+    max-width: 250px;
+    max-height: 190px;
+  }
+
+  .products-quote-dialog-form {
+    padding: 26px 20px 20px;
+  }
+
+  .products-quote-dialog-category {
+    margin-right: 0;
+  }
+
+  .products-quote-dialog-prompt {
+    margin: 12px 0 20px;
+  }
+
+  .products-quote-dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .products-quote-dialog-submit {
+    width: 100%;
+    justify-content: center;
+    grid-row: 1;
+  }
+
+  .products-quote-dialog-cancel {
+    grid-row: 2;
+  }
+
   .products-hero-card {
     padding-block: 8px;
   }
@@ -1534,6 +1802,10 @@
   .products-category-card:hover .products-category-icon svg,
   .products-brand-rail li:hover {
     transform: none;
+  }
+
+  .products-quote-dialog-card {
+    will-change: auto;
   }
 }
 
